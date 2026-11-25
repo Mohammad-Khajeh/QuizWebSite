@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>ورود به سایت آزمون</h1>
+
+        <p class="auth-description">
+            برای ورود به حساب خود اطلاعات را وارد کنید.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">
+                    نام کاربری
+                </label>
+
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">
+                    رمز عبور
+                </label>
+
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+
+            <button type="submit" class="auth-button">
+                ورود
+            </button>
+        </form>
+
+        <p class="auth-footer">
+            حساب کاربری ندارید؟
+            <a href="{% url 'accounts:register' %}">
+                ثبت‌نام کنید
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

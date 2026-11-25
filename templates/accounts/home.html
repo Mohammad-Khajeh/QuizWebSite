@@ -1,0 +1,403 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | سایت آزمون{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Header -->
+    <header class="dashboard-header">
+
+        <div class="dashboard-brand">
+            <div class="brand-icon">
+                <span class="material-symbols-rounded">school</span>
+            </div>
+
+            <div class="brand-text">
+                <h2>سایت آزمون</h2>
+                <p>سامانه مدیریت آزمون و کلاس‌ها</p>
+            </div>
+        </div>
+
+        <div class="dashboard-user">
+
+            <div class="user-avatar">
+                {{ user.username|first|upper }}
+            </div>
+
+            <div class="user-details">
+                <span class="user-name">
+                    {{ user.get_full_name|default:user.username }}
+                </span>
+
+                <span class="user-role">
+                    {{ role_description }}
+                </span>
+            </div>
+
+            <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="logout-button">
+                    <span class="material-symbols-rounded">logout</span>
+                    <span>خروج</span>
+                </button>
+            </form>
+
+        </div>
+
+    </header>
+
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+
+        <div class="welcome-content">
+
+            <span class="welcome-label">
+                داشبورد کاربری
+            </span>
+
+            <h1>{{ page_title }}</h1>
+
+            <p>{{ welcome_text }}</p>
+
+        </div>
+
+        <div class="welcome-illustration">
+            <div class="illustration-circle">
+                <span class="material-symbols-rounded">
+                    menu_book
+                </span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Dashboard Services -->
+    <section class="dashboard-services">
+
+        <div class="section-heading">
+            <h2>امکانات حساب کاربری</h2>
+
+            <p>
+                به بخش موردنظر خود مراجعه کنید.
+            </p>
+        </div>
+
+
+        <div class="service-grid">
+
+
+            <!-- Normal User -->
+            {% if user.role == "normal" %}
+
+                <a href="{% url 'accounts:profile' %}"
+                   class="service-card">
+
+                    <div class="service-icon purple-icon">
+                        <span class="material-symbols-rounded">
+                            person
+                        </span>
+                    </div>
+
+                    <div class="service-content">
+                        <h3>مدیریت حساب کاربری</h3>
+
+                        <p>
+                            مشاهده و مدیریت اطلاعات حساب کاربری
+                        </p>
+                    </div>
+
+                    <div class="service-footer">
+                        <span>ورود به بخش</span>
+
+                        <span class="material-symbols-rounded">
+                            arrow_back
+                        </span>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'classes:request_membership' %}"
+                   class="service-card">
+
+                    <div class="service-icon blue-icon">
+                        <span class="material-symbols-rounded">
+                            groups
+                        </span>
+                    </div>
+
+                    <div class="service-content">
+                        <h3>درخواست عضویت در کلاس</h3>
+
+                        <p>
+                            ارسال درخواست برای عضویت در کلاس‌های آموزشی
+                        </p>
+                    </div>
+
+                    <div class="service-footer">
+                        <span>ورود به بخش</span>
+
+                        <span class="material-symbols-rounded">
+                            arrow_back
+                        </span>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'accounts:teacher_request' %}"
+                   class="service-card">
+
+                    <div class="service-icon purple-icon">
+                        <span class="material-symbols-rounded">
+                            school
+                        </span>
+                    </div>
+
+                    <div class="service-content">
+                        <h3>درخواست نقش معلم</h3>
+
+                        <p>
+                            درخواست تبدیل حساب کاربری به حساب معلم
+                        </p>
+                    </div>
+
+                    <div class="service-footer">
+                        <span>ورود به بخش</span>
+
+                        <span class="material-symbols-rounded">
+                            arrow_back
+                        </span>
+                    </div>
+
+                </a>
+
+
+            <!-- Student -->
+            {% elif user.role == "student" %}
+
+                <a href="{% url 'classes:my_classes' %}"
+                   class="service-card">
+
+                    <div class="service-icon blue-icon">
+                        <span class="material-symbols-rounded">
+                            groups
+                        </span>
+                    </div>
+
+                    <div class="service-content">
+                        <h3>کلاس‌های من</h3>
+
+                        <p>
+                            مشاهده کلاس‌هایی که عضو آن‌ها هستید
+                        </p>
+                    </div>
+
+                    <div class="service-footer">
+                        <span>ورود به بخش</span>
+
+                        <span class="material-symbols-rounded">
+                            arrow_back
+                        </span>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'quizzes:available' %}"
+                   class="service-card">
+
+                    <div class="service-icon purple-icon">
+                        <span class="material-symbols-rounded">
+                            quiz
+                        </span>
+                    </div>
+
+                    <div class="service-content">
+                        <h3>آزمون‌ها</h3>
+
+                        <p>
+                            مشاهده آزمون‌های قابل دسترس
+                        </p>
+                    </div>
+
+                    <div class="service-footer">
+                        <span>ورود به بخش</span>
+
+                        <span class="material-symbols-rounded">
+                            arrow_back
+                        </span>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'results:my_results' %}"
+                   class="service-card">
+
+                    <div class="service-icon blue-icon">
+                        <span class="material-symbols-rounded">
+                            analytics
+                        </span>
+                    </div>
+
+                    <div class="service-content">
+                        <h3>نتایج آزمون‌ها</h3>
+
+                        <p>
+                            مشاهده نتایج و عملکرد آزمون‌های شما
+                        </p>
+                    </div>
+
+                    <div class="service-footer">
+                        <span>ورود به بخش</span>
+
+                        <span class="material-symbols-rounded">
+                            arrow_back
+                        </span>
+                    </div>
+
+                </a>
+
+
+            <!-- Teacher -->
+            {% elif user.role == "teacher" %}
+
+                <a href="{% url 'classes:managed_classes' %}"
+                   class="service-card">
+
+                    <div class="service-icon blue-icon">
+                        <span class="material-symbols-rounded">
+                            domain
+                        </span>
+                    </div>
+
+                    <div class="service-content">
+                        <h3>کلاس‌های من</h3>
+
+                        <p>
+                            مشاهده کلاس‌های تحت مدیریت شما
+                        </p>
+                    </div>
+
+                    <div class="service-footer">
+                        <span>ورود به بخش</span>
+
+                        <span class="material-symbols-rounded">
+                            arrow_back
+                        </span>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'quizzes:manage' %}"
+                   class="service-card">
+
+                    <div class="service-icon purple-icon">
+                        <span class="material-symbols-rounded">
+                            edit_note
+                        </span>
+                    </div>
+
+                    <div class="service-content">
+                        <h3>مدیریت آزمون‌ها</h3>
+
+                        <p>
+                            مدیریت آزمون‌های کلاس‌های شما
+                        </p>
+                    </div>
+
+                    <div class="service-footer">
+                        <span>ورود به بخش</span>
+
+                        <span class="material-symbols-rounded">
+                            arrow_back
+                        </span>
+                    </div>
+
+                </a>
+
+
+            <!-- Admin -->
+            {% elif user.role == "admin" %}
+
+                <a href="{% url 'classes:manage_classes' %}"
+                   class="service-card">
+
+                    <div class="service-icon blue-icon">
+                        <span class="material-symbols-rounded">
+                            domain
+                        </span>
+                    </div>
+
+                    <div class="service-content">
+                        <h3>مدیریت کلاس‌ها</h3>
+
+                        <p>
+                            مدیریت کلاس‌های موجود در سایت
+                        </p>
+                    </div>
+
+                    <div class="service-footer">
+                        <span>ورود به بخش</span>
+
+                        <span class="material-symbols-rounded">
+                            arrow_back
+                        </span>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'classes:membership_requests' %}"
+                   class="service-card">
+
+                    <div class="service-icon purple-icon">
+                        <span class="material-symbols-rounded">
+                            pending_actions
+                        </span>
+                    </div>
+
+                    <div class="service-content">
+                        <h3>درخواست‌های عضویت</h3>
+
+                        <p>
+                            بررسی درخواست‌های عضویت در کلاس‌ها
+                        </p>
+                    </div>
+
+                    <div class="service-footer">
+                        <span>ورود به بخش</span>
+
+                        <span class="material-symbols-rounded">
+                            arrow_back
+                        </span>
+                    </div>
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p>
+            سامانه سایت آزمون
+            <span>•</span>
+            تمامی حقوق محفوظ است.
+        </p>
+    </footer>
+
+</div>
+
+{% endblock %}
