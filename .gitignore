@@ -14,7 +14,6 @@ db.sqlite3-journal
 .env.*
 !.env.example
 config.env
-keys/
 
 # Virtual environments
 venv/
