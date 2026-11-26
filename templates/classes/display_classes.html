@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="class-actions">
+	<a href="{% url 'classes:create_new_class' %}" class="add-class-button">
+		<span class="material-symbols-rounded">add</span>
+		افزودن کلاس جدید
+	</a>
+</div>
+<div class="class-list">
+	{% for classroom in classes %}
+		<div class="class-card">
+			<div class="class-card-header">
+				<h3 class="class-name">{{ classroom.name }}</h3>
+				<span class="class-id">#{{ classroom.id }}</span>
+			</div>
+
+			{% if classroom.description %}
+				<p class="class-description">
+					{{ classroom.description }}
+				</p>
+			{% else %}
+				<p class="class-description">
+					توضیحی برای این کلاس ثبت نشده است.
+				</p>
+			{% endif %}
+
+			<div class="class-info">
+        <span>
+        	معلم:
+        	{% if classroom.teacher %}
+        		{{ classroom.teacher.get_full_name|default:classroom.teacher.username }}
+        	{% else %}
+        		بدون معلم
+        	{% endif %}
+        </span>
+        <span>
+        	<span class="material-symbols-rounded">groups</span>
+        	تعداد دانش‌آموزان:
+        	{{ classroom.student_count }}
+        	نفر 
+        </span>
+
+				<span>
+					تاریخ ایجاد:
+					{{ classroom.created_at|date:"Y/m/d" }}
+				</span>
+			</div>
+		</div>
+	{% empty %}
+		<div class="empty-state">
+			<p>هنوز کلاسی در سایت ایجاد نشده است.</p>
+		</div>
+	{% endfor %}
+</div>
+{% endblock %}

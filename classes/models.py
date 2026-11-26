@@ -16,6 +16,8 @@ class Class(models.Model):
 	teacher = models.ForeignKey(
 		settings.AUTH_USER_MODEL,
 		on_delete=models.CASCADE,
+		null=True,
+		blank=True,
 		related_name="teaching_classes",
 		verbose_name="معلم"
 	)
