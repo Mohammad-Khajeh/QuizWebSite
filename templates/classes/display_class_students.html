@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="students-page">
+
+	<div class="page-header">
+		<h2>
+			<span class="material-symbols-rounded">groups</span>
+			دانش‌آموزان کلاس
+		</h2>
+
+		{% if classroom %}
+			<p>{{ classroom.name }}</p>
+		{% endif %}
+	</div>
+    <div class="page-actions">
+  	<a href="{% url 'classes:add_student' classroom.id %}" class="add-class-button">
+  		<span class="material-symbols-rounded">person_add</span>
+  		افزودن دانش‌آموز
+  	</a>
+  </div>
+	<div class="students-list">
+		{% for student in students %}
+			<div class="student-card">
+
+				<div class="student-info">
+					<div class="student-avatar">
+						<span class="material-symbols-rounded">person</span>
+					</div>
+
+					<div class="student-details">
+						<h3>
+							{{ student.student.get_full_name|default:student.student.username }}
+						</h3>
+
+						<span class="student-username">
+							نام کاربری: {{ student.student.username }}
+						</span>
+					</div>
+				</div>
+				<form method="post" action="{% url 'classes:expel_student' student.classroom.id student.student.id %}">
+        	{% csrf_token %}
+        	<button type="submit" class="btn btn-danger">
+        		اخراج
+        	</button>
+        </form>
+				<div class="student-id">
+					#{{ student.student.id }}
+				</div>
+
+			</div>
+		{% empty %}
+			<div class="empty-state">
+				<span class="material-symbols-rounded">person_off</span>
+				<p>هنوز دانش‌آموزی در این کلاس عضو نشده است.</p>
+			</div>
+		{% endfor %}
+	</div>
+
+</div>
+{% endblock %}

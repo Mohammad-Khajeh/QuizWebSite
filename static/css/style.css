@@ -959,3 +959,573 @@ a {
 .add-class-button .material-symbols-rounded {
 	font-size: 22px;
 }
+
+.class-actions {
+	display: flex;
+	gap: 10px;
+	margin-top: 20px;
+	padding-top: 15px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.class-actions form {
+	margin: 0;
+}
+
+.edit-class-button,
+.delete-class-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 9px 16px;
+	border-radius: 10px;
+	font-family: inherit;
+	font-size: 14px;
+	text-decoration: none;
+	cursor: pointer;
+	transition: 0.2s;
+}
+
+.edit-class-button {
+	color: #c4b5fd;
+	background: rgba(139, 92, 246, 0.12);
+	border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+.edit-class-button:hover {
+	background: rgba(139, 92, 246, 0.22);
+}
+
+.delete-class-button {
+	color: #fca5a5;
+	background: rgba(239, 68, 68, 0.10);
+	border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.delete-class-button:hover {
+	background: rgba(239, 68, 68, 0.20);
+}
+
+.class-actions .material-symbols-rounded {
+	font-size: 18px;
+}
+
+.class-actions {
+	display: flex;
+	gap: 10px;
+	margin-top: 20px;
+	padding-top: 15px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.class-actions form {
+	margin: 0;
+}
+
+/* استایل مشترک دکمه‌ها */
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 9px 16px;
+	border-radius: 10px;
+	font-family: inherit;
+	font-size: 14px;
+	text-decoration: none;
+	cursor: pointer;
+	transition: 0.2s;
+}
+
+/* رنگ‌های متفاوت */
+.button-edit {
+	color: #c4b5fd;
+	background: rgba(139, 92, 246, 0.12);
+	border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+.button-delete {
+	color: #fca5a5;
+	background: rgba(239, 68, 68, 0.10);
+	border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.button-edit:hover {
+	background: rgba(139, 92, 246, 0.22);
+}
+
+.button-delete:hover {
+	background: rgba(239, 68, 68, 0.20);
+}
+
+.button .material-symbols-rounded {
+	font-size: 18px;
+}
+.add-class-container {
+	display: flex;
+	justify-content: center;
+}
+
+.students-page,
+.teachers-page {
+	width: 100%;
+}
+
+.page-header {
+	margin-bottom: 24px;
+	text-align: center;
+}
+
+.page-header h2 {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.page-header p {
+	color: #a5b4fc;
+}
+
+.students-list,
+.teachers-list {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.student-card,
+.teacher-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px;
+	background: #111a35;
+	border: 1px solid #29345b;
+	border-radius: 14px;
+}
+
+.student-info,
+.teacher-info {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+
+.student-avatar,
+.teacher-avatar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	flex-shrink: 0;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #2563eb, #7c3aed);
+	color: #ffffff;
+}
+
+.student-details,
+.teacher-details {
+	min-width: 0;
+}
+
+.student-details h3,
+.teacher-details h3 {
+	margin: 0 0 6px;
+	font-size: 15px;
+	overflow-wrap: anywhere;
+}
+
+.student-username,
+.teacher-username {
+	color: #a5b4fc;
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+
+.student-id,
+.teacher-id {
+	color: #818cf8;
+	font-size: 13px;
+	flex-shrink: 0;
+}
+
+.empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	padding: 40px 20px;
+	color: #a5b4fc;
+	background: #111a35;
+	border: 1px dashed #394775;
+	border-radius: 14px;
+	text-align: center;
+}
+
+.empty-state .material-symbols-rounded {
+	font-size: 40px;
+}
+
+.page-actions {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	margin-bottom: 24px;
+}
+
+.form-page {
+	width: 100%;
+	max-width: 650px;
+	margin: 0 auto;
+}
+
+.form-card {
+	padding: 24px;
+	background: #111a35;
+	border: 1px solid #29345b;
+	border-radius: 16px;
+}
+
+.form-group {
+	margin-bottom: 24px;
+}
+
+.form-group > label {
+	display: block;
+	margin-bottom: 14px;
+	font-weight: 600;
+}
+
+.students-checkbox-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.student-checkbox-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px;
+	background: #0b1228;
+	border: 1px solid #29345b;
+	border-radius: 12px;
+	cursor: pointer;
+	transition: border-color 0.2s;
+}
+
+.student-checkbox-item:hover {
+	border-color: #818cf8;
+}
+
+.student-checkbox-item input[type="checkbox"] {
+	width: 18px;
+	height: 18px;
+	accent-color: #818cf8;
+	flex-shrink: 0;
+}
+
+.student-checkbox-info {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.student-name {
+	color: #e0e7ff;
+}
+
+.form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.form-actions a,
+.form-actions button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 12px 20px;
+	border: none;
+	border-radius: 10px;
+	text-decoration: none;
+	cursor: pointer;
+	font-family: inherit;
+	font-size: 14px;
+}
+
+.cancel-button {
+	background: #252f50;
+	color: #e0e7ff;
+}
+
+.empty-message {
+	padding: 20px;
+	color: #a5b4fc;
+	text-align: center;
+}
+
+.form-error {
+	margin-top: 10px;
+	color: #f87171;
+	font-size: 13px;
+}
+
+.form-container {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	padding: 30px 15px;
+}
+
+.form-card {
+	width: 100%;
+	max-width: 500px;
+	padding: 25px;
+	background: #111827;
+	border: 1px solid #273449;
+	border-radius: 16px;
+	box-shadow: 0 0 25px rgba(59, 130, 246, 0.08);
+}
+
+.form-title {
+	color: #e2e8f0;
+	text-align: center;
+	margin-bottom: 12px;
+}
+
+.form-description {
+	color: #94a3b8;
+	text-align: center;
+	margin-bottom: 25px;
+}
+
+.form-group {
+	margin-bottom: 20px;
+}
+
+.form-group label {
+	display: block;
+	color: #cbd5e1;
+	margin-bottom: 10px;
+}
+
+.form-group select {
+	width: 100%;
+	padding: 12px;
+	background: #0f172a;
+	color: #e2e8f0;
+	border: 1px solid #334155;
+	border-radius: 10px;
+	font-family: inherit;
+}
+
+.form-group select:focus {
+	outline: none;
+	border-color: #8b5cf6;
+	box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.btn {
+	display: inline-block;
+	padding: 11px 18px;
+	border: none;
+	border-radius: 10px;
+	text-decoration: none;
+	font-family: inherit;
+	font-size: 14px;
+	cursor: pointer;
+	margin-left: 5px;
+}
+
+.btn-primary {
+	background: linear-gradient(135deg, #2563eb, #7c3aed);
+	color: white;
+}
+
+.btn-secondary {
+	background: #273449;
+	color: #cbd5e1;
+}
+
+.form-errors,
+.field-error {
+	color: #f87171;
+	font-size: 13px;
+	margin-top: 8px;
+}
+
+.student-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 15px;
+	padding: 18px;
+	margin-bottom: 15px;
+	background: #111827;
+	border: 1px solid #273449;
+	border-radius: 14px;
+}
+
+.student-info {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.student-info h3 {
+	margin: 0;
+	color: #e2e8f0;
+}
+
+.student-info span {
+	color: #94a3b8;
+	font-size: 14px;
+}
+
+.btn-danger {
+	padding: 9px 18px;
+	background: linear-gradient(135deg, #dc2626, #b91c1c);
+	color: white;
+	border: none;
+	border-radius: 9px;
+	font-family: inherit;
+	cursor: pointer;
+}
+
+.btn-danger:hover {
+	background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* لیست چک‌باکس‌ها */
+.form-group ul {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 0;
+	margin: 15px 0;
+	list-style: none;
+}
+
+/* هر گزینه */
+.form-group ul li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+
+	background: #111827;
+	border: 1px solid #273449;
+	border-radius: 12px;
+
+	color: #cbd5e1;
+	transition: 0.2s ease;
+}
+
+/* هاور روی گزینه */
+.form-group ul li:hover {
+	background: #172033;
+	border-color: #6366f1;
+}
+
+/* خود چک‌باکس */
+.form-group input[type="checkbox"] {
+	width: 19px;
+	height: 19px;
+	margin: 0;
+
+	accent-color: #8b5cf6;
+	cursor: pointer;
+
+	flex-shrink: 0;
+}
+
+/* تمام چک‌باکس‌ها */
+input[type="checkbox"] {
+	width: 20px;
+	height: 20px;
+
+	accent-color: #8b5cf6;
+
+	cursor: pointer;
+	vertical-align: middle;
+
+	margin-left: 10px;
+}
+
+/* حالت فوکوس */
+input[type="checkbox"]:focus-visible {
+	outline: 2px solid #60a5fa;
+	outline-offset: 3px;
+}
+
+
+/* استایل تمام چک‌باکس‌های سایت */
+input[type="checkbox"] {
+	-webkit-appearance: none;
+	appearance: none;
+
+	width: 22px;
+	height: 22px;
+	min-width: 22px;
+
+	background: #0b1228;
+	border: 2px solid #475569;
+	border-radius: 6px;
+
+	cursor: pointer;
+	position: relative;
+	vertical-align: middle;
+
+	transition: 0.2s ease;
+}
+
+/* هاور */
+input[type="checkbox"]:hover {
+	border-color: #818cf8;
+	box-shadow: 0 0 8px rgba(99, 102, 241, 0.25);
+}
+
+/* حالت انتخاب‌شده */
+input[type="checkbox"]:checked {
+	background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+	border-color: #818cf8;
+}
+
+/* علامت تیک */
+input[type="checkbox"]:checked::after {
+	content: "";
+
+	position: absolute;
+	top: 6px;
+	left: 12px;
+
+	width: 5px;
+	height: 10px;
+
+	border: solid white;
+	border-width: 0 2px 2px 0;
+
+	transform: rotate(45deg);
+}
+
+/* فوکوس */
+input[type="checkbox"]:focus-visible {
+	outline: 2px solid #60a5fa;
+	outline-offset: 3px;
+}
+
+/* غیرفعال */
+input[type="checkbox"]:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}

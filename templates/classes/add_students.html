@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-page"><div class="page-header">
+	<h2>
+		<span class="material-symbols-rounded">person_add</span>
+		افزودن دانش‌آموز
+	</h2>
+
+	{% if classroom %}
+		<p>افزودن دانش‌آموز به کلاس {{ classroom.name }}</p>
+	{% endif %}
+</div>
+
+<div class="form-card">
+	<form method="post">
+		{% csrf_token %}
+
+		<div class="form-group">
+			<label>{{ form.students.label }}</label>
+
+			<div class="students-checkbox-list">
+				{% for student in form.students %}
+					<label class="student-checkbox-item">
+						{{ student.tag }}
+
+						<span class="student-checkbox-info">
+							<span class="student-name">
+								{{ student.choice_label }}
+							</span>
+						</span>
+					</label>
+				{% empty %}
+					<p class="empty-message">
+						دانش‌آموزی برای افزودن وجود ندارد.
+					</p>
+				{% endfor %}
+			</div>
+
+			{% if form.students.errors %}
+				<div class="form-error">
+					{{ form.students.errors }}
+				</div>
+			{% endif %}
+		</div>
+
+		<div class="form-actions">
+			<button type="submit" class="add-class-button">
+				<span class="material-symbols-rounded">person_add</span>
+				افزودن به کلاس
+			</button>
+
+			<a href="{% url 'classes:manage_classes' %}" class="cancel-button">
+				<span class="material-symbols-rounded">arrow_back</span>
+				بازگشت
+			</a>
+		</div>
+	</form>
+</div>
+
+</div>
+{% endblock %}

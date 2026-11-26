@@ -1,12 +1,21 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="class-actions">
+<br>
+<div class="add-class-container">
 	<a href="{% url 'classes:create_new_class' %}" class="add-class-button">
 		<span class="material-symbols-rounded">add</span>
 		افزودن کلاس جدید
 	</a>
 </div>
+<br>
+<div class="add-class-container">
+	<a href="{% url 'classes:teachers' %}" class="add-class-button">
+		<span class="material-symbols-rounded">school</span>
+		مشاهده دبیران
+	</a>
+</div>
+<br>
 <div class="class-list">
 	{% for classroom in classes %}
 		<div class="class-card">
@@ -46,6 +55,27 @@
 					{{ classroom.created_at|date:"Y/m/d" }}
 				</span>
 			</div>
+			<div class="class-actions">
+      	<a href="{% url 'classes:edit_class' classroom.id %}" class="edit-class-button">
+      		<span class="material-symbols-rounded">edit</span>
+      		ویرایش
+      	</a>
+      
+      	<form method="post" action="{% url 'classes:delete_class' classroom.id %}">
+      		{% csrf_token %}
+      
+      		<button type="submit" class="delete-class-button">
+      			<span class="material-symbols-rounded">delete</span>
+      			حذف
+      		</button>
+      	</form>
+        <div class="class-students-action">
+        	<a href="{% url 'classes:class_students' classroom.id %}" class="edit-class-button">
+        		<span class="material-symbols-rounded">groups</span>
+        		مشاهده دانش‌آموزان
+        	</a>
+        </div>
+      </div>
 		</div>
 	{% empty %}
 		<div class="empty-state">

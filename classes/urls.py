@@ -14,4 +14,37 @@ urlpatterns = [
 		views.create_new_class_view,
 		name="create_new_class"
 	),
+	path(
+		"management/<int:class_id>/edit/",
+		views.edit_class_view,
+		name="edit_class"
+	),
+	
+	path(
+		"management/<int:class_id>/delete/",
+		views.delete_class_view,
+		name="delete_class"
+	),
+	path("management/<int:class_id>/students/", views.display_class_students, name="class_students"),
+	path("management/teachers/", views.display_class_teachers, name="teachers"),
+	path(
+		"management/<int:class_id>/add-student/",
+		views.add_student_view,
+		name="add_student"
+	),
+	path(
+		"management/teacher/add/",
+		views.add_teacher_view,
+		name="add_teacher"
+	),
+	path(
+		"management/<int:class_id>/teachers/change/",
+		views.change_teacher_view,
+		name="change_teacher"
+	),
+	path(
+	"management/<int:class_id>/students/<int:student_id>/expel",
+	views.expel_student_view,
+	name="expel_student"
+	)
 ]

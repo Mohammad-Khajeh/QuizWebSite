@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}افزودن دبیر به کلاس{% endblock %}
+
+{% block content %}
+<div class="form-container">
+	<div class="form-card">
+
+		<h2 class="form-title">افزودن دبیر به کلاس</h2>
+
+		<p class="form-description">
+			کلاس و دبیر موردنظر را انتخاب کنید.
+		</p>
+
+		<form method="post">
+			{% csrf_token %}
+
+			{% if form.non_field_errors %}
+				<div class="form-errors">
+					{{ form.non_field_errors }}
+				</div>
+			{% endif %}
+
+			<div class="form-group">
+				<label for="{{ form.classroom.id_for_label }}">
+					کلاس
+				</label>
+
+				{{ form.classroom }}
+
+				{% if form.classroom.errors %}
+					<div class="field-error">
+						{{ form.classroom.errors }}
+					</div>
+				{% endif %}
+			</div>
+
+			<div class="form-group">
+				<label for="{{ form.teacher.id_for_label }}">
+					دبیر
+				</label>
+
+				{{ form.teacher }}
+
+				{% if form.teacher.errors %}
+					<div class="field-error">
+						{{ form.teacher.errors }}
+					</div>
+				{% endif %}
+			</div>
+
+			<button type="submit" class="btn btn-primary">
+				افزودن دبیر
+			</button>
+
+			<a href="{% url 'classes:manage_classes' %}"
+			   class="btn btn-secondary">
+				بازگشت
+			</a>
+		</form>
+
+	</div>
+</div>
+{% endblock %}

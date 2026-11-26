@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="teachers-page">
+
+	<div class="page-header">
+		<h2>
+			<span class="material-symbols-rounded">school</span>
+			دبیران سایت
+		</h2>
+
+		<p>فهرست دبیران ثبت‌شده در سایت</p>
+	</div>
+  <div class="page-actions">
+  	<a href="{% url 'classes:add_teacher' %}" class="add-class-button">
+  		<span class="material-symbols-rounded">person_add</span>
+  		افزودن دبیر
+  	</a>
+  </div>
+	<div class="teachers-list">
+		{% for teacher in teachers %}
+			<div class="teacher-card">
+
+				<div class="teacher-info">
+					<div class="teacher-avatar">
+						<span class="material-symbols-rounded">person</span>
+					</div>
+
+					<div class="teacher-details">
+						<h3>
+							{{ teacher.get_full_name|default:teacher.username }}
+						</h3>
+
+						<span class="teacher-username">
+							نام کاربری: {{ teacher.username }}
+						</span>
+					</div>
+				</div>
+
+				<div class="teacher-id">
+					#{{ teacher.id }}
+				</div>
+
+			</div>
+		{% empty %}
+			<div class="empty-state">
+				<span class="material-symbols-rounded">school</span>
+				<p>هنوز دبیر‌ای در سایت ثبت نشده است.</p>
+			</div>
+		{% endfor %}
+	</div>
+
+</div>
+{% endblock %}
