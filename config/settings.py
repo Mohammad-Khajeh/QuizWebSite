@@ -37,15 +37,14 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-	"unfold",
-
 	"django.contrib.admin",
 	"django.contrib.auth",
 	"django.contrib.contenttypes",
 	"django.contrib.sessions",
 	"django.contrib.messages",
 	"django.contrib.staticfiles",
-
+	"axes",
+	
 	"accounts",
 	"classes",
 	"quizzes",
@@ -60,6 +59,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "axes.middleware.AxesMiddleware",
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -137,6 +137,7 @@ STATICFILES_DIRS = [
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
+
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
@@ -145,45 +146,11 @@ MAILERS = {
 
 AUTH_USER_MODEL = "accounts.User"
 
-UNFOLD = {
-    "SITE_TITLE": "سایت آزمون",
-    "SITE_HEADER": "سایت آزمون",
-    "SITE_SUBHEADER": "مدیریت سامانه آزمون",
-    "SITE_SYMBOL": "school",
-    "SITE_URL": "/",
+AUTHENTICATION_BACKENDS = [
+    "axes.backends.AxesStandaloneBackend",
+    "django.contrib.auth.backends.ModelBackend",
+]
 
-    "THEME": "dark",
-    "BORDER_RADIUS": "12px",
-
-"COLORS": {
-    # بنفش متمایل به آبی
-    "primary": {
-        "50": "245 243 255",
-        "100": "237 233 254",
-        "200": "221 214 254",
-        "300": "196 181 253",
-        "400": "167 139 250",
-        "500": "139 92 246",
-        "600": "124 58 237",
-        "700": "109 40 217",
-        "800": "91 33 182",
-        "900": "76 29 149",
-        "950": "46 16 101",
-    },
-
-    # سرمه‌ای متمایل به آبی
-    "base": {
-        "50": "240 244 255",
-        "100": "224 231 255",
-        "200": "199 210 254",
-        "300": "165 180 252",
-        "400": "129 140 248",
-        "500": "99 102 241",
-        "600": "79 70 229",
-        "700": "55 48 163",
-        "800": "30 27 75",
-        "900": "20 20 55",
-        "950": "12 12 35",
-    },
-},
-}
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = 1
+AXES_RESET_ON_SUCCESS = True
