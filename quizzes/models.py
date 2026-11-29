@@ -10,6 +10,7 @@ class Quiz(models.Model):
 
 	description = models.TextField(
 		blank=True,
+		max_length=500,
 		verbose_name="توضیحات آزمون"
 	)
 

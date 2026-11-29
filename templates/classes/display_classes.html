@@ -1,86 +1,453 @@
 {% extends "base.html" %}
 
+{% block title %}مدیریت کلاس‌ها{% endblock %}
+
 {% block content %}
-<br>
-<div class="add-class-container">
-	<a href="{% url 'classes:create_new_class' %}" class="add-class-button">
-		<span class="material-symbols-rounded">add</span>
-		افزودن کلاس جدید
-	</a>
-</div>
-<br>
-<div class="add-class-container">
-	<a href="{% url 'classes:teachers' %}" class="add-class-button">
-		<span class="material-symbols-rounded">school</span>
-		مشاهده دبیران
-	</a>
-</div>
-<br>
-<div class="class-list">
-	{% for classroom in classes %}
-		<div class="class-card">
-			<div class="class-card-header">
-				<h3 class="class-name">{{ classroom.name }}</h3>
-				<span class="class-id">#{{ classroom.id }}</span>
+<div class="classes-page">
+
+	<div class="page-header">
+		<div>
+			<h1>مدیریت کلاس‌ها</h1>
+			<p>کلاس‌ها، دبیران و دانش‌آموزان را مدیریت کنید.</p>
+		</div>
+	</div>
+
+	<div class="classes-toolbar">
+		<a href="{% url 'classes:create_new_class' %}" class="toolbar-button">
+			<span class="material-symbols-rounded">add</span>
+			افزودن کلاس جدید
+		</a>
+
+		<a href="{% url 'classes:teachers' %}" class="toolbar-button secondary-button">
+			<span class="material-symbols-rounded">school</span>
+			مشاهده دبیران
+		</a>
+	</div>
+
+	<div class="class-list">
+
+		{% for classroom in classes %}
+			<div class="class-card">
+
+				<div class="class-card-header">
+					<div>
+						<h2 class="class-name">{{ classroom.name }}</h2>
+						<span class="class-id">شناسه کلاس: #{{ classroom.id }}</span>
+					</div>
+
+					<div class="class-icon">
+						<span class="material-symbols-rounded">school</span>
+					</div>
+				</div>
+
+				<div class="class-description">
+					{% if classroom.description %}
+						{{ classroom.description }}
+					{% else %}
+						توضیحی برای این کلاس ثبت نشده است.
+					{% endif %}
+				</div>
+
+				<div class="class-info">
+
+					<!-- دبیران کلاس -->
+					<div class="info-section teacher-section">
+						<div class="info-title">
+							<span class="material-symbols-rounded">person</span>
+							<span>دبیر کلاس</span>
+						</div>
+
+						<div class="teacher-list">
+						  {% if classroom.teaching_assignment %}
+								<div class="teacher-item">
+									<span class="teacher-name">
+										{{ classroom.teaching_assignment.teacher.get_full_name|default:classroom.teaching_assignment.teacher.username }}
+									</span>
+								</div>
+							{% else %}
+								<span class="no-teacher">بدون دبیر</span>
+						  {% endif %}
+						</div>
+					</div>
+
+					<!-- تعداد دانش‌آموزان -->
+					<div class="info-section">
+						<div class="info-title">
+							<span class="material-symbols-rounded">groups</span>
+							<span>تعداد دانش‌آموزان</span>
+						</div>
+
+						<div class="info-value">
+							{{ classroom.student_count }}
+							<span>نفر</span>
+						</div>
+					</div>
+
+					<!-- تاریخ ایجاد -->
+					<div class="info-section">
+						<div class="info-title">
+							<span class="material-symbols-rounded">calendar_month</span>
+							<span>تاریخ ایجاد</span>
+						</div>
+
+						<div class="info-value">
+							{{ classroom.created_at|date:"Y/m/d" }}
+						</div>
+					</div>
+
+				</div>
+
+				<div class="class-actions">
+
+					<a href="{% url 'classes:edit_class' classroom.id %}" class="action-button edit-button">
+						<span class="material-symbols-rounded">edit</span>
+						ویرایش
+					</a>
+
+					<a href="{% url 'classes:class_students' classroom.id %}" class="action-button students-button">
+						<span class="material-symbols-rounded">groups</span>
+						دانش‌آموزان
+					</a>
+
+					<form method="post" action="{% url 'classes:delete_class' classroom.id %}">
+						{% csrf_token %}
+
+						<button type="submit" class="action-button delete-button">
+							<span class="material-symbols-rounded">delete</span>
+							حذف کلاس
+						</button>
+					</form>
+
+				</div>
+
 			</div>
 
-			{% if classroom.description %}
-				<p class="class-description">
-					{{ classroom.description }}
-				</p>
-			{% else %}
-				<p class="class-description">
-					توضیحی برای این کلاس ثبت نشده است.
-				</p>
-			{% endif %}
+		{% empty %}
+			<div class="empty-state">
+				<span class="material-symbols-rounded">school</span>
+				<h2>هنوز کلاسی ایجاد نشده است</h2>
+				<p>برای شروع، اولین کلاس سایت را ایجاد کنید.</p>
 
-			<div class="class-info">
-        <span>
-        	معلم:
-        	{% if classroom.teacher %}
-        		{{ classroom.teacher.get_full_name|default:classroom.teacher.username }}
-        	{% else %}
-        		بدون معلم
-        	{% endif %}
-        </span>
-        <span>
-        	<span class="material-symbols-rounded">groups</span>
-        	تعداد دانش‌آموزان:
-        	{{ classroom.student_count }}
-        	نفر 
-        </span>
-
-				<span>
-					تاریخ ایجاد:
-					{{ classroom.created_at|date:"Y/m/d" }}
-				</span>
+				<a href="{% url 'classes:create_new_class' %}" class="toolbar-button">
+					<span class="material-symbols-rounded">add</span>
+					ایجاد کلاس
+				</a>
 			</div>
-			<div class="class-actions">
-      	<a href="{% url 'classes:edit_class' classroom.id %}" class="edit-class-button">
-      		<span class="material-symbols-rounded">edit</span>
-      		ویرایش
-      	</a>
-      
-      	<form method="post" action="{% url 'classes:delete_class' classroom.id %}">
-      		{% csrf_token %}
-      
-      		<button type="submit" class="delete-class-button">
-      			<span class="material-symbols-rounded">delete</span>
-      			حذف
-      		</button>
-      	</form>
-        <div class="class-students-action">
-        	<a href="{% url 'classes:class_students' classroom.id %}" class="edit-class-button">
-        		<span class="material-symbols-rounded">groups</span>
-        		مشاهده دانش‌آموزان
-        	</a>
-        </div>
-      </div>
-		</div>
-	{% empty %}
-		<div class="empty-state">
-			<p>هنوز کلاسی در سایت ایجاد نشده است.</p>
-		</div>
-	{% endfor %}
+		{% endfor %}
+
+	</div>
+
 </div>
+
+<style>
+.classes-page {
+	width: 100%;
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 24px 16px;
+	color: #f1f5ff;
+}
+
+.page-header {
+	margin-bottom: 28px;
+}
+
+.page-header h1 {
+	font-size: 25px;
+	font-weight: 800;
+	margin: 0 0 10px;
+}
+
+.page-header p {
+	color: #9daac7;
+	font-size: 14px;
+	margin: 0;
+	line-height: 1.8;
+}
+
+.classes-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 28px;
+}
+
+.toolbar-button {
+	min-height: 45px;
+	padding: 0 18px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	border: none;
+	border-radius: 13px;
+	color: white;
+	background: linear-gradient(135deg, #2868e8, #7044d5);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition: 0.2s ease;
+}
+
+.toolbar-button:hover {
+	filter: brightness(1.12);
+	transform: translateY(-2px);
+}
+
+.toolbar-button .material-symbols-rounded {
+	font-size: 21px;
+}
+
+.secondary-button {
+	background: rgba(106, 77, 200, 0.16);
+	border: 1px solid rgba(144, 119, 255, 0.25);
+	color: #d8d0ff;
+}
+
+.class-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 20px;
+}
+
+.class-card {
+	min-width: 0;
+	padding: 22px;
+	border-radius: 20px;
+	background: linear-gradient(
+		145deg,
+		rgba(23, 33, 65, 0.98),
+		rgba(14, 21, 44, 0.98)
+	);
+	border: 1px solid rgba(117, 133, 200, 0.2);
+	box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+	transition: 0.2s ease;
+}
+
+.class-card:hover {
+	border-color: rgba(126, 110, 255, 0.4);
+	transform: translateY(-3px);
+}
+
+.class-card-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 15px;
+	margin-bottom: 20px;
+}
+
+.class-name {
+	font-size: 19px;
+	font-weight: 800;
+	margin: 0 0 9px;
+	overflow-wrap: anywhere;
+}
+
+.class-id {
+	font-size: 12px;
+	color: #8f9bbd;
+}
+
+.class-icon {
+	width: 45px;
+	height: 45px;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 14px;
+	color: #dcd6ff;
+	background: linear-gradient(135deg, #284fbd, #6b42c8);
+}
+
+.class-icon .material-symbols-rounded {
+	font-size: 25px;
+}
+
+.class-description {
+	min-height: 45px;
+	margin-bottom: 20px;
+	color: #aeb9d7;
+	font-size: 13px;
+	line-height: 1.9;
+	overflow-wrap: anywhere;
+}
+
+.class-info {
+	display: flex;
+	flex-direction: column;
+	gap: 17px;
+	padding: 18px 0;
+	border-top: 1px solid rgba(117, 133, 200, 0.13);
+	border-bottom: 1px solid rgba(117, 133, 200, 0.13);
+}
+
+.info-section {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+}
+
+.info-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #9daac7;
+	font-size: 12px;
+}
+
+.info-title .material-symbols-rounded {
+	font-size: 19px;
+	color: #9580ff;
+}
+
+.info-value {
+	color: #edf1ff;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.info-value span {
+	font-size: 12px;
+	color: #9daac7;
+	font-weight: 400;
+}
+
+.teacher-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.teacher-item {
+	display: flex;
+	align-items: center;
+	padding: 7px 11px;
+	border-radius: 9px;
+	background: rgba(104, 77, 203, 0.14);
+	border: 1px solid rgba(142, 112, 255, 0.18);
+}
+
+.teacher-name {
+	color: #dcd6ff;
+	font-size: 12px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.no-teacher {
+	color: #d5a9b7;
+	font-size: 13px;
+}
+
+.class-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 9px;
+	margin-top: 20px;
+}
+
+.class-actions form {
+	flex: 1 1 auto;
+}
+
+.action-button {
+	min-height: 39px;
+	padding: 0 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	border-radius: 11px;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition: 0.2s ease;
+}
+
+.action-button .material-symbols-rounded {
+	font-size: 18px;
+}
+
+.edit-button {
+	color: #c9d9ff;
+	background: rgba(50, 105, 220, 0.15);
+	border: 1px solid rgba(70, 130, 255, 0.22);
+}
+
+.students-button {
+	color: #d6caff;
+	background: rgba(112, 68, 213, 0.15);
+	border: 1px solid rgba(144, 105, 255, 0.22);
+}
+
+.delete-button {
+	width: 100%;
+	color: #ffb9c5;
+	background: rgba(190, 45, 75, 0.12);
+	border: 1px solid rgba(255, 90, 120, 0.2);
+}
+
+.action-button:hover {
+	filter: brightness(1.15);
+	transform: translateY(-1px);
+}
+
+.empty-state {
+	grid-column: 1 / -1;
+	padding: 55px 20px;
+	text-align: center;
+	border: 1px dashed rgba(117, 133, 200, 0.25);
+	border-radius: 20px;
+	background: rgba(16, 24, 48, 0.55);
+}
+
+.empty-state > .material-symbols-rounded {
+	font-size: 50px;
+	color: #8174dc;
+	margin-bottom: 15px;
+}
+
+.empty-state h2 {
+	font-size: 20px;
+	margin: 0 0 12px;
+}
+
+.empty-state p {
+	color: #9daac7;
+	font-size: 14px;
+	margin: 0 0 20px;
+}
+
+@media (max-width: 600px) {
+	.classes-page {
+		padding: 18px 12px;
+	}
+
+	.page-header h1 {
+		font-size: 23px;
+	}
+
+	.class-list {
+		grid-template-columns: 1fr;
+	}
+
+	.class-card {
+		padding: 18px;
+	}
+
+	.classes-toolbar {
+		flex-direction: column;
+	}
+
+	.toolbar-button {
+		width: 100%;
+	}
+}
+</style>
 {% endblock %}

@@ -74,4 +74,4 @@ def profile_view(request):
 
 @required_role("normal")
 def teacher_request_view(request):
-    return HttpResponse("صفحه درخواست نقش معلم")
+	return HttpResponse("صفحه درخواست عضویت دبیر")

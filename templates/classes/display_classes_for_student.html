@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="teachers-page"><div class="page-header">
+	<h2>
+		<span class="material-symbols-rounded">school</span>
+		کلاس‌های موجود
+	</h2>
+
+	<p>
+		کلاس موردنظر خود را انتخاب کنید و درخواست عضویت بفرستید.
+	</p>
+</div>
+
+<div class="teachers-list">
+
+	{% for classroom in classes %}
+		<div class="teacher-card">
+
+			<div class="teacher-info">
+
+				<div class="teacher-avatar">
+					<span class="material-symbols-rounded">class</span>
+				</div>
+
+				<div class="teacher-details">
+					<h3>
+						{{ classroom.name }}
+					</h3>
+
+					<span class="teacher-username">
+						شناسه کلاس: #{{ classroom.id }}
+					</span>
+				</div>
+
+			</div>
+
+			<div class="teacher-classes">
+
+				<div class="teacher-class-item">
+
+					<div class="teacher-class-info">
+						<span class="material-symbols-rounded">school</span>
+
+						<strong>دبیر کلاس</strong>
+					</div>
+
+					<div class="teacher-details">
+						{% for assignment in classroom.teaching_assignments.all %}
+							<span class="teacher-username">
+								{{ assignment.teacher.get_full_name|default:assignment.teacher.username }}
+							</span>
+						{% empty %}
+							<span class="teacher-username">
+								هنوز دبیری برای این کلاس تعیین نشده است.
+							</span>
+						{% endfor %}
+					</div>
+
+				</div>
+
+				{% if classroom.description %}
+					<div class="teacher-class-item">
+						<div class="teacher-class-info">
+							<span class="material-symbols-rounded">description</span>
+							<strong>توضیحات</strong>
+						</div>
+
+						<p>
+							{{ classroom.description }}
+						</p>
+					</div>
+				{% endif %}
+
+				<div class="page-actions">
+
+					{% if classroom.id in member_class_ids %}
+
+						<span class="view-students-button">
+							<span class="material-symbols-rounded">check_circle</span>
+							عضو این کلاس هستید
+						</span>
+
+					{% elif classroom.id in requested_class_ids %}
+
+						<span class="view-students-button">
+							<span class="material-symbols-rounded">hourglass_top</span>
+							درخواست در انتظار بررسی
+						</span>
+
+					{% else %}
+
+						<form method="post"
+							  action="{% url 'classes:request_membership' classroom.id %}">
+							{% csrf_token %}
+
+							<button type="submit" class="add-class-button">
+								<span class="material-symbols-rounded">person_add</span>
+								درخواست عضویت
+							</button>
+						</form>
+
+					{% endif %}
+
+				</div>
+
+			</div>
+
+		</div>
+
+	{% empty %}
+
+		<div class="empty-state">
+			<span class="material-symbols-rounded">class</span>
+			<p>در حال حاضر کلاسی برای عضویت وجود ندارد.</p>
+		</div>
+
+	{% endfor %}
+
+</div>
+
+</div>
+{% endblock %}

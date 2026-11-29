@@ -13,13 +13,19 @@
 			<p>{{ classroom.name }}</p>
 		{% endif %}
 	</div>
-    <div class="page-actions">
-  	<a href="{% url 'classes:add_student' classroom.id %}" class="add-class-button">
-  		<span class="material-symbols-rounded">person_add</span>
-  		افزودن دانش‌آموز
-  	</a>
-  </div>
+
+	{% if request.user.role == "admin" %}
+		<div class="page-actions">
+			<a href="{% url 'classes:add_student' classroom.id %}"
+			   class="add-class-button">
+				<span class="material-symbols-rounded">person_add</span>
+				افزودن دانش‌آموز
+			</a>
+		</div>
+	{% endif %}
+
 	<div class="students-list">
+
 		{% for student in students %}
 			<div class="student-card">
 
@@ -38,23 +44,30 @@
 						</span>
 					</div>
 				</div>
-				<form method="post" action="{% url 'classes:expel_student' student.classroom.id student.student.id %}">
-        	{% csrf_token %}
-        	<button type="submit" class="btn btn-danger">
-        		اخراج
-        	</button>
-        </form>
-				<div class="student-id">
-					#{{ student.student.id }}
-				</div>
+
+				{% if request.user.role == "admin" %}
+					<form method="post"
+						  action="{% url 'classes:expel_student' student.classroom.id student.student.id %}">
+						{% csrf_token %}
+
+						<button type="submit"
+								class="btn btn-danger"
+								onclick="return confirm('آیا از اخراج دانش‌آموز مطمئن هستید؟')">
+							<span class="material-symbols-rounded">person_remove</span>
+							اخراج
+						</button>
+					</form>
+				{% endif %}
 
 			</div>
+
 		{% empty %}
 			<div class="empty-state">
 				<span class="material-symbols-rounded">person_off</span>
 				<p>هنوز دانش‌آموزی در این کلاس عضو نشده است.</p>
 			</div>
 		{% endfor %}
+
 	</div>
 
 </div>

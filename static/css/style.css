@@ -1529,3 +1529,292 @@ input[type="checkbox"]:disabled {
 	opacity: 0.5;
 	cursor: not-allowed;
 }
+
+/* کارت ویرایش دبیر */
+.teacher-edit-card {
+	display: block !important;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+
+	box-sizing: border-box;
+	padding: 24px;
+
+	overflow: hidden;
+}
+
+/* اطلاعات دبیر در بالای کارت */
+.teacher-edit-card .teacher-info {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center;
+	justify-content: flex-start;
+
+	width: 100%;
+	min-width: 0;
+
+	gap: 14px;
+	margin-bottom: 28px;
+
+	box-sizing: border-box;
+}
+
+/* بخش نام دبیر */
+.teacher-edit-card .teacher-details {
+	display: block !important;
+
+	flex: 1;
+	width: auto;
+	min-width: 0;
+
+	text-align: right;
+
+	overflow-wrap: anywhere;
+	word-break: normal;
+}
+
+/* نام دبیر */
+.teacher-edit-card .teacher-details h3 {
+	width: 100%;
+	margin: 0 0 10px;
+
+	font-size: 1.2rem;
+
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+/* نام کاربری */
+.teacher-edit-card .teacher-username {
+	display: block;
+
+	width: 100%;
+	margin-bottom: 8px;
+
+	font-size: 0.95rem;
+}
+
+/* شناسه دبیر */
+.teacher-edit-card .teacher-id {
+	display: block !important;
+
+	width: 100%;
+	margin-top: 8px;
+
+	font-size: 0.85rem;
+}
+
+/* فرم تغییر کلاس */
+.teacher-edit-card .teacher-assignment-form {
+	display: block !important;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+
+	box-sizing: border-box;
+}
+
+/* فیلد کلاس */
+.teacher-edit-card .form-group {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: stretch !important;
+
+	width: 100%;
+	min-width: 0;
+
+	gap: 10px;
+	margin-bottom: 24px;
+
+	box-sizing: border-box;
+}
+
+/* عنوان کلاس */
+.teacher-edit-card .form-group label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+
+	width: 100%;
+
+	text-align: right;
+}
+
+/* کادر انتخاب کلاس */
+.teacher-edit-card select {
+	display: block;
+
+	width: 100% !important;
+	max-width: 100%;
+	min-width: 0;
+
+	box-sizing: border-box;
+}
+
+/* بخش دکمه‌ها */
+.teacher-edit-card .teacher-edit-actions {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: stretch !important;
+
+	width: 100%;
+	min-width: 0;
+
+	gap: 12px;
+	margin-top: 20px;
+
+	box-sizing: border-box;
+}
+
+/* اصلاح اندازه دکمه ذخیره */
+.teacher-edit-card .teacher-edit-actions .add-class-button {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+
+	width: 100% !important;
+	max-width: 100%;
+	min-width: 0;
+
+	min-height: 52px;
+	height: auto;
+
+	padding: 14px 16px !important;
+	margin: 0;
+
+	font-size: 1rem;
+	line-height: 1.5;
+
+	gap: 8px;
+
+	box-sizing: border-box;
+}
+
+/* دکمه بازگشت */
+.teacher-edit-card .teacher-edit-actions .view-students-button {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+
+	width: 100% !important;
+	max-width: 100%;
+	min-width: 0;
+
+	min-height: 48px;
+	height: auto;
+
+	padding: 12px 16px;
+	margin: 0;
+
+	box-sizing: border-box;
+	text-align: center;
+}
+
+/* موبایل */
+@media (max-width: 480px) {
+	.teacher-edit-card {
+		padding: 18px;
+	}
+
+	.teacher-edit-card .teacher-info {
+		gap: 12px;
+		margin-bottom: 24px;
+	}
+
+	.teacher-edit-card .teacher-details h3 {
+		font-size: 1.1rem;
+	}
+
+	.teacher-edit-card .teacher-edit-actions .add-class-button {
+		min-height: 48px;
+		padding: 12px 14px !important;
+	}
+}
+.view-button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.quiz-form-page {
+	display: flex;
+	justify-content: center;
+	padding: 35px 16px;
+}
+
+.quiz-form-card {
+	width: 100%;
+	max-width: 520px;
+	padding: 28px;
+	border-radius: 20px;
+
+	background: rgba(18, 25, 48, 0.82);
+	border: 1px solid rgba(130, 120, 255, 0.18);
+
+	box-shadow:
+		0 12px 35px rgba(0, 0, 0, 0.35),
+		0 0 25px rgba(80, 100, 255, 0.08);
+
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+}
+
+.quiz-form-card .page-header {
+	margin-bottom: 24px;
+	text-align: center;
+}
+
+.quiz-form-card .page-header h1 {
+	font-size: 1.4rem;
+	margin-bottom: 8px;
+}
+
+.quiz-form-card .page-header p {
+	font-size: 0.9rem;
+	opacity: 0.7;
+	line-height: 1.8;
+}
+
+.quiz-form {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.quiz-form .form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.quiz-form .form-group label {
+	font-size: 0.9rem;
+	color: #d7d9ff;
+}
+
+.quiz-form .form-input {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.quiz-form .gradient-button {
+	width: 100%;
+	margin-top: 8px;
+	justify-content: center;
+}
+
+@media (max-width: 600px) {
+	.quiz-form-card {
+		padding: 22px 18px;
+		border-radius: 16px;
+	}
+}
+
+.question-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}

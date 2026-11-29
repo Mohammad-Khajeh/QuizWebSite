@@ -12,7 +12,7 @@
 			کلاس و دبیر موردنظر را انتخاب کنید.
 		</p>
 
-		<form method="post">
+		<form method="post" action="{% url 'classes:add_teacher' %}">
 			{% csrf_token %}
 
 			{% if form.non_field_errors %}
@@ -54,7 +54,7 @@
 			</button>
 
 			<a href="{% url 'classes:manage_classes' %}"
-			   class="btn btn-secondary">
+			   class="btn">
 				بازگشت
 			</a>
 		</form>

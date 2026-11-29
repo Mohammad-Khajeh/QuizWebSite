@@ -2,15 +2,16 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.db.models import Q
 
-from .models import Class, ClassMembership
+from .models import Class, ClassMembership, TeachingAssignment
 from accounts.models import User
+
 
 
 class CreateClassForm(forms.ModelForm):
 	teacher = forms.ModelChoiceField(
-		queryset=User.objects.filter(role="teacher"),
+		queryset=User.objects.filter(Q(role="teacher") | Q(role="normal")),
 		label="معلم کلاس",
-		empty_label="انتخاب معلم",
+		empty_label="دبیری انتخواب نشده",
 		required=False
 	)
 
@@ -72,10 +73,38 @@ class AddStudentsForm(forms.Form):
 
 		if self.classroom:
 			approved_students = ClassMembership.objects.filter(
-				classroom=self.classroom,
-				status=ClassMembership.Status.APPROVED
+				classroom=self.classroom
 			).values_list("student_id", flat=True)
 
 			self.fields["students"].queryset = User.objects.filter(
 				Q(role="normal") | Q(role="student")
 			).exclude(id__in=approved_students)
+
+
+class TeachingAssignmentForm(forms.ModelForm):
+	classroom = forms.ModelChoiceField(
+		queryset=Class.objects.none(),
+		label="کلاس",
+		empty_label="یک کلاس انتخاب کنید"
+	)
+
+	class Meta:
+		model = TeachingAssignment
+		fields = ["classroom"]
+
+	def __init__(self, *args, **kwargs):
+		super().__init__(*args, **kwargs)
+	
+		# تمام کلاس‌های بدون دبیر
+		available_classes = Class.objects.filter(
+			teaching_assignment__isnull=True
+		)
+	
+		# هنگام ویرایش، کلاس فعلی دبیر هم قابل انتخاب باشد
+		if self.instance and self.instance.pk:
+			available_classes = Class.objects.filter(
+				Q(teaching_assignment__isnull=True) |
+				Q(teaching_assignment=self.instance)
+			)
+	
+		self.fields["classroom"].queryset = available_classes.distinct()

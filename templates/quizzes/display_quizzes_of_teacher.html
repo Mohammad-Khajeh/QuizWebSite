@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="teachers-page">
+
+	<div class="page-header">
+		<h2>
+			<span class="material-symbols-rounded">quiz</span>
+			آزمون‌های من
+		</h2>
+		<p>آزمون‌هایی که برای کلاس‌های خود ایجاد کرده‌اید.</p>
+	</div>
+
+	<div class="teachers-list">
+
+		{% for quiz in quizzes %}
+			<div class="teacher-card">
+
+				<div class="teacher-info">
+					<div class="teacher-avatar">
+						<span class="material-symbols-rounded">quiz</span>
+					</div>
+
+					<div class="teacher-details">
+						<h3>{{ quiz.title }}</h3>
+
+						<span class="teacher-username">
+							{{ quiz.description|default:"بدون توضیحات" }}
+						</span>
+
+						<div class="teacher-id">
+							تاریخ ایجاد:
+							{{ quiz.created_at|date:"Y/m/d" }}
+						</div>
+					</div>
+				</div>
+        <div>
+  				<div class="class-actions">
+  
+  					<a href="{% url 'quizzes:edit_quiz' quiz.id %}"
+  						class="btn button-edit">
+  						<span class="material-symbols-rounded">edit</span>
+  						ویرایش
+  					</a>
+  
+  					<form method="post"
+  						action="{% url 'quizzes:delete_quiz' quiz.classroom.id quiz.id %}"
+  						onsubmit="return confirm('آیا از حذف این آزمون مطمئن هستید؟');">
+  
+  						{% csrf_token %}
+  
+  						<button type="submit" class="btn button-delete">
+  							<span class="material-symbols-rounded">delete</span>
+  							حذف
+  						</button>
+  					</form>
+          </div>
+  				<div>
+  				  <a href="{% url 'quizzes:show_quiz' quiz.id %}" class="btn btn-primary" style="display: flex; justify-content: center; align-items: center; height: 40px; width: 170px">مشاهده آزمون</a>
+  				</div>
+				</div>
+
+			</div>
+
+		{% empty %}
+			<div class="empty-state">
+				<span class="material-symbols-rounded">quiz</span>
+				<h3>هنوز آزمونی ندارید</h3>
+				<p>برای کلاس‌های خود آزمون ایجاد کنید.</p>
+			</div>
+		{% endfor %}
+
+	</div>
+</div>
+{% endblock %}

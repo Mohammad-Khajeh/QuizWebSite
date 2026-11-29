@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="teachers-page">
+
+	<div class="page-header">
+		<h2>
+			<span class="material-symbols-rounded">edit</span>
+			ویرایش کلاس دبیر
+		</h2>
+
+		<p>
+			کلاس تدریس دبیر را تغییر دهید.
+		</p>
+	</div>
+
+	<div class="teachers-list">
+
+		<div class="teacher-card teacher-edit-card">
+
+			<!-- اطلاعات دبیر -->
+			<div class="teacher-info">
+
+				<div class="teacher-avatar">
+					<span class="material-symbols-rounded">person</span>
+				</div>
+
+				<div class="teacher-details">
+
+					<h3>
+						{{ assignment.teacher.get_full_name|default:assignment.teacher.username }}
+					</h3>
+
+					<span class="teacher-username">
+						نام کاربری:
+						{{ assignment.teacher.username }}
+					</span>
+
+				</div>
+
+			</div>
+			<!-- فرم تغییر کلاس -->
+			<form method="post" class="teacher-assignment-form">
+				{% csrf_token %}
+
+				<div class="form-group">
+
+					<label for="{{ form.classroom.id_for_label }}">
+						<span class="material-symbols-rounded">class</span>
+						کلاس تدریس
+					</label>
+
+					{{ form.classroom }}
+
+					{% for error in form.classroom.errors %}
+						<p class="form-error">
+							{{ error }}
+						</p>
+					{% endfor %}
+
+				</div>
+
+				{% for error in form.non_field_errors %}
+					<p class="form-error">
+						{{ error }}
+					</p>
+				{% endfor %}
+
+				<!-- دکمه‌ها -->
+				<div class="teacher-edit-actions">
+
+					<button type="submit" class="add-class-button">
+						<span class="material-symbols-rounded">save</span>
+						ذخیره تغییرات
+					</button>
+          <br>
+					<a href="{% url 'classes:teachers' %}"
+					   class="view-students-button">
+						<span class="material-symbols-rounded">arrow_back</span>
+						بازگشت
+					</a>
+
+				</div>
+
+			</form>
+
+		</div>
+
+	</div>
+
+</div>
+{% endblock %}

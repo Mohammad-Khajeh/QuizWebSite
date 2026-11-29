@@ -4,7 +4,7 @@ from . import views
 app_name = "classes"
 
 urlpatterns = [
-    path("request-membership/", views.request_membership_view, name="request_membership"),
+    path("request-membership/<int:class_id>/", views.request_membership_view, name="request_membership"),
     path("my/", views.my_classes_view, name="my_classes"),
     path("managed/", views.managed_classes_view, name="managed_classes"),
     path("management/", views.manage_classes_view, name="manage_classes"),
@@ -38,13 +38,23 @@ urlpatterns = [
 		name="add_teacher"
 	),
 	path(
-		"management/<int:class_id>/teachers/change/",
-		views.change_teacher_view,
+		"management/teachers/change/<int:assignment_id>/",
+		views.edit_teacher_assignment_view,
 		name="change_teacher"
+	),
+	path(
+		"management/teachers/remove/<int:assignment_id>/",
+		views.remove_teacher_view,
+		name="remove_teacher"
 	),
 	path(
 	"management/<int:class_id>/students/<int:student_id>/expel",
 	views.expel_student_view,
 	name="expel_student"
-	)
+	),
+#	path(
+#	"request-membership/<int:class_id>/",
+#	views.request_membership,
+#	name="request_membership"
+#	)
 ]

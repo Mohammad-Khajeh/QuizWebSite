@@ -9,14 +9,16 @@
 			دبیران سایت
 		</h2>
 
-		<p>فهرست دبیران ثبت‌شده در سایت</p>
+		<p>فهرست دبیران و کلاس‌های تدریس آن‌ها</p>
 	</div>
-  <div class="page-actions">
-  	<a href="{% url 'classes:add_teacher' %}" class="add-class-button">
-  		<span class="material-symbols-rounded">person_add</span>
-  		افزودن دبیر
-  	</a>
-  </div>
+
+	<div class="page-actions">
+		<a href="{% url 'classes:add_teacher' %}" class="add-class-button">
+			<span class="material-symbols-rounded">person_add</span>
+			افزودن دبیر
+		</a>
+	</div>
+
 	<div class="teachers-list">
 		{% for teacher in teachers %}
 			<div class="teacher-card">
@@ -36,16 +38,60 @@
 						</span>
 					</div>
 				</div>
+        <br>
+				<div class="teacher-classes">
+					<h3>
+						<span class="material-symbols-rounded">class</span>
+						کلاس‌های تدریس
+					</h3>
 
-				<div class="teacher-id">
-					#{{ teacher.id }}
+					{% for assignment in teacher.teaching_assignments.all %}
+						<div class="teacher-class-item">
+
+							<div class="teacher-class-info">
+								<span class="material-symbols-rounded">menu_book</span>
+								<strong>
+									{{ assignment.classroom.name }}
+								</strong>
+							</div>
+
+							<div class="class-actions">
+
+								<a href="{% url 'classes:change_teacher' assignment.id %}"
+								   class="view-students-button">
+									<span class="material-symbols-rounded">edit</span>
+									تغییر کلاس
+								</a>
+
+								<form method="post"
+									  action="{% url 'classes:remove_teacher' assignment.id %}">
+									{% csrf_token %}
+
+									<button type="submit"
+											class="remove-student-button"
+											onclick="return confirm('آیا از اخراج این دبیر از کلاس مطمئن هستید؟')">
+										<span class="material-symbols-rounded">person_remove</span>
+										اخراج
+									</button>
+								</form>
+
+							</div>
+
+						</div>
+					{% empty %}
+						<div class="empty-state">
+							<span class="material-symbols-rounded">class</span>
+							<p>این دبیر هنوز کلاسی ندارد.</p>
+						</div>
+					{% endfor %}
+
 				</div>
 
 			</div>
 		{% empty %}
 			<div class="empty-state">
 				<span class="material-symbols-rounded">school</span>
-				<p>هنوز دبیر‌ای در سایت ثبت نشده است.</p>
+				<p>هنوز دبیری در سایت ثبت نشده است.</p>
 			</div>
 		{% endfor %}
 	</div>

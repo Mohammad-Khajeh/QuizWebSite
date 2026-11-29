@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="teachers-page">
+
+	<div class="page-header">
+		<h2>
+			<span class="material-symbols-rounded">school</span>
+			کلاس‌های من
+		</h2>
+		<p>کلاس‌هایی که تدریس آن‌ها به شما واگذار شده است.</p>
+	</div>
+
+	<div class="teachers-list">
+
+		{% for assignment in classes %}
+			<div class="teacher-card">
+
+				<div class="teacher-info">
+					<div class="teacher-avatar">
+						<span class="material-symbols-rounded">class</span>
+					</div>
+
+					<div class="teacher-details">
+						<h3>{{ assignment.classroom.name }}</h3>
+
+						<span class="teacher-username">
+							{{ assignment.classroom.description|default:"بدون توضیحات" }}
+						</span>
+
+						<div class="teacher-id">
+							تاریخ واگذاری:
+							{{ assignment.assigned_at|date:"Y/m/d" }}
+						</div>
+					</div>
+				</div>
+
+				<div class="class-actions", style="display: flex; flex-direction: column;">
+					{% if quiz %}
+						<a href="{% url 'quizzes:create_quiz' assignment.classroom.id %}"
+						   class="add-class-button", style="height: 35px; width: 160px;">
+							<span class="material-symbols-rounded">add_circle</span>
+							افزودن آزمون
+						</a>
+						<a href="{% url 'quizzes:quiz_of_teacher' assignment.classroom.id %}" class="add-class-button" style="height: 35px; width: 160px;">
+              <span class="material-symbols-rounded">visibility</span>
+              نمایش آزمون‌ها
+						</a>
+          {% else %}
+  					<a href="{% url 'classes:class_students' assignment.classroom.id %}"
+  					   class="action-button students-button">
+  						<span class="material-symbols-rounded">groups</span>
+  						نمایش دانش‌آموزان
+  					</a>
+					{% endif %}
+				</div>
+
+			</div>
+
+		{% empty %}
+			<div class="empty-state">
+				<span class="material-symbols-rounded">class</span>
+				<h3>هنوز کلاسی ندارید</h3>
+				<p>کلاسی برای تدریس به شما واگذار نشده است.</p>
+			</div>
+		{% endfor %}
+
+	</div>
+</div>
+<style>
+  
+.action-button {
+	min-height: 39px;
+	padding: 0 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	border-radius: 11px;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition: 0.2s ease;
+}
+
+.action-button .material-symbols-rounded {
+	font-size: 18px;
+}
+
+.students-button {
+	color: #d6caff;
+	background: rgba(112, 68, 213, 0.15);
+	border: 1px solid rgba(144, 105, 255, 0.22);
+}
+</style>
+{% endblock %}
