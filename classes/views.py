@@ -45,9 +45,33 @@ def request_membership_view(request, class_id):
 	)
 
 @required_role("student")
-def my_classes_view(request):
-    return HttpResponse("صفحه کلاس‌های من")
+def student_classes_view(request):
+    memberships = (
+        ClassMembership.objects
+        .filter(student=request.user)
+        .select_related("classroom")
+        .order_by("-joined_at")
+    )
 
+    context = {
+        "memberships": memberships,
+    }
+    if request.GET.get("take_quiz"):
+    	context["quiz"] = True
+
+    return render(
+        request,
+        "classes/student_classes.html",
+        context
+    )
+
+@required_role("student")
+def student_leaves_class_view(request: User, class_id):
+	membership = get_object_or_404(ClassMembership, classroom__id=class_id, student=request.user).delete()
+	if not ClassMembership.objects.filter(student=request.user).exists():
+		request.user.role = "normal"; request.user.save(update_fields=["role"])
+		return redirect("accounts:home")
+	return redirect("classes:student_classes")
 
 @required_role("teacher")
 def managed_classes_view(request):
@@ -164,7 +188,7 @@ def edit_class_view(request, class_id):
 
 @required_role("admin")
 def delete_class_view(request, class_id):
-	classroom = Class.objects.get(id=class_id)
+	classroom = get_object_or_404(Class, id=class_id)
 	teacher = TeachingAssignment.objects.filter(classroom=classroom)
 	if teacher:
 		user = User.objects.get(id=teacher[0].teacher.id)
@@ -186,7 +210,7 @@ def display_class_teachers(request):
 
 required_role("admin", "teacher")
 def display_class_students(request, class_id):
-	classroom = Class.objects.get(id=class_id)
+	classroom = get_object_or_404(Class, id=class_id)
 	
 	if not classroom:
 		return HttpResponse("این کلاس وجود ندارد")
@@ -197,7 +221,7 @@ def display_class_students(request, class_id):
 
 @required_role("admin")
 def add_student_view(request, class_id):
-	classroom = Class.objects.get(id=class_id)
+	classroom = get_object_or_404(Class, id=class_id)
 	form = forms.AddStudentsForm(
 		request.POST or None,
 		classroom=classroom

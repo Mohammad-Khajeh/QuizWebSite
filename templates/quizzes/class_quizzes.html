@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h1>آزمون‌های کلاس</h1>
+        <p>آزمون‌های موجود در این کلاس</p>
+    </div>
+
+    <div class="quizzes-grid">
+
+        {% for quiz in quizzes %}
+
+            <div class="quiz-card">
+
+                <div class="quiz-card-header">
+                    <div class="quiz-icon">
+                        <span class="material-symbols-rounded">quiz</span>
+                    </div>
+
+                    <h3>{{ quiz.title }}</h3>
+                </div>
+
+                <p class="quiz-description">
+                    {{ quiz.description|default:"توضیحی برای این آزمون ثبت نشده است." }}
+                </p>
+
+                <div class="quiz-info">
+                    <span class="material-symbols-rounded">calendar_month</span>
+                    <span>
+                        تاریخ ایجاد:
+                        {{ quiz.created_at|date:"Y/m/d" }}
+                    </span>
+                </div>
+
+                <div class="quiz-card-actions">
+                    <a href="{% url 'quizzes:take_quiz' quiz.id %}"
+                       class="btn btn-primary">
+                        <span class="material-symbols-rounded">play_arrow</span>
+                        شروع آزمون
+                    </a>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <span class="material-symbols-rounded">quiz</span>
+                <h3>هنوز آزمونی ثبت نشده است</h3>
+                <p>در حال حاضر آزمونی برای این کلاس وجود ندارد.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

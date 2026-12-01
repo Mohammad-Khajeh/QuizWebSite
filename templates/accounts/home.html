@@ -93,35 +93,6 @@
 
             <!-- Normal User -->
             {% if user.role == "normal" %}
-
-                <a href="{% url 'accounts:profile' %}"
-                   class="service-card">
-
-                    <div class="service-icon purple-icon">
-                        <span class="material-symbols-rounded">
-                            person
-                        </span>
-                    </div>
-
-                    <div class="service-content">
-                        <h3>مدیریت حساب کاربری</h3>
-
-                        <p>
-                            مشاهده و مدیریت اطلاعات حساب کاربری
-                        </p>
-                    </div>
-
-                    <div class="service-footer">
-                        <span>ورود به بخش</span>
-
-                        <span class="material-symbols-rounded">
-                            arrow_back
-                        </span>
-                    </div>
-
-                </a>
-
-
                 <a href="{% url 'classes:request_membership' 1 %}"
                    class="service-card">
 
@@ -181,7 +152,7 @@
             <!-- Student -->
             {% elif user.role == "student" %}
 
-                <a href="{% url 'classes:my_classes' %}"
+                <a href="{% url 'classes:student_classes' %}"
                    class="service-card">
 
                     <div class="service-icon blue-icon">
@@ -209,7 +180,7 @@
                 </a>
 
 
-                <a href="{% url 'quizzes:available' %}"
+                <a href="{% url 'classes:student_classes' %}?take_quiz=1"
                    class="service-card">
 
                     <div class="service-icon purple-icon">

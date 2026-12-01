@@ -9,11 +9,7 @@ from .forms import QuizForm, QuestionFormSet
 
 app_name = "quizzes"
 
-@required_role("student")
-def available_quizzes_view(request):
-    return HttpResponse("صفحه آزمون‌های قابل دسترس")
-
-
+#for teacher
 @required_role("teacher")
 def manage_quizzes_view(request):
     classes = TeachingAssignment.objects.filter(teacher=request.user)
@@ -113,8 +109,20 @@ def delete_quiz_view(request, class_id, quiz_id):
 	get_object_or_404(Quiz, id=quiz_id).delete()
 	return redirect("quizzes:quiz_of_teacher", class_id)
 
-@required_role("student", "teacher")
+@required_role("teacher")
 def show_quiz_view(request, quiz_id):
 	quiz = get_object_or_404(Quiz, id=quiz_id)
 	
 	return render(request, "quizzes/show_quiz.html", {"quiz": quiz})
+
+#for student
+@required_role("student")
+def class_quizzes_view(request, class_id):
+	quizzes = Quiz.objects.filter(classroom=class_id)
+	
+	return render(request, "quizzes/class_quizzes.html", {"quizzes": quizzes})
+	
+#Take quiz
+@required_role("student")
+def take_quiz_view(request, quiz_id):
+	pass

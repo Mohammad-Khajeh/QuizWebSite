@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h1>کلاس‌های من</h1>
+        <p>کلاس‌هایی که در آن‌ها عضو هستید</p>
+    </div>
+
+    {% if not quiz %}
+        <div class="page-actions">
+            <a href="{% url 'classes:request_membership' 1 %}"
+               class="btn btn-primary">
+                <span class="material-symbols-rounded">add</span>
+                درخواست عضویت در کلاس
+            </a>
+        </div>
+    {% endif %}
+
+    <div class="classes-grid">
+
+        {% for membership in memberships %}
+            <br>
+            <div class="class-card">
+
+                <div class="class-card-header">
+                    <div class="class-icon">
+                        <span class="material-symbols-rounded">school</span>
+                    </div>
+
+                    <h3>{{ membership.classroom.name }}</h3>
+                </div>
+
+                <p class="class-description">
+                    {{ membership.classroom.description|default:"توضیحی برای این کلاس ثبت نشده است." }}
+                </p>
+
+                <div class="class-info">
+                    <span>
+                        <span class="material-symbols-rounded">calendar_month</span>
+                        تاریخ عضویت:
+                        {{ membership.joined_at|date:"Y/m/d" }}
+                    </span>
+                </div>
+
+                <br>
+
+                {% if quiz %}
+
+                    <a href="{% url 'quizzes:class_quizzes' membership.classroom.id %}"
+                       class="btn btn-primary">
+                        <span class="material-symbols-rounded">quiz</span>
+                        آزمون‌های این کلاس
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'classes:student_leaves_class' membership.classroom.id %}"
+                       class="btn btn-danger">
+                        <span class="material-symbols-rounded">logout</span>
+                        خروج از کلاس
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <span class="material-symbols-rounded">school</span>
+                <h3>هنوز عضو کلاسی نیستید</h3>
+                <p>
+                    برای دسترسی به آزمون‌ها، ابتدا درخواست عضویت در یک کلاس ثبت کنید.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
