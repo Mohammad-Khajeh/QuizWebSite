@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}نتیجه آزمون | سایت آزمون{% endblock %}
+
+{% block content %}
+<div class="result-container">
+
+	<div class="result-card">
+
+		<h1>نتیجه آزمون</h1>
+		<h2>{{ attempt.quiz.title }}</h2>
+
+		<div class="score-box">
+			<p>نمره شما</p>
+			<h2>{{ score_percent }}٪</h2>
+		</div>
+
+		<div class="result-info">
+			<p>
+				تعداد سؤال‌ها:
+				{{ total_questions }}
+			</p>
+
+			<p>
+				پاسخ‌های صحیح:
+				{{ correct_count }}
+			</p>
+
+			<p>
+				تاریخ پایان:
+				{{ attempt.finished_at|date:"Y/m/d - H:i" }}
+			</p>
+		</div>
+
+	</div>
+
+	<div class="answers-card">
+
+		<h2>بررسی پاسخ‌ها</h2>
+
+		{% for answer in attempt.answers.all %}
+			<div class="answer-item">
+
+				<h3>
+					سؤال {{ forloop.counter }}:
+					{{ answer.question.text }}
+				</h3>
+
+				{% if answer.is_correct %}
+					<p class="correct-text">
+						پاسخ شما صحیح است.
+					</p>
+				{% else %}
+					<p class="wrong-text">
+						پاسخ شما نادرست است.
+					</p>
+				{% endif %}
+
+				<p>
+					پاسخ شما:
+					{% if answer.selected_choice %}
+						{{ answer.selected_choice.text }}
+					{% else %}
+						پاسخی ثبت نشده است.
+					{% endif %}
+				</p>
+
+				{% for choice in answer.question.choices.all %}
+					{% if choice.is_correct %}
+						<p class="correct-answer">
+							پاسخ صحیح:
+							{{ choice.text }}
+						</p>
+					{% endif %}
+				{% endfor %}
+
+			</div>
+		{% empty %}
+			<p>پاسخی برای این آزمون ثبت نشده است.</p>
+		{% endfor %}
+
+	</div>
+
+	<div class="result-actions">
+		<a href="{% url 'quizzes:class_quizzes' attempt.quiz.classroom.id %}">
+			بازگشت به آزمون‌های کلاس
+		</a>
+
+		<a href="{% url 'results:my_results' %}">
+			مشاهده نتایج من
+		</a>
+	</div>
+
+</div>
+{% endblock %}

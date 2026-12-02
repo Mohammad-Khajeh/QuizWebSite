@@ -36,7 +36,7 @@
                 </div>
 
                 <div class="quiz-card-actions">
-                    <a href="{% url 'quizzes:take_quiz' quiz.id %}"
+                    <a href="{% url 'quizzes:take_quiz' %}?quiz_id={{quiz.id}}&question_number=1"
                        class="btn btn-primary">
                         <span class="material-symbols-rounded">play_arrow</span>
                         شروع آزمون

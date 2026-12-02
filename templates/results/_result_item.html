@@ -1,0 +1,68 @@
+<div
+	class="result-card result-item"
+	data-attempt-id="{{ attempt.id }}"
+>
+
+	<div class="result-info">
+
+		<h2>
+			{{ attempt.quiz.title }}
+		</h2>
+
+		<div class="result-meta">
+
+			<span>
+				{{ attempt.finished_at|date:"Y/m/d - H:i" }}
+			</span>
+
+			{% if attempt.status == "COMPLETED" %}
+
+				<span class="result-status status-completed">
+					تکمیل‌شده
+				</span>
+
+			{% elif attempt.status == "EXPIRED" %}
+
+				<span class="result-status status-expired">
+					پایان‌یافته
+				</span>
+
+			{% endif %}
+
+		</div>
+
+	</div>
+
+
+	<div class="result-score">
+
+		<span>نمره</span>
+
+		<strong>
+			{{ attempt.score }}٪
+		</strong>
+
+	</div>
+
+
+	<div class="result-details">
+
+		<span>پاسخ صحیح</span>
+
+		<strong>
+			{{ attempt.correct_count }}
+			از
+			{{ attempt.total_questions }}
+		</strong>
+
+	</div>
+
+
+	<a
+		href="{% url 'quizzes:attempt_result' attempt_id=attempt.id %}"
+		class="result-action"
+	>
+		مشاهده نتیجه
+	</a>
+
+</div>

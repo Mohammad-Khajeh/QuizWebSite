@@ -1,0 +1,806 @@
+{% extends "base.html" %}
+
+{% block title %}نتایج آزمون‌های من{% endblock %}
+
+{% block content %}
+
+<style>
+	.results-page {
+		max-width: 1000px;
+		margin: 0 auto;
+		padding: 24px 16px;
+		color: #e5e7eb;
+	}
+
+	.results-header {
+		margin-bottom: 24px;
+	}
+
+	.results-header h1 {
+		font-size: 26px;
+		font-weight: 800;
+		margin-bottom: 8px;
+		color: #f8fafc;
+	}
+
+	.results-header p {
+		color: #94a3b8;
+		font-size: 14px;
+		margin: 0;
+	}
+
+	.results-list {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.result-card {
+		background: linear-gradient(
+			145deg,
+			#111827,
+			#0b1120
+		);
+		border: 1px solid #263449;
+		border-radius: 18px;
+		padding: 20px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		transition: border-color 0.2s ease,
+					transform 0.2s ease;
+	}
+
+	.result-card:hover {
+		border-color: #6366f1;
+		transform: translateY(-2px);
+	}
+
+	.result-info {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.result-info h2 {
+		font-size: 18px;
+		font-weight: 700;
+		color: #f1f5f9;
+		margin: 0 0 12px;
+		overflow-wrap: anywhere;
+	}
+
+	.result-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px;
+		color: #94a3b8;
+		font-size: 13px;
+	}
+
+	.result-status {
+		display: inline-flex;
+		align-items: center;
+		padding: 5px 11px;
+		border-radius: 999px;
+		font-size: 12px;
+		font-weight: 700;
+	}
+
+	.status-completed {
+		background: rgba(34, 197, 94, 0.12);
+		color: #4ade80;
+		border: 1px solid rgba(34, 197, 94, 0.25);
+	}
+
+	.status-expired {
+		background: rgba(239, 68, 68, 0.12);
+		color: #f87171;
+		border: 1px solid rgba(239, 68, 68, 0.25);
+	}
+
+	.status-in-progress {
+		background: rgba(234, 179, 8, 0.12);
+		color: #facc15;
+		border: 1px solid rgba(234, 179, 8, 0.25);
+	}
+
+	.result-score {
+		text-align: center;
+		min-width: 90px;
+	}
+
+	.result-score span {
+		display: block;
+		font-size: 12px;
+		color: #94a3b8;
+		margin-bottom: 5px;
+	}
+
+	.result-score strong {
+		font-size: 25px;
+		font-weight: 800;
+		color: #a5b4fc;
+	}
+
+	.result-details {
+		text-align: center;
+		min-width: 90px;
+	}
+
+	.result-details span {
+		display: block;
+		font-size: 12px;
+		color: #94a3b8;
+		margin-bottom: 5px;
+	}
+
+	.result-details strong {
+		font-size: 15px;
+		color: #e2e8f0;
+	}
+
+	.result-action {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 10px 16px;
+		border-radius: 12px;
+		background: linear-gradient(
+			135deg,
+			#4f46e5,
+			#7c3aed
+		);
+		color: white;
+		font-size: 13px;
+		font-weight: 700;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: opacity 0.2s ease;
+	}
+
+	.result-action:hover {
+		opacity: 0.85;
+		color: white;
+	}
+
+	.results-empty {
+		text-align: center;
+		padding: 50px 20px;
+		background: #0f172a;
+		border: 1px solid #263449;
+		border-radius: 18px;
+	}
+
+	.results-empty h2 {
+		font-size: 20px;
+		color: #e2e8f0;
+		margin-bottom: 10px;
+	}
+
+	.results-empty p {
+		color: #94a3b8;
+		font-size: 14px;
+	}
+
+	.results-sentinel {
+		height: 1px;
+		width: 100%;
+	}
+
+	.results-loading {
+		display: none;
+		text-align: center;
+		padding: 18px;
+		color: #a5b4fc;
+		font-size: 13px;
+	}
+
+	.results-loading.active {
+		display: block;
+	}
+
+	.results-error {
+		display: none;
+		text-align: center;
+		padding: 12px;
+		color: #f87171;
+		font-size: 13px;
+	}
+
+	.results-error.active {
+		display: block;
+	}
+
+	@media (max-width: 700px) {
+		.result-card {
+			flex-wrap: wrap;
+			padding: 16px;
+			gap: 14px;
+		}
+
+		.result-info {
+			flex-basis: 100%;
+		}
+
+		.result-score,
+		.result-details {
+			min-width: 70px;
+		}
+
+		.result-action {
+			margin-right: auto;
+		}
+	}
+
+	@media (max-width: 420px) {
+		.results-header h1 {
+			font-size: 22px;
+		}
+
+		.result-info h2 {
+			font-size: 16px;
+		}
+
+		.result-score strong {
+			font-size: 21px;
+		}
+
+		.result-action {
+			font-size: 12px;
+			padding: 9px 12px;
+		}
+	}
+</style>
+
+
+<div class="results-page">
+
+	<div class="results-header">
+		<h1>نتایج آزمون‌های من</h1>
+		<p>
+			تاریخچه آزمون‌هایی که انجام داده‌اید
+		</p>
+	</div>
+
+
+	{% if attempts %}
+
+		<div
+			class="results-list"
+			id="results-list"
+			data-api-url="{% url 'results:attempts_window' %}"
+		>
+
+			<div
+				class="results-sentinel"
+				id="top-sentinel"
+			></div>
+
+
+			{% for attempt in attempts|slice:":10" %}
+
+				<div
+					class="result-card result-item"
+					data-attempt-id="{{ attempt.id }}"
+				>
+
+					<div class="result-info">
+
+						<h2>
+							{{ attempt.quiz.title }}
+						</h2>
+
+						<div class="result-meta">
+
+							<span>
+								{{ attempt.finished_at|date:"Y/m/d - H:i" }}
+							</span>
+
+							{% if attempt.status == "COMPLETED" %}
+
+								<span class="result-status status-completed">
+									تکمیل‌شده
+								</span>
+
+							{% elif attempt.status == "EXPIRED" %}
+
+								<span class="result-status status-expired">
+									پایان‌یافته
+								</span>
+
+							{% elif attempt.status == "IN_PROGRESS" %}
+
+								<span class="result-status status-in-progress">
+									در حال انجام
+								</span>
+
+							{% endif %}
+
+						</div>
+
+					</div>
+
+
+					<div class="result-score">
+
+						<span>نمره</span>
+
+						<strong>
+							{{ attempt.score }}٪
+						</strong>
+
+					</div>
+
+
+					<div class="result-details">
+
+						<span>پاسخ صحیح</span>
+
+						<strong>
+							{{ attempt.correct_count }}
+							از
+							{{ attempt.total_questions }}
+						</strong>
+
+					</div>
+
+
+					<a
+						href="{% url 'quizzes:attempt_result' attempt_id=attempt.id %}"
+						class="result-action"
+					>
+						مشاهده نتیجه
+					</a>
+
+				</div>
+
+			{% endfor %}
+
+
+			<div
+				class="results-sentinel"
+				id="bottom-sentinel"
+			></div>
+
+		</div>
+
+
+		<div
+			class="results-loading"
+			id="results-loading"
+		>
+			در حال دریافت نتایج...
+		</div>
+
+		<div
+			class="results-error"
+			id="results-error"
+		>
+			دریافت نتایج با خطا مواجه شد.
+		</div>
+
+
+	{% else %}
+
+		<div class="results-empty">
+
+			<h2>هنوز آزمونی انجام نداده‌اید</h2>
+
+			<p>
+				پس از شرکت در آزمون‌ها، نتایج شما در این قسمت نمایش داده می‌شوند.
+			</p>
+
+		</div>
+
+	{% endif %}
+
+</div>
+
+
+{% if attempts %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+	const resultsList = document.getElementById("results-list");
+	const topSentinel = document.getElementById("top-sentinel");
+	const bottomSentinel = document.getElementById("bottom-sentinel");
+	const loadingElement = document.getElementById("results-loading");
+	const errorElement = document.getElementById("results-error");
+
+	const apiUrl = resultsList.dataset.apiUrl;
+
+	const PAGE_SIZE = 10;
+	const MAX_ITEMS = 30;
+
+	let loadingOlder = false;
+	let loadingNewer = false;
+
+	let hasOlder = true;
+	let hasNewer = false;
+
+
+	function getItems() {
+		return Array.from(
+			resultsList.querySelectorAll(".result-item")
+		);
+	}
+
+
+	function getFirstItem() {
+		return getItems()[0] || null;
+	}
+
+
+	function getLastItem() {
+		const items = getItems();
+
+		return items.length
+			? items[items.length - 1]
+			: null;
+	}
+
+
+	function showLoading() {
+		loadingElement.classList.add("active");
+	}
+
+
+	function hideLoading() {
+		loadingElement.classList.remove("active");
+	}
+
+
+	function showError() {
+		errorElement.classList.add("active");
+	}
+
+
+	function hideError() {
+		errorElement.classList.remove("active");
+	}
+
+
+	function getCursor(item) {
+		if (!item) {
+			return null;
+		}
+
+		return item.dataset.attemptId;
+	}
+
+
+	function createItemsFragment(items) {
+		const fragment = document.createDocumentFragment();
+
+		items.forEach(function (item) {
+
+			const template = document.createElement("template");
+
+			template.innerHTML = item.html.trim();
+
+			const element = template.content.firstElementChild;
+
+			if (element) {
+				element.classList.add("result-item");
+				element.dataset.attemptId = item.id;
+
+				fragment.appendChild(element);
+			}
+
+		});
+
+		return fragment;
+	}
+
+
+	function removeOldestItems() {
+
+		const items = getItems();
+
+		if (items.length <= MAX_ITEMS) {
+			return;
+		}
+
+		const removeCount = PAGE_SIZE;
+
+		/*
+			قبل از حذف کارت‌های بالایی،
+			موقعیت کارت بعدی را ذخیره می‌کنیم.
+		*/
+
+		const anchor = items[removeCount];
+
+		if (!anchor) {
+			return;
+		}
+
+		const oldPosition = anchor.getBoundingClientRect().top;
+
+		for (let i = 0; i < removeCount; i++) {
+			items[i].remove();
+		}
+
+		const newPosition = anchor.getBoundingClientRect().top;
+
+		/*
+			جبران تغییر ارتفاع صفحه برای اینکه
+			موقعیت اسکرول کاربر جابه‌جا نشود.
+		*/
+
+		window.scrollBy(
+			0,
+			newPosition - oldPosition
+		);
+
+		hasNewer = true;
+	}
+
+
+	function removeNewestItems() {
+
+		const items = getItems();
+
+		if (items.length <= MAX_ITEMS) {
+			return;
+		}
+
+		const removeCount = PAGE_SIZE;
+
+		/*
+			کارت بالایی را نگه می‌داریم تا
+			موقعیت اسکرول ثابت بماند.
+		*/
+
+		const anchor = items[0];
+
+		if (!anchor) {
+			return;
+		}
+
+		const oldPosition = anchor.getBoundingClientRect().top;
+
+		for (let i = 0; i < removeCount; i++) {
+
+			const currentItems = getItems();
+
+			const lastItem = currentItems[currentItems.length - 1];
+
+			if (lastItem) {
+				lastItem.remove();
+			}
+
+		}
+
+		const newPosition = anchor.getBoundingClientRect().top;
+
+		window.scrollBy(
+			0,
+			newPosition - oldPosition
+		);
+
+		hasOlder = true;
+	}
+
+
+	async function loadOlder() {
+
+		if (loadingOlder || !hasOlder) {
+			return;
+		}
+
+		const lastItem = getLastItem();
+
+		if (!lastItem) {
+			return;
+		}
+
+		loadingOlder = true;
+
+		showLoading();
+		hideError();
+
+		try {
+
+			const cursor = getCursor(lastItem);
+
+			const url = new URL(
+				apiUrl,
+				window.location.origin
+			);
+
+			url.searchParams.set("direction", "older");
+			url.searchParams.set("cursor", cursor);
+			url.searchParams.set("limit", PAGE_SIZE);
+
+
+			const response = await fetch(url, {
+				headers: {
+					"X-Requested-With": "XMLHttpRequest"
+				}
+			});
+
+
+			if (!response.ok) {
+				throw new Error("Request failed");
+			}
+
+
+			const data = await response.json();
+
+
+			if (data.items && data.items.length > 0) {
+
+				const fragment = createItemsFragment(data.items);
+
+				resultsList.insertBefore(
+					fragment,
+					bottomSentinel
+				);
+
+				removeOldestItems();
+
+			}
+
+
+			hasOlder = data.has_more;
+
+
+		} catch (error) {
+
+			showError();
+
+		} finally {
+
+			loadingOlder = false;
+
+			hideLoading();
+
+		}
+
+	}
+
+
+	async function loadNewer() {
+
+		if (loadingNewer || !hasNewer) {
+			return;
+		}
+
+		const firstItem = getFirstItem();
+
+		if (!firstItem) {
+			return;
+		}
+
+		loadingNewer = true;
+
+		showLoading();
+		hideError();
+
+		try {
+
+			const cursor = getCursor(firstItem);
+
+			const url = new URL(
+				apiUrl,
+				window.location.origin
+			);
+
+			url.searchParams.set("direction", "newer");
+			url.searchParams.set("cursor", cursor);
+			url.searchParams.set("limit", PAGE_SIZE);
+
+
+			const response = await fetch(url, {
+				headers: {
+					"X-Requested-With": "XMLHttpRequest"
+				}
+			});
+
+
+			if (!response.ok) {
+				throw new Error("Request failed");
+			}
+
+
+			const data = await response.json();
+
+
+			if (data.items && data.items.length > 0) {
+
+				const anchor = getFirstItem();
+
+				const oldPosition = anchor
+					? anchor.getBoundingClientRect().top
+					: 0;
+
+
+				const fragment = createItemsFragment(data.items);
+
+				resultsList.insertBefore(
+					fragment,
+					getFirstItem() || bottomSentinel
+				);
+
+
+				/*
+					بعد از اضافه کردن کارت‌های جدید،
+					موقعیت کارت قبلی را ثابت می‌کنیم.
+				*/
+
+				if (anchor) {
+
+					const newPosition = anchor.getBoundingClientRect().top;
+
+					window.scrollBy(
+						0,
+						newPosition - oldPosition
+					);
+
+				}
+
+
+				removeNewestItems();
+
+			}
+
+
+			hasNewer = data.has_more;
+
+
+		} catch (error) {
+
+			showError();
+
+		} finally {
+
+			loadingNewer = false;
+
+			hideLoading();
+
+		}
+
+	}
+
+
+	const observer = new IntersectionObserver(
+		function (entries) {
+
+			entries.forEach(function (entry) {
+
+				if (!entry.isIntersecting) {
+					return;
+				}
+
+				if (entry.target === bottomSentinel) {
+					loadOlder();
+				}
+
+				if (entry.target === topSentinel) {
+					loadNewer();
+				}
+
+			});
+
+		},
+		{
+			root: null,
+			rootMargin: "300px",
+			threshold: 0
+		}
+	);
+
+
+	observer.observe(bottomSentinel);
+	observer.observe(topSentinel);
+
+
+});
+</script>
+
+{% endif %}
+
+{% endblock %}

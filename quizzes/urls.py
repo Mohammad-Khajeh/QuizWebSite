@@ -11,5 +11,6 @@ urlpatterns = [
 	path("delete-quiz/<int:class_id>/<int:quiz_id>/", views.delete_quiz_view, name="delete_quiz"),
 	path("show-quiz-for-teacher/<int:quiz_id>/", views.show_quiz_view, name="show_quiz"),
 	path("class-quizzes/<int:class_id>/", views.class_quizzes_view, name="class_quizzes"),
-	path("take-quiz/<int:quiz_id>/", views.take_quiz_view, name="take_quiz")
+	path("take-quiz/", views.take_quiz_view, name="take_quiz"),
+	path("attempt-result/<int:attempt_id>", views.attempt_result_view, name="attempt_result")
 ]

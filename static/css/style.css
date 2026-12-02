@@ -1892,3 +1892,191 @@ input[type="checkbox"]:disabled {
     width: 100%;
     text-align: center;
 }
+
+/* تنظیمات عمومی صفحه */
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: #0b1024;
+	color: #e8eaf6;
+	font-family: "Vazirmatn", sans-serif;
+	direction: rtl;
+}
+
+.result-container {
+	width: min(100% - 24px, 760px);
+	margin: 30px auto;
+	padding: 0;
+}
+
+/* کارت اصلی نتیجه */
+.result-card,
+.answers-card {
+	background: #151c35;
+	border: 1px solid #293252;
+	border-radius: 20px;
+	padding: 24px;
+	margin-bottom: 24px;
+	box-shadow: 0 10px 30px #00000025;
+}
+
+.result-card {
+	text-align: center;
+}
+
+.result-card h1 {
+	font-size: 26px;
+	color: #ffffff;
+	margin: 0 0 12px;
+}
+
+.result-card h2 {
+	font-size: 20px;
+	color: #aeb9ff;
+	margin-bottom: 24px;
+}
+
+/* نمایش نمره */
+.score-box {
+	background: linear-gradient(135deg, #263b85, #5936a8);
+	border-radius: 16px;
+	padding: 20px;
+	margin: 20px 0;
+}
+
+.score-box p {
+	margin: 0 0 10px;
+	color: #dce2ff;
+}
+
+.score-box h2 {
+	font-size: 36px;
+	color: #ffffff;
+	margin: 0;
+	direction: ltr;
+}
+
+/* اطلاعات آزمون */
+.result-info {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 20px;
+}
+
+.result-info p {
+	background: #0e152c;
+	padding: 14px;
+	border-radius: 12px;
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.8;
+}
+
+/* بررسی پاسخ‌ها */
+.answers-card h2 {
+	margin-top: 0;
+	margin-bottom: 20px;
+	font-size: 22px;
+	color: #ffffff;
+}
+
+.answer-item {
+	background: #0e152c;
+	border: 1px solid #293252;
+	border-radius: 14px;
+	padding: 18px;
+	margin-bottom: 16px;
+	overflow-wrap: anywhere;
+}
+
+.answer-item h3 {
+	font-size: 17px;
+	line-height: 2;
+	margin: 0 0 16px;
+	color: #ffffff;
+}
+
+.answer-item p {
+	font-size: 14px;
+	line-height: 2;
+	margin: 10px 0;
+}
+
+.correct-text {
+	color: #4ade80;
+}
+
+.wrong-text {
+	color: #fb7185;
+}
+
+.correct-answer {
+	color: #a5b4fc;
+	background: #1b2546;
+	padding: 10px 14px;
+	border-radius: 10px;
+}
+
+/* دکمه‌های پایین صفحه */
+.result-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 30px;
+}
+
+.result-actions a {
+	flex: 1;
+	min-width: 180px;
+	text-align: center;
+	text-decoration: none;
+	color: white;
+	background: linear-gradient(135deg, #4568e8, #7044c7);
+	padding: 14px 18px;
+	border-radius: 12px;
+	font-size: 14px;
+	transition: 0.2s;
+}
+
+.result-actions a:hover {
+	transform: translateY(-2px);
+	filter: brightness(1.15);
+}
+
+/* نمایش در موبایل */
+@media (max-width: 600px) {
+	.result-container {
+		width: calc(100% - 20px);
+		margin: 16px auto;
+	}
+
+	.result-card,
+	.answers-card {
+		padding: 16px;
+		border-radius: 16px;
+	}
+
+	.result-card h1 {
+		font-size: 23px;
+	}
+
+	.score-box h2 {
+		font-size: 32px;
+	}
+
+	.result-info {
+		grid-template-columns: 1fr;
+	}
+
+	.result-actions {
+		flex-direction: column;
+	}
+
+	.result-actions a {
+		width: 100%;
+	}
+}
