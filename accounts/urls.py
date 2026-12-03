@@ -11,5 +11,4 @@ urlpatterns = [
     path("login/", views.UserLoginView.as_view(), name="login"),
     path("register/", views.register_view, name="register"),
     path("logout/", LogoutView.as_view(), name="logout"),
-    path("home/", views.home_view, name="home"),
 ]

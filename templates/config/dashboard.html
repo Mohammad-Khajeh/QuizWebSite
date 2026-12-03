@@ -1,0 +1,497 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ page_title }} | سایت آزمون
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- =========================
+         بخش خوشامدگویی
+    ========================== -->
+
+    <section class="dashboard-hero">
+
+        <div class="dashboard-welcome">
+
+            <span class="dashboard-badge">
+                داشبورد کاربری
+            </span>
+
+            <h1>
+                سلام،
+                {{ user.get_full_name|default:user.username }}
+                👋
+            </h1>
+
+            <p>
+                {{ welcome_text }}
+            </p>
+
+            <div class="dashboard-user-info">
+
+                <div class="dashboard-user-details">
+
+                    <span class="dashboard-user-name">
+                        {{ user.get_full_name|default:user.username }}
+                    </span>
+
+                    <span class="dashboard-user-role">
+                        {{ role_description }}
+                    </span>
+
+                </div>
+
+            </div>
+
+            <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-sm btn-cancel">
+                    <span class="material-symbols-rounded">
+                        logout
+                    </span>
+                    خروج از حساب
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="dashboard-hero-illustration">
+
+            <div class="dashboard-illustration-circle">
+                <span class="material-symbols-rounded">
+                    school
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         امکانات حساب کاربری
+    ========================== -->
+
+    <section class="dashboard-services">
+
+        <header class="dashboard-section-header">
+
+            <div>
+                <h2>
+                    امکانات حساب کاربری
+                </h2>
+
+                <p>
+                    برای استفاده از امکانات سایت، بخش موردنظر خود را انتخاب کنید.
+                </p>
+            </div>
+
+        </header>
+
+
+        <div class="dashboard-service-grid">
+
+
+            <!-- =========================
+                 کاربر عادی
+            ========================== -->
+
+            {% if user.role == "normal" %}
+
+                <!-- درخواست عضویت در کلاس -->
+
+                <article class="dashboard-card">
+
+                    <div class="dashboard-card-icon icon-blue">
+                        <span class="material-symbols-rounded">
+                            groups
+                        </span>
+                    </div>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            درخواست عضویت در کلاس
+                        </h3>
+
+                        <p>
+                            ارسال درخواست برای عضویت در کلاس‌های آموزشی
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card-action">
+
+                        <a href="{% url 'classes:request_membership' 1 %}"
+                           class="btn btn-sm btn-view">
+
+                            درخواست عضویت
+
+                            <span class="material-symbols-rounded">
+                                arrow_back
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- درخواست نقش معلم -->
+
+                <article class="dashboard-card">
+
+                    <div class="dashboard-card-icon icon-purple">
+                        <span class="material-symbols-rounded">
+                            school
+                        </span>
+                    </div>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            درخواست نقش معلم
+                        </h3>
+
+                        <p>
+                            درخواست تبدیل حساب کاربری به حساب معلم
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card-action">
+
+                        <a href="{% url 'accounts:teacher_request' %}"
+                           class="btn btn-sm btn-edit">
+
+                            درخواست نقش معلم
+
+                            <span class="material-symbols-rounded">
+                                arrow_back
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            <!-- =========================
+                 دانش‌آموز
+            ========================== -->
+
+            {% elif user.role == "student" %}
+
+                <!-- کلاس‌های من -->
+
+                <article class="dashboard-card">
+
+                    <div class="dashboard-card-icon icon-blue">
+                        <span class="material-symbols-rounded">
+                            groups
+                        </span>
+                    </div>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            کلاس‌های من
+                        </h3>
+
+                        <p>
+                            مشاهده کلاس‌هایی که عضو آن‌ها هستید
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card-action">
+
+                        <a href="{% url 'classes:student_classes' %}"
+                           class="btn btn-sm btn-view">
+
+                            مشاهده کلاس‌ها
+
+                            <span class="material-symbols-rounded">
+                                arrow_back
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- آزمون‌ها -->
+
+                <article class="dashboard-card">
+
+                    <div class="dashboard-card-icon icon-purple">
+                        <span class="material-symbols-rounded">
+                            quiz
+                        </span>
+                    </div>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            آزمون‌ها
+                        </h3>
+
+                        <p>
+                            مشاهده آزمون‌های قابل دسترس و شرکت در آن‌ها
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card-action">
+
+                        <a href="{% url 'classes:student_classes' %}?take_quiz=1"
+                           class="btn btn-sm btn-primary">
+
+                            مشاهده آزمون‌ها
+
+                            <span class="material-symbols-rounded">
+                                arrow_back
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- نتایج آزمون‌ها -->
+
+                <article class="dashboard-card">
+
+                    <div class="dashboard-card-icon icon-blue">
+                        <span class="material-symbols-rounded">
+                            analytics
+                        </span>
+                    </div>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            نتایج آزمون‌ها
+                        </h3>
+
+                        <p>
+                            مشاهده نتایج و بررسی عملکرد آزمون‌های شما
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card-action">
+
+                        <a href="{% url 'results:my_results' %}"
+                           class="btn btn-sm btn-view">
+
+                            مشاهده نتایج
+
+                            <span class="material-symbols-rounded">
+                                arrow_back
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            <!-- =========================
+                 معلم
+            ========================== -->
+
+            {% elif user.role == "teacher" %}
+
+                <!-- کلاس‌های من -->
+
+                <article class="dashboard-card">
+
+                    <div class="dashboard-card-icon icon-blue">
+                        <span class="material-symbols-rounded">
+                            domain
+                        </span>
+                    </div>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            کلاس‌های من
+                        </h3>
+
+                        <p>
+                            مشاهده و مدیریت کلاس‌های تحت مسئولیت شما
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card-action">
+
+                        <a href="{% url 'classes:managed_classes' %}"
+                           class="btn btn-sm btn-view">
+
+                            مدیریت کلاس‌ها
+
+                            <span class="material-symbols-rounded">
+                                arrow_back
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- مدیریت آزمون‌ها -->
+
+                <article class="dashboard-card">
+
+                    <div class="dashboard-card-icon icon-purple">
+                        <span class="material-symbols-rounded">
+                            edit_note
+                        </span>
+                    </div>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            مدیریت آزمون‌ها
+                        </h3>
+
+                        <p>
+                            ایجاد و مدیریت آزمون‌های کلاس‌های شما
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card-action">
+
+                        <a href="{% url 'quizzes:manage' %}"
+                           class="btn btn-sm btn-primary">
+
+                            مدیریت آزمون‌ها
+
+                            <span class="material-symbols-rounded">
+                                arrow_back
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            <!-- =========================
+                 مدیر
+            ========================== -->
+
+            {% elif user.role == "admin" %}
+
+                <!-- مدیریت کلاس‌ها -->
+
+                <article class="dashboard-card">
+
+                    <div class="dashboard-card-icon icon-blue">
+                        <span class="material-symbols-rounded">
+                            domain
+                        </span>
+                    </div>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            مدیریت کلاس‌ها
+                        </h3>
+
+                        <p>
+                            مشاهده و مدیریت کلاس‌های موجود در سایت
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card-action">
+
+                        <a href="{% url 'classes:manage_classes' %}"
+                           class="btn btn-sm btn-view">
+
+                            مدیریت کلاس‌ها
+
+                            <span class="material-symbols-rounded">
+                                arrow_back
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- درخواست‌های عضویت -->
+
+                <article class="dashboard-card">
+
+                    <div class="dashboard-card-icon icon-purple">
+                        <span class="material-symbols-rounded">
+                            pending_actions
+                        </span>
+                    </div>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            درخواست‌های عضویت
+                        </h3>
+
+                        <p>
+                            بررسی و مدیریت درخواست‌های عضویت در کلاس‌ها
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card-action">
+
+                        <a href="{% url 'classes:membership_requests' %}"
+                           class="btn btn-sm btn-edit">
+
+                            بررسی درخواست‌ها
+
+                            <span class="material-symbols-rounded">
+                                arrow_back
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

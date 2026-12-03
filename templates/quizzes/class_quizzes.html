@@ -1,6 +1,158 @@
 {% extends "base.html" %}
 
+{% block title %}آزمون‌های کلاس | سایت آزمون{% endblock %}
+
 {% block content %}
+<style>
+    .page-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 30px 16px 45px;
+    }
+
+    .page-header {
+        margin-bottom: 25px;
+    }
+
+    .page-header h1 {
+        color: #172033;
+        font-size: 1.65rem;
+        margin: 0 0 8px;
+    }
+
+    .page-header p {
+        color: #64748B;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .quizzes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+
+    .quiz-card {
+        display: flex;
+        flex-direction: column;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 6px 20px rgba(30, 64, 175, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .quiz-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(59, 130, 246, 0.12);
+    }
+
+    .quiz-card-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 15px;
+    }
+
+    .quiz-icon {
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+        color: #4F46E5;
+        background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
+    }
+
+    .quiz-icon .material-symbols-rounded {
+        font-size: 25px;
+    }
+
+    .quiz-card-header h3 {
+        color: #1E293B;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .quiz-description {
+        color: #64748B;
+        font-size: 0.9rem;
+        line-height: 1.9;
+        margin: 0 0 18px;
+        flex-grow: 1;
+    }
+
+    .quiz-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #64748B;
+        font-size: 0.82rem;
+        padding-top: 13px;
+        border-top: 1px solid #E2E8F0;
+    }
+
+    .quiz-info .material-symbols-rounded {
+        color: #6366F1;
+        font-size: 19px;
+    }
+
+    .quiz-card-actions {
+        margin-top: 18px;
+    }
+
+    .quiz-card-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 45px 20px;
+        background: #FFFFFF;
+        border: 1px dashed #CBD5E1;
+        border-radius: 18px;
+    }
+
+    .empty-state > .material-symbols-rounded {
+        display: inline-flex;
+        color: #6366F1;
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    .empty-state h3 {
+        color: #334155;
+        font-size: 1.1rem;
+        margin: 0 0 8px;
+    }
+
+    .empty-state p {
+        color: #64748B;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    @media (max-width: 600px) {
+        .page-container {
+            padding: 22px 12px 35px;
+        }
+
+        .page-header h1 {
+            font-size: 1.4rem;
+        }
+
+        .quizzes-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+    }
+</style>
 
 <div class="page-container">
 
@@ -36,7 +188,7 @@
                 </div>
 
                 <div class="quiz-card-actions">
-                    <a href="{% url 'quizzes:take_quiz' %}?quiz_id={{quiz.id}}&question_number=1"
+                    <a href="{% url 'quizzes:take_quiz' %}?quiz_id={{ quiz.id }}&question_number=1"
                        class="btn btn-primary">
                         <span class="material-symbols-rounded">play_arrow</span>
                         شروع آزمون
@@ -58,5 +210,4 @@
     </div>
 
 </div>
-
 {% endblock %}

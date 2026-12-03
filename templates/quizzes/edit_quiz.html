@@ -1,127 +1,349 @@
 {% extends "base.html" %}
 
-{% block title %}ویرایش آزمون{% endblock %}
+{% block title %}ویرایش آزمون | سایت آزمون{% endblock %}
 
 {% block content %}
+<style>
+    .quiz-form-page {
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 30px 16px 45px;
+    }
 
-<div class="quiz-form-page" style="display: flex; flex-direction: column; align-items: center; justify-content: center;"><div class="page-header">
-    <h1>
-        <span class="material-symbols-rounded">edit_note</span>
-        ویرایش آزمون
-    </h1>
-    <p>اطلاعات آزمون و سؤال‌های آن را ویرایش کنید.</p>
-</div>
+    .page-header {
+        margin-bottom: 22px;
+    }
 
-<form method="post"
-      enctype="multipart/form-data"
-      class="quiz-form">
+    .page-header h1,
+    .page-header h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #172033;
+        margin: 0 0 8px;
+    }
 
-    {% csrf_token %}
+    .page-header h1 {
+        font-size: 1.6rem;
+    }
 
-    <!-- اطلاعات آزمون -->
-    <div class="quiz-form-card">
+    .page-header h2 {
+        font-size: 1.25rem;
+    }
 
-        <h2>اطلاعات آزمون</h2>
+    .page-header .material-symbols-rounded {
+        color: #4F46E5;
+        font-size: 28px;
+    }
 
-        {% for field in form %}
-            <div class="form-group">
+    .page-header p {
+        color: #64748B;
+        font-size: 0.92rem;
+        line-height: 1.8;
+        margin: 0;
+    }
 
-                <label for="{{ field.id_for_label }}">
-                    {{ field.label }}
-                </label>
+    .quiz-form {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
 
-                {{ field }}
+    .quiz-form-card {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 25px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        box-shadow: 0 6px 20px rgba(30, 64, 175, 0.05);
+    }
 
-                {% if field.help_text %}
-                    <small>{{ field.help_text }}</small>
-                {% endif %}
+    .quiz-form-card > h2 {
+        color: #1E293B;
+        font-size: 1.2rem;
+        margin: 0 0 22px;
+    }
 
-                {% for error in field.errors %}
-                    <p class="field-error">{{ error }}</p>
-                {% endfor %}
+    .form-group {
+        margin-bottom: 18px;
+    }
 
-            </div>
-        {% endfor %}
+    .form-group:last-child {
+        margin-bottom: 0;
+    }
 
+    .form-group label {
+        display: block;
+        color: #334155;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-group input:not([type="checkbox"]),
+    .form-group select,
+    .form-group textarea {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px 13px;
+        color: #172033;
+        background: #F8FAFF;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        outline: none;
+        font-family: inherit;
+        font-size: 0.9rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: #6366F1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
+
+    .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .form-group small {
+        display: block;
+        color: #64748B;
+        font-size: 0.8rem;
+        line-height: 1.8;
+        margin-top: 6px;
+    }
+
+    .field-error {
+        color: #DC2626;
+        font-size: 0.82rem;
+        margin: 6px 0 0;
+    }
+
+    .question-card {
+        padding: 20px;
+        margin-bottom: 17px;
+        background: #F8FAFF;
+        border: 1px solid #DCE5F5;
+        border-radius: 15px;
+    }
+
+    .question-card:last-child {
+        margin-bottom: 0;
+    }
+
+    .question-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .question-card-header h3 {
+        color: #3730A3;
+        font-size: 1rem;
+        margin: 0;
+    }
+
+    .question-status {
+        color: #2563EB;
+        background: #DBEAFE;
+        border-radius: 20px;
+        padding: 5px 10px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+
+    .question-options {
+        padding: 17px;
+        margin-top: 20px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+    }
+
+    .question-options h4,
+    .correct-option-group h4 {
+        color: #334155;
+        font-size: 0.95rem;
+        margin: 0 0 17px;
+    }
+
+    .option-group {
+        margin-bottom: 14px;
+    }
+
+    .option-group:last-child {
+        margin-bottom: 0;
+    }
+
+    .correct-option-group {
+        margin-top: 18px;
+        padding: 16px;
+        background: #ECFDF5;
+        border: 1px solid #BBF7D0;
+        border-radius: 12px;
+    }
+
+    .correct-option-group h4 {
+        color: #15803D;
+    }
+
+    .correct-option-field select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px 13px;
+        color: #166534;
+        background: #FFFFFF;
+        border: 1px solid #86EFAC;
+        border-radius: 9px;
+        font-family: inherit;
+        outline: none;
+    }
+
+    .quiz-form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: flex-start;
+    }
+
+    .quiz-form-actions .btn {
+        min-width: 145px;
+        justify-content: center;
+    }
+
+    .quiz-form-card > .btn {
+        margin-top: 20px;
+    }
+
+    .remove-question {
+        margin-top: 15px;
+    }
+
+    @media (max-width: 600px) {
+        .quiz-form-page {
+            padding: 22px 12px 35px;
+        }
+
+        .quiz-form-card {
+            padding: 18px 14px;
+        }
+
+        .question-card {
+            padding: 16px 12px;
+        }
+
+        .question-options,
+        .correct-option-group {
+            padding: 13px 10px;
+        }
+
+        .page-header h1 {
+            font-size: 1.35rem;
+        }
+
+        .quiz-form-actions {
+            flex-direction: column;
+        }
+
+        .quiz-form-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="quiz-form-page">
+
+    <div class="page-header">
+        <h1>
+            <span class="material-symbols-rounded">edit_note</span>
+            ویرایش آزمون
+        </h1>
+        <p>اطلاعات آزمون و سؤال‌های آن را ویرایش کنید.</p>
     </div>
 
+    <form method="post"
+          enctype="multipart/form-data"
+          class="quiz-form">
 
-    <!-- سؤال‌های آزمون -->
-    <div class="quiz-form-card">
+        {% csrf_token %}
 
-        <div class="page-header">
-            <h2>سؤال‌های آزمون</h2>
-            <p>برای هر سؤال، چهار گزینه و پاسخ صحیح را مشخص کنید.</p>
+        <!-- اطلاعات آزمون -->
+        <div class="quiz-form-card">
+
+            <h2>اطلاعات آزمون</h2>
+
+            {% for field in form %}
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+
         </div>
 
-        {{ formset.management_form }}
+        <!-- سؤال‌های آزمون -->
+        <div class="quiz-form-card">
 
-        {% if formset.non_form_errors %}
-            <div class="field-error">
-                {{ formset.non_form_errors }}
+            <div class="page-header">
+                <h2>سؤال‌های آزمون</h2>
+                <p>برای هر سؤال، چهار گزینه و پاسخ صحیح را مشخص کنید.</p>
             </div>
-        {% endif %}
 
-        <div id="questions-container"
-             data-prefix="{{ formset.prefix }}">
+            {{ formset.management_form }}
 
-            {% for question_form in formset %}
+            {% if formset.non_form_errors %}
+                <div class="field-error">
+                    {{ formset.non_form_errors }}
+                </div>
+            {% endif %}
 
-                <div class="question-card">
+            <div id="questions-container"
+                 data-prefix="{{ formset.prefix }}">
 
-                    <div class="question-card-header">
-                        <h3>
-                            سؤال {{ forloop.counter }}
-                        </h3>
+                {% for question_form in formset %}
 
-                        {% if question_form.instance.pk %}
-                            <span class="question-status">
-                                سؤال ذخیره‌شده
-                            </span>
-                        {% endif %}
-                    </div>
+                    <div class="question-card">
 
-                    <!-- فیلدهای مخفی -->
-                    {% for hidden in question_form.hidden_fields %}
-                        {{ hidden }}
-                    {% endfor %}
+                        <div class="question-card-header">
+                            <h3>سؤال {{ forloop.counter }}</h3>
 
-                    <!-- متن و سایر فیلدهای سؤال -->
-                    {% for field in question_form.visible_fields %}
+                            {% if question_form.instance.pk %}
+                                <span class="question-status">
+                                    سؤال ذخیره‌شده
+                                </span>
+                            {% endif %}
+                        </div>
 
-                        {% if field.name != "correct_option" and field.name != "option_1" and field.name != "option_2" and field.name != "option_3" and field.name != "option_4" %}
+                        {% for hidden in question_form.hidden_fields %}
+                            {{ hidden }}
+                        {% endfor %}
 
-                            <div class="form-group">
-
-                                <label for="{{ field.id_for_label }}">
-                                    {{ field.label }}
-                                </label>
-
-                                {{ field }}
-
-                                {% for error in field.errors %}
-                                    <p class="field-error">
-                                        {{ error }}
-                                    </p>
-                                {% endfor %}
-
-                            </div>
-
-                        {% endif %}
-
-                    {% endfor %}
-
-
-                    <!-- گزینه‌های سؤال -->
-                    <div class="question-options">
-
-                        <h4>گزینه‌های سؤال</h4>
-
+                        <!-- فیلدهای اصلی سؤال -->
                         {% for field in question_form.visible_fields %}
 
-                            {% if field.name == "option_1" or field.name == "option_2" or field.name == "option_3" or field.name == "option_4" %}
+                            {% if field.name != "correct_option" and field.name != "option_1" and field.name != "option_2" and field.name != "option_3" and field.name != "option_4" %}
 
-                                <div class="form-group option-group">
+                                <div class="form-group">
 
                                     <label for="{{ field.id_for_label }}">
                                         {{ field.label }}
@@ -130,9 +352,7 @@
                                     {{ field }}
 
                                     {% for error in field.errors %}
-                                        <p class="field-error">
-                                            {{ error }}
-                                        </p>
+                                        <p class="field-error">{{ error }}</p>
                                     {% endfor %}
 
                                 </div>
@@ -141,122 +361,117 @@
 
                         {% endfor %}
 
+                        <!-- گزینه‌های سؤال -->
+                        <div class="question-options">
+
+                            <h4>گزینه‌های سؤال</h4>
+
+                            {% for field in question_form.visible_fields %}
+
+                                {% if field.name == "option_1" or field.name == "option_2" or field.name == "option_3" or field.name == "option_4" %}
+
+                                    <div class="form-group option-group">
+
+                                        <label for="{{ field.id_for_label }}">
+                                            {{ field.label }}
+                                        </label>
+
+                                        {{ field }}
+
+                                        {% for error in field.errors %}
+                                            <p class="field-error">{{ error }}</p>
+                                        {% endfor %}
+
+                                    </div>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- پاسخ صحیح -->
+                        <div class="correct-option-group">
+
+                            <h4>پاسخ صحیح</h4>
+
+                            {% for field in question_form.visible_fields %}
+
+                                {% if field.name == "correct_option" %}
+
+                                    <div class="correct-option-field">
+                                        {{ field }}
+
+                                        {% for error in field.errors %}
+                                            <p class="field-error">{{ error }}</p>
+                                        {% endfor %}
+                                    </div>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </div>
+
                     </div>
 
-
-                    <!-- پاسخ صحیح -->
-                    <div class="correct-option-group">
-
-                        <h4>پاسخ صحیح</h4>
-
-                        {% for field in question_form.visible_fields %}
-
-                            {% if field.name == "correct_option" %}
-
-                                <div class="correct-option-field">
-
-                                    {{ field }}
-
-                                    {% for error in field.errors %}
-                                        <p class="field-error">
-                                            {{ error }}
-                                        </p>
-                                    {% endfor %}
-
-                                </div>
-
-                            {% endif %}
-
-                        {% endfor %}
-
-                    </div>
-
-                </div>
-
-            {% endfor %}
-
-        </div>
-
-
-        <!-- افزودن سؤال -->
-        <button type="button"
-                id="add-question"
-                class="btn btn-primary">
-
-            <span class="material-symbols-rounded">add</span>
-            افزودن سؤال
-
-        </button>
-
-    </div>
-
-
-    <!-- دکمه‌های ذخیره -->
-    <div class="quiz-form-actions">
-
-        <button type="submit" class="btn btn-primary">
-            <span class="material-symbols-rounded">save</span>
-            ذخیره تغییرات
-        </button>
-
-        <a href="{% url 'quizzes:quiz_of_teacher' quiz.classroom.id %}"
-           class="btn">
-            انصراف
-        </a>
-
-    </div>
-
-</form>
-
-</div><!-- قالب سؤال جدید -->
-<template id="empty-question-template">
-<div class="question-card new-question" style="padding: 20px">
-
-    <div class="question-card-header">
-        <h3 class="new-question-title">
-            سؤال جدید
-        </h3>
-
-        <span class="question-status">
-            سؤال جدید
-        </span>
-    </div>
-
-    {% for hidden in formset.empty_form.hidden_fields %}
-        {{ hidden }}
-    {% endfor %}
-
-
-    <!-- متن سؤال -->
-    {% for field in formset.empty_form.visible_fields %}
-
-        {% if field.name != "correct_option" and field.name != "option_1" and field.name != "option_2" and field.name != "option_3" and field.name != "option_4" %}
-
-            <div class="form-group">
-
-                <label for="{{ field.id_for_label }}">
-                    {{ field.label }}
-                </label>
-
-                {{ field }}
+                {% endfor %}
 
             </div>
 
-        {% endif %}
+            <button type="button"
+                    id="add-question"
+                    class="btn btn-primary">
 
-    {% endfor %}
+                <span class="material-symbols-rounded">add</span>
+                افزودن سؤال
 
+            </button>
 
-    <!-- گزینه‌ها -->
-    <div class="question-options">
+        </div>
 
-        <h4>گزینه‌های سؤال</h4>
+        <!-- دکمه‌های ذخیره -->
+        <div class="quiz-form-actions">
 
+            <button type="submit" class="btn btn-primary">
+                <span class="material-symbols-rounded">save</span>
+                ذخیره تغییرات
+            </button>
+
+            <a href="{% url 'quizzes:quiz_of_teacher' quiz.classroom.id %}"
+               class="btn btn-cancel">
+                انصراف
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- قالب سؤال جدید -->
+<template id="empty-question-template">
+
+    <div class="question-card new-question">
+
+        <div class="question-card-header">
+            <h3 class="new-question-title">سؤال جدید</h3>
+
+            <span class="question-status">
+                سؤال جدید
+            </span>
+        </div>
+
+        {% for hidden in formset.empty_form.hidden_fields %}
+            {{ hidden }}
+        {% endfor %}
+
+        <!-- متن سؤال -->
         {% for field in formset.empty_form.visible_fields %}
 
-            {% if field.name == "option_1" or field.name == "option_2" or field.name == "option_3" or field.name == "option_4" %}
+            {% if field.name != "correct_option" and field.name != "option_1" and field.name != "option_2" and field.name != "option_3" and field.name != "option_4" %}
 
-                <div class="form-group option-group">
+                <div class="form-group">
 
                     <label for="{{ field.id_for_label }}">
                         {{ field.label }}
@@ -270,39 +485,61 @@
 
         {% endfor %}
 
+        <!-- گزینه‌ها -->
+        <div class="question-options">
+
+            <h4>گزینه‌های سؤال</h4>
+
+            {% for field in formset.empty_form.visible_fields %}
+
+                {% if field.name == "option_1" or field.name == "option_2" or field.name == "option_3" or field.name == "option_4" %}
+
+                    <div class="form-group option-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+        <!-- پاسخ صحیح -->
+        <div class="correct-option-group">
+
+            <h4>پاسخ صحیح</h4>
+
+            {% for field in formset.empty_form.visible_fields %}
+
+                {% if field.name == "correct_option" %}
+                    <div class="correct-option-field">
+                        {{ field }}
+                    </div>
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+        <button type="button"
+                class="btn btn-sm btn-delete remove-question">
+
+            <span class="material-symbols-rounded">delete</span>
+            حذف سؤال
+
+        </button>
+
     </div>
 
+</template>
 
-    <!-- پاسخ صحیح -->
-    <div class="correct-option-group">
-
-        <h4>پاسخ صحیح</h4>
-
-        {% for field in formset.empty_form.visible_fields %}
-
-            {% if field.name == "correct_option" %}
-
-                <div class="correct-option-field">
-                    {{ field }}
-                </div>
-
-            {% endif %}
-
-        {% endfor %}
-
-    </div>
-
-
-    <!-- حذف سؤال جدید -->
-    <br>
-    <button type="button" class="btn button-delete">
-        <span class="material-symbols-rounded">delete</span>
-        حذف سؤال
-    </button>
-
-</div>
-
-</template><!-- مدیریت افزودن و حذف سؤال‌های جدید --><script>
+<script>
 document.addEventListener("DOMContentLoaded", function () {
 
     const container = document.getElementById("questions-container");
@@ -323,9 +560,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const initialCount = Number(initialForms.value);
 
-        const newQuestions = container.querySelectorAll(
-            ".new-question"
-        );
+        const newQuestions = container.querySelectorAll(".new-question");
 
         newQuestions.forEach(function (question, index) {
 
@@ -367,7 +602,6 @@ document.addEventListener("DOMContentLoaded", function () {
         totalForms.value = initialCount + newQuestions.length;
     }
 
-
     // افزودن سؤال جدید
     addButton.addEventListener("click", function () {
 
@@ -381,9 +615,7 @@ document.addEventListener("DOMContentLoaded", function () {
         container.insertAdjacentHTML("beforeend", html);
 
         updateNewQuestions();
-
     });
-
 
     // حذف سؤال‌های جدید
     container.addEventListener("click", function (event) {
@@ -404,4 +636,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
-</script>{% endblock %}
+</script>
+
+{% endblock %}

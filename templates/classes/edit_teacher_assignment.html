@@ -1,92 +1,238 @@
 {% extends "base.html" %}
 
+{% block title %}ویرایش کلاس دبیر | سایت آزمون{% endblock %}
+
 {% block content %}
+<style>
+    .teachers-page {
+        max-width: 750px;
+        margin: 0 auto;
+        padding: 25px 16px 45px;
+    }
+
+    .page-header {
+        margin-bottom: 24px;
+    }
+
+    .page-header h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 10px;
+        color: #172033;
+        font-size: 1.6rem;
+    }
+
+    .page-header h2 .material-symbols-rounded {
+        color: #6366F1;
+        font-size: 30px;
+    }
+
+    .page-header p {
+        margin: 0;
+        color: #64748B;
+        font-size: 0.92rem;
+    }
+
+    .teacher-card {
+        padding: 24px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        box-shadow: 0 6px 20px rgba(30, 64, 175, 0.06);
+    }
+
+    .teacher-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding-bottom: 22px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .teacher-avatar {
+        width: 54px;
+        height: 54px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        background: linear-gradient(135deg, #3B82F6, #6366F1);
+        border-radius: 16px;
+    }
+
+    .teacher-avatar .material-symbols-rounded {
+        font-size: 30px;
+    }
+
+    .teacher-details h3 {
+        margin: 0 0 7px;
+        color: #172033;
+        font-size: 1.05rem;
+    }
+
+    .teacher-username {
+        color: #64748B;
+        font-size: 0.85rem;
+    }
+
+    .teacher-assignment-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .form-group label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #334155;
+        font-weight: 700;
+        font-size: 0.92rem;
+    }
+
+    .form-group label .material-symbols-rounded {
+        color: #6366F1;
+        font-size: 21px;
+    }
+
+    .form-group select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        color: #172033;
+        background: #F8FAFF;
+        border: 1px solid #CBD5E1;
+        border-radius: 11px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        outline: none;
+        transition: 0.2s ease;
+    }
+
+    .form-group select:focus {
+        border-color: #6366F1;
+        background: #FFFFFF;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
+
+    .form-error {
+        margin: 0;
+        padding: 9px 12px;
+        color: #DC2626;
+        background: #FEF2F2;
+        border: 1px solid #FECACA;
+        border-radius: 9px;
+        font-size: 0.83rem;
+    }
+
+    .teacher-edit-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 5px;
+    }
+
+    .teacher-edit-actions .btn {
+        min-width: 135px;
+        justify-content: center;
+    }
+
+    @media (max-width: 500px) {
+        .teachers-page {
+            padding: 20px 12px 35px;
+        }
+
+        .teacher-card {
+            padding: 18px 15px;
+        }
+
+        .teacher-edit-actions {
+            flex-direction: column;
+        }
+
+        .teacher-edit-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+
 <div class="teachers-page">
 
-	<div class="page-header">
-		<h2>
-			<span class="material-symbols-rounded">edit</span>
-			ویرایش کلاس دبیر
-		</h2>
+    <div class="page-header">
+        <h2>
+            <span class="material-symbols-rounded">edit</span>
+            ویرایش کلاس دبیر
+        </h2>
 
-		<p>
-			کلاس تدریس دبیر را تغییر دهید.
-		</p>
-	</div>
+        <p>کلاس تدریس دبیر را تغییر دهید.</p>
+    </div>
 
-	<div class="teachers-list">
+    <div class="teachers-list">
 
-		<div class="teacher-card teacher-edit-card">
+        <div class="teacher-card teacher-edit-card">
 
-			<!-- اطلاعات دبیر -->
-			<div class="teacher-info">
+            <div class="teacher-info">
+                <div class="teacher-avatar">
+                    <span class="material-symbols-rounded">person</span>
+                </div>
 
-				<div class="teacher-avatar">
-					<span class="material-symbols-rounded">person</span>
-				</div>
+                <div class="teacher-details">
+                    <h3>
+                        {{ assignment.teacher.get_full_name|default:assignment.teacher.username }}
+                    </h3>
 
-				<div class="teacher-details">
+                    <span class="teacher-username">
+                        نام کاربری: {{ assignment.teacher.username }}
+                    </span>
+                </div>
+            </div>
 
-					<h3>
-						{{ assignment.teacher.get_full_name|default:assignment.teacher.username }}
-					</h3>
+            <form method="post" class="teacher-assignment-form">
+                {% csrf_token %}
 
-					<span class="teacher-username">
-						نام کاربری:
-						{{ assignment.teacher.username }}
-					</span>
+                <div class="form-group">
+                    <label for="{{ form.classroom.id_for_label }}">
+                        <span class="material-symbols-rounded">class</span>
+                        کلاس تدریس
+                    </label>
 
-				</div>
+                    {{ form.classroom }}
 
-			</div>
-			<!-- فرم تغییر کلاس -->
-			<form method="post" class="teacher-assignment-form">
-				{% csrf_token %}
+                    {% for error in form.classroom.errors %}
+                        <p class="form-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
 
-				<div class="form-group">
+                {% for error in form.non_field_errors %}
+                    <p class="form-error">{{ error }}</p>
+                {% endfor %}
 
-					<label for="{{ form.classroom.id_for_label }}">
-						<span class="material-symbols-rounded">class</span>
-						کلاس تدریس
-					</label>
+                <div class="teacher-edit-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <span class="material-symbols-rounded">save</span>
+                        ذخیره تغییرات
+                    </button>
 
-					{{ form.classroom }}
+                    <a href="{% url 'classes:teachers' %}"
+                       class="btn btn-cancel">
+                        <span class="material-symbols-rounded">arrow_back</span>
+                        بازگشت
+                    </a>
+                </div>
 
-					{% for error in form.classroom.errors %}
-						<p class="form-error">
-							{{ error }}
-						</p>
-					{% endfor %}
+            </form>
 
-				</div>
+        </div>
 
-				{% for error in form.non_field_errors %}
-					<p class="form-error">
-						{{ error }}
-					</p>
-				{% endfor %}
-
-				<!-- دکمه‌ها -->
-				<div class="teacher-edit-actions">
-
-					<button type="submit" class="add-class-button">
-						<span class="material-symbols-rounded">save</span>
-						ذخیره تغییرات
-					</button>
-          <br>
-					<a href="{% url 'classes:teachers' %}"
-					   class="view-students-button">
-						<span class="material-symbols-rounded">arrow_back</span>
-						بازگشت
-					</a>
-
-				</div>
-
-			</form>
-
-		</div>
-
-	</div>
-
+    </div>
 </div>
 {% endblock %}

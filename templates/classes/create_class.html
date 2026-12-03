@@ -1,30 +1,211 @@
 {% extends "base.html" %}
 
+{% block title %}ایجاد کلاس جدید{% endblock %}
+
 {% block content %}
 
 <div class="auth-container">
 
-  <div class="auth-card">
-    <form method="post" class="class-form">
-    	{% csrf_token %}
-    
-    	{% for field in form %}
-    		<div class="form-group">
-    			{{ field.label_tag }}
-    			{{ field }}
-    
-    			{% if field.errors %}
-    				<div class="form-error">
-    					{{ field.errors }}
-    				</div>
-    			{% endif %}
-    		</div>
-    	{% endfor %}
-    
-    	<button type="submit" class="auth-button">
-    		ایجاد کلاس
-    	</button>
-    </form>
-  </div>
+    <div class="auth-card">
+
+        <div class="create-class-header">
+            <div class="create-class-icon">
+                <span class="material-symbols-rounded">add_home</span>
+            </div>
+
+            <h1>ایجاد کلاس جدید</h1>
+            <p>اطلاعات کلاس جدید را وارد کنید.</p>
+        </div>
+
+        <form method="post" class="class-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="form-help">
+                            {{ field.help_text|safe }}
+                        </small>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="field-errors">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <div class="create-class-actions">
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span class="material-symbols-rounded">add</span>
+                    ایجاد کلاس
+                </button>
+
+                <a href="{% url 'classes:manage_classes' %}"
+                   class="btn btn-cancel btn-block">
+                    <span class="material-symbols-rounded">arrow_back</span>
+                    بازگشت
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
 </div>
+
+
+<style>
+/* =========================
+   Create Class Page
+========================= */
+
+.create-class-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.create-class-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: linear-gradient(135deg, #3b82f6, #7044d5);
+    border-radius: 20px;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.2);
+}
+
+.create-class-icon .material-symbols-rounded {
+    font-size: 32px;
+}
+
+.create-class-header h1 {
+    margin: 0 0 10px;
+    color: #172033;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.create-class-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Form */
+
+.class-form .form-group {
+    margin-bottom: 20px;
+}
+
+.class-form .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.class-form input,
+.class-form select,
+.class-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    color: #172033;
+    background: #f8faff;
+    border: 1px solid #dbe3f0;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.class-form input:focus,
+.class-form select:focus,
+.class-form textarea:focus {
+    border-color: #818cf8;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.class-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.class-form .form-help {
+    display: block;
+    margin-top: 7px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Errors */
+
+.class-form .form-errors,
+.class-form .field-errors {
+    padding: 10px 12px;
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.class-form .form-errors {
+    margin-bottom: 20px;
+}
+
+/* Actions */
+
+.create-class-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.create-class-actions .btn {
+    min-height: 46px;
+}
+
+.create-class-actions .material-symbols-rounded {
+    font-size: 19px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .create-class-header h1 {
+        font-size: 21px;
+    }
+}
+</style>
+
 {% endblock %}

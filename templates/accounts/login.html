@@ -1,4 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block title %}ورود | سایت آزمون{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/accounts/login.css' %}?v=1">
+{% endblock %}
 
 {% block content %}
 
@@ -6,13 +13,21 @@
 
     <div class="auth-card">
 
-        <h1>ورود به سایت آزمون</h1>
+        <div class="auth-header">
 
-        <p class="auth-description">
-            برای ورود به حساب خود اطلاعات را وارد کنید.
-        </p>
+            <div class="auth-icon">
+                <span class="material-symbols-rounded">login</span>
+            </div>
 
-        <form method="post">
+            <h1>ورود به سایت آزمون</h1>
+
+            <p class="auth-description">
+                برای ورود به حساب خود اطلاعات را وارد کنید.
+            </p>
+
+        </div>
+
+        <form method="post" class="auth-form">
             {% csrf_token %}
 
             {% if form.non_field_errors %}
@@ -22,34 +37,50 @@
             {% endif %}
 
             <div class="form-group">
+
                 <label for="{{ form.username.id_for_label }}">
                     نام کاربری
                 </label>
 
                 {{ form.username }}
-                {{ form.username.errors }}
+
+                {% if form.username.errors %}
+                    <div class="field-errors">
+                        {{ form.username.errors }}
+                    </div>
+                {% endif %}
+
             </div>
 
             <div class="form-group">
+
                 <label for="{{ form.password.id_for_label }}">
                     رمز عبور
                 </label>
 
                 {{ form.password }}
-                {{ form.password.errors }}
+
+                {% if form.password.errors %}
+                    <div class="field-errors">
+                        {{ form.password.errors }}
+                    </div>
+                {% endif %}
+
             </div>
 
-            <button type="submit" class="auth-button">
-                ورود
+            <button type="submit" class="btn btn-primary btn-block">
+                ورود به حساب
             </button>
+
         </form>
 
-        <p class="auth-footer">
-            حساب کاربری ندارید؟
+        <div class="auth-footer">
+            <span>حساب کاربری ندارید؟</span>
+
             <a href="{% url 'accounts:register' %}">
                 ثبت‌نام کنید
             </a>
-        </p>
+        </div>
 
     </div>
 

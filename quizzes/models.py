@@ -71,6 +71,8 @@ class Question(models.Model):
 		default=1,
 		verbose_name="نمره سؤال"
 	)
+	
+	is_active = models.BooleanField(default=True)
 
 	class Meta:
 		verbose_name = "سؤال"

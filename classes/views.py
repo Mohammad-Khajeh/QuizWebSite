@@ -41,7 +41,7 @@ def request_membership_view(request, class_id):
 	return render(
 		request,
 		"classes/display_classes_for_student.html",
-		{"classes": classes, "member_class_ids": member_class_ids, "requested_class_ids": requested_class_ids}
+		{"classes": classes, "member_class_ids": member_class_ids, "requested_class_ids": requested_class_ids, "active_page": "dashboard"}
 	)
 
 @required_role("student")
@@ -55,6 +55,7 @@ def student_classes_view(request):
 
     context = {
         "memberships": memberships,
+        "active_page": "dashboard"
     }
     if request.GET.get("take_quiz"):
     	context["quiz"] = True
@@ -77,7 +78,7 @@ def student_leaves_class_view(request: User, class_id):
 def managed_classes_view(request):
     classes = TeachingAssignment.objects.filter(teacher=request.user)
     
-    return render(request, "classes/disply_teacher_classes.html", {"classes": classes})
+    return render(request, "classes/disply_teacher_classes.html", {"classes": classes, "active_page": "dashboard"})
 
 @required_role("admin")
 def manage_classes_view(request):
@@ -92,7 +93,7 @@ def manage_classes_view(request):
 	return render(
 		request,
 		"classes/display_classes.html",
-		{"classes": classes}
+		{"classes": classes, "active_page": "dashboard"}
 	)
 
 @required_role("admin")
@@ -125,6 +126,7 @@ def membership_requests_view(request: HttpRequest):
 	return render(request, "classes/membership_requests.html", {
 		"student_requests": student_requests,
 		"teacher_requests": teacher_requests,
+		"active_page": "dashboard"
 	})
 
 @required_role("admin")
@@ -152,7 +154,7 @@ def create_new_class_view(request):
 	else:
 		form = forms.CreateClassForm()
 	
-	return render(request, "classes/create_class.html", context={"form": form})
+	return render(request, "classes/create_class.html", context={"form": form, "active_page": "dashboard"})
 
 @required_role("admin", "teacher")
 def edit_class_view(request, class_id):
@@ -184,7 +186,7 @@ def edit_class_view(request, class_id):
 			form.save()
 			return redirect("classes:manage_classes")
 	
-	return render(request, "classes/edit_class.html", {"form": form})
+	return render(request, "classes/edit_class.html", {"form": form, "active_page": "dashboard"})
 
 @required_role("admin")
 def delete_class_view(request, class_id):
@@ -206,7 +208,7 @@ def display_class_teachers(request):
 	).prefetch_related(
 		"teaching_assignments__classroom"
 	)
-	return render(request, "classes/display_teachers.html", {"teachers": teachers})
+	return render(request, "classes/display_teachers.html", {"teachers": teachers, "active_page": "dashboard"})
 
 required_role("admin", "teacher")
 def display_class_students(request, class_id):
@@ -217,7 +219,7 @@ def display_class_students(request, class_id):
 	
 	students = ClassMembership.objects.filter(classroom=classroom)
 	
-	return render(request, "classes/display_class_students.html", {"students": students, "classroom": classroom})
+	return render(request, "classes/display_class_students.html", {"students": students, "classroom": classroom, "active_page": "dashboard"})
 
 @required_role("admin")
 def add_student_view(request, class_id):
@@ -236,7 +238,7 @@ def add_student_view(request, class_id):
 			student.role = "student"
 			student.save(update_fields=["role"])
 
-	return render(request, "classes/add_students.html", {"form": form, "classroom": classroom})
+	return render(request, "classes/add_students.html", {"form": form, "classroom": classroom, "active_page": "dashboard"})
 
 @required_role("admin")
 def add_teacher_view(request):
@@ -267,7 +269,8 @@ def add_teacher_view(request):
 		form = forms.AssignTeacherForm()
 
 	return render(request, "classes/add_teacher.html", {
-		"form": form
+		"form": form,
+		"active_page": "dashboard"
 	})
 
 @required_role("admin")
@@ -297,7 +300,8 @@ def edit_teacher_assignment_view(request, assignment_id):
 		"classes/edit_teacher_assignment.html",
 		{
 			"form": form,
-			"assignment": assignment
+			"assignment": assignment,
+			"active_page": "dashboard"
 		}
 	)
 	

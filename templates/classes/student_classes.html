@@ -1,6 +1,170 @@
 {% extends "base.html" %}
 
+{% block title %}کلاس‌های من | سایت آزمون{% endblock %}
+
 {% block content %}
+<style>
+    .page-container {
+        max-width: 1050px;
+        margin: 0 auto;
+        padding: 25px 16px 45px;
+    }
+
+    .page-header {
+        margin-bottom: 24px;
+    }
+
+    .page-header h1 {
+        color: #172033;
+        font-size: 1.65rem;
+        margin: 0 0 9px;
+    }
+
+    .page-header p {
+        color: #64748B;
+        font-size: 0.92rem;
+        margin: 0;
+    }
+
+    .page-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 22px;
+    }
+
+    .classes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+    }
+
+    .class-card {
+        display: flex;
+        flex-direction: column;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 5px 18px rgba(30, 64, 175, 0.05);
+        transition: 0.2s ease;
+    }
+
+    .class-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 9px 24px rgba(30, 64, 175, 0.09);
+    }
+
+    .class-card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .class-icon {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        background: linear-gradient(135deg, #3B82F6, #6366F1);
+        border-radius: 13px;
+    }
+
+    .class-icon .material-symbols-rounded {
+        font-size: 25px;
+    }
+
+    .class-card-header h3 {
+        color: #1E293B;
+        font-size: 1.05rem;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .class-description {
+        color: #64748B;
+        font-size: 0.87rem;
+        line-height: 1.9;
+        margin: 0 0 17px;
+        min-height: 50px;
+    }
+
+    .class-info {
+        padding: 12px 0;
+        margin-top: auto;
+        margin-bottom: 15px;
+        border-top: 1px solid #E2E8F0;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .class-info > span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #64748B;
+        font-size: 0.82rem;
+    }
+
+    .class-info .material-symbols-rounded {
+        color: #6366F1;
+        font-size: 19px;
+    }
+
+    .class-card > .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 35px 20px;
+        background: #FFFFFF;
+        border: 1px dashed #CBD5E1;
+        border-radius: 17px;
+        color: #64748B;
+    }
+
+    .empty-state > .material-symbols-rounded {
+        display: block;
+        color: #818CF8;
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    .empty-state h3 {
+        color: #334155;
+        font-size: 1.05rem;
+        margin: 0 0 9px;
+    }
+
+    .empty-state p {
+        font-size: 0.88rem;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    @media (max-width: 600px) {
+        .page-container {
+            padding: 20px 12px 35px;
+        }
+
+        .page-header h1 {
+            font-size: 1.4rem;
+        }
+
+        .classes-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .class-card {
+            padding: 17px;
+        }
+    }
+</style>
 
 <div class="page-container">
 
@@ -22,7 +186,6 @@
     <div class="classes-grid">
 
         {% for membership in memberships %}
-            <br>
             <div class="class-card">
 
                 <div class="class-card-header">
@@ -45,24 +208,18 @@
                     </span>
                 </div>
 
-                <br>
-
                 {% if quiz %}
-
                     <a href="{% url 'quizzes:class_quizzes' membership.classroom.id %}"
                        class="btn btn-primary">
                         <span class="material-symbols-rounded">quiz</span>
                         آزمون‌های این کلاس
                     </a>
-
                 {% else %}
-
                     <a href="{% url 'classes:student_leaves_class' membership.classroom.id %}"
-                       class="btn btn-danger">
+                       class="btn btn-delete">
                         <span class="material-symbols-rounded">logout</span>
                         خروج از کلاس
                     </a>
-
                 {% endif %}
 
             </div>
@@ -82,5 +239,4 @@
     </div>
 
 </div>
-
 {% endblock %}

@@ -3,93 +3,280 @@
 {% block title %}نتیجه آزمون | سایت آزمون{% endblock %}
 
 {% block content %}
+<style>
+    .result-container {
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 30px 16px 45px;
+    }
+
+    .result-card,
+    .answers-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 20px;
+        padding: 26px;
+        box-shadow: 0 8px 25px rgba(30, 64, 175, 0.05);
+    }
+
+    .result-card {
+        text-align: center;
+        margin-bottom: 24px;
+    }
+
+    .result-card > h1 {
+        color: #172033;
+        font-size: 1.6rem;
+        margin: 0 0 10px;
+    }
+
+    .result-card > h2 {
+        color: #64748B;
+        font-size: 1.05rem;
+        font-weight: 500;
+        margin: 0 0 25px;
+    }
+
+    .score-box {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-width: 180px;
+        padding: 22px 35px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #EFF6FF, #EEF2FF);
+        border: 1px solid #C7D2FE;
+    }
+
+    .score-box p {
+        color: #64748B;
+        font-size: 0.95rem;
+        margin: 0 0 8px;
+    }
+
+    .score-box h2 {
+        color: #4F46E5;
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .result-info {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .result-info p {
+        margin: 0;
+        padding: 14px 10px;
+        background: #F8FAFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        color: #475569;
+        font-size: 0.88rem;
+        line-height: 1.8;
+    }
+
+    .answers-card > h2 {
+        color: #172033;
+        font-size: 1.25rem;
+        margin: 0 0 22px;
+    }
+
+    .answer-item {
+        padding: 20px;
+        background: #F8FAFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        margin-bottom: 15px;
+    }
+
+    .answer-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .answer-item h3 {
+        color: #1E293B;
+        font-size: 1rem;
+        line-height: 1.9;
+        margin: 0 0 15px;
+    }
+
+    .answer-item p {
+        color: #475569;
+        font-size: 0.9rem;
+        line-height: 1.9;
+        margin: 8px 0;
+    }
+
+    .correct-text,
+    .wrong-text {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-weight: 700;
+    }
+
+    .correct-text {
+        color: #15803D !important;
+        background: #DCFCE7;
+    }
+
+    .wrong-text {
+        color: #DC2626 !important;
+        background: #FEE2E2;
+    }
+
+    .correct-answer {
+        color: #15803D !important;
+        font-weight: 700;
+        background: #ECFDF5;
+        border-right: 3px solid #16A34A;
+        border-radius: 7px;
+        padding: 9px 12px;
+    }
+
+    .result-empty {
+        color: #64748B;
+        text-align: center;
+        padding: 25px 10px;
+    }
+
+    .result-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    @media (max-width: 650px) {
+        .result-container {
+            padding: 20px 12px 35px;
+        }
+
+        .result-card,
+        .answers-card {
+            padding: 20px 15px;
+        }
+
+        .result-info {
+            grid-template-columns: 1fr;
+        }
+
+        .result-card > h1 {
+            font-size: 1.4rem;
+        }
+
+        .score-box {
+            min-width: 150px;
+        }
+
+        .result-actions {
+            flex-direction: column;
+        }
+
+        .result-actions .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
 <div class="result-container">
 
-	<div class="result-card">
+    <div class="result-card">
 
-		<h1>نتیجه آزمون</h1>
-		<h2>{{ attempt.quiz.title }}</h2>
+        <h1>نتیجه آزمون</h1>
+        <h2>{{ attempt.quiz.title }}</h2>
 
-		<div class="score-box">
-			<p>نمره شما</p>
-			<h2>{{ score_percent }}٪</h2>
-		</div>
+        <div class="score-box">
+            <p>نمره شما</p>
+            <h2>{{ score_percent }}٪</h2>
+        </div>
 
-		<div class="result-info">
-			<p>
-				تعداد سؤال‌ها:
-				{{ total_questions }}
-			</p>
+        <div class="result-info">
+            <p>
+                تعداد سؤال‌ها:<br>
+                {{ total_questions }}
+            </p>
 
-			<p>
-				پاسخ‌های صحیح:
-				{{ correct_count }}
-			</p>
+            <p>
+                پاسخ‌های صحیح:<br>
+                {{ correct_count }}
+            </p>
 
-			<p>
-				تاریخ پایان:
-				{{ attempt.finished_at|date:"Y/m/d - H:i" }}
-			</p>
-		</div>
+            <p>
+                تاریخ پایان:<br>
+                {{ attempt.finished_at|date:"Y/m/d - H:i" }}
+            </p>
+        </div>
 
-	</div>
+    </div>
 
-	<div class="answers-card">
+    <div class="answers-card">
 
-		<h2>بررسی پاسخ‌ها</h2>
+        <h2>بررسی پاسخ‌ها</h2>
 
-		{% for answer in attempt.answers.all %}
-			<div class="answer-item">
+        {% for answer in attempt.answers.all %}
+            <div class="answer-item">
 
-				<h3>
-					سؤال {{ forloop.counter }}:
-					{{ answer.question.text }}
-				</h3>
+                <h3>
+                    سؤال {{ forloop.counter }}:
+                    {{ answer.question.text }}
+                </h3>
 
-				{% if answer.is_correct %}
-					<p class="correct-text">
-						پاسخ شما صحیح است.
-					</p>
-				{% else %}
-					<p class="wrong-text">
-						پاسخ شما نادرست است.
-					</p>
-				{% endif %}
+                {% if answer.is_correct %}
+                    <p class="correct-text">
+                        پاسخ شما صحیح است.
+                    </p>
+                {% else %}
+                    <p class="wrong-text">
+                        پاسخ شما نادرست است.
+                    </p>
+                {% endif %}
 
-				<p>
-					پاسخ شما:
-					{% if answer.selected_choice %}
-						{{ answer.selected_choice.text }}
-					{% else %}
-						پاسخی ثبت نشده است.
-					{% endif %}
-				</p>
+                <p>
+                    پاسخ شما:
+                    {% if answer.selected_choice %}
+                        {{ answer.selected_choice.text }}
+                    {% else %}
+                        پاسخی ثبت نشده است.
+                    {% endif %}
+                </p>
 
-				{% for choice in answer.question.choices.all %}
-					{% if choice.is_correct %}
-						<p class="correct-answer">
-							پاسخ صحیح:
-							{{ choice.text }}
-						</p>
-					{% endif %}
-				{% endfor %}
+                {% for choice in answer.question.choices.all %}
+                    {% if choice.is_correct %}
+                        <p class="correct-answer">
+                            پاسخ صحیح:
+                            {{ choice.text }}
+                        </p>
+                    {% endif %}
+                {% endfor %}
 
-			</div>
-		{% empty %}
-			<p>پاسخی برای این آزمون ثبت نشده است.</p>
-		{% endfor %}
+            </div>
+        {% empty %}
+            <p class="result-empty">
+                پاسخی برای این آزمون ثبت نشده است.
+            </p>
+        {% endfor %}
 
-	</div>
+    </div>
 
-	<div class="result-actions">
-		<a href="{% url 'quizzes:class_quizzes' attempt.quiz.classroom.id %}">
-			بازگشت به آزمون‌های کلاس
-		</a>
+    <div class="result-actions">
+        <a class="btn btn-view"
+           href="{% url 'quizzes:class_quizzes' attempt.quiz.classroom.id %}">
+            بازگشت به آزمون‌های کلاس
+        </a>
 
-		<a href="{% url 'results:my_results' %}">
-			مشاهده نتایج من
-		</a>
-	</div>
+        <a class="btn btn-primary"
+           href="{% url 'results:my_results' %}">
+            مشاهده نتایج من
+        </a>
+    </div>
 
 </div>
 {% endblock %}

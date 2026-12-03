@@ -1,356 +1,497 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
-{% block title %}
-	آزمون {{ quiz.title }}
-{% endblock %}
+{% block title %}آزمون {{ quiz.title }}{% endblock %}
 
 {% block content %}
 
-<div class="quiz-container">
+<div class="quiz-container"><div class="quiz-card">
 
-	<div class="quiz-card">
+    <!-- سربرگ آزمون -->
+    <div class="quiz-header">
+        <div class="quiz-title-section">
+            <div class="quiz-icon">
+                <span class="material-symbols-rounded">school</span>
+            </div>
 
-		<!-- سربرگ آزمون -->
-		<div class="quiz-header">
-			<h2>{{ quiz.title }}</h2>
+            <h2>{{ quiz.title }}</h2>
+        </div>
 
-			<div class="question-counter">
-				سؤال {{ question_number }}
-				<span>از</span>
-				{{ total_questions }}
-			</div>
-		</div>
+        <div class="question-counter">
+            <span class="counter-label">سؤال</span>
+            <strong>{{ question_number }}</strong>
+            <span class="counter-divider">از</span>
+            <strong>{{ total_questions }}</strong>
+        </div>
+    </div>
 
-		<!-- نوار پیشرفت -->
-		<div class="progress-bar">
-			<div
-				class="progress-fill"
-				style="width: {% widthratio question_number total_questions 100 %}%;">
-			</div>
-		</div>
+    <!-- نوار پیشرفت -->
+    <div class="progress-section">
+        <div class="progress-info">
+            <span>پیشرفت آزمون</span>
+            <span>
+                {% widthratio question_number total_questions 100 %}٪
+            </span>
+        </div>
 
-		<form method="post" action="{% url 'quizzes:take_quiz' %}">
-			{% csrf_token %}
+        <div class="progress-bar">
+            <div
+                class="progress-fill"
+                style="width: {% widthratio question_number total_questions 100 %}%;">
+            </div>
+        </div>
+    </div>
 
-			<input
-				type="hidden"
-				name="question_number"
-				value="{{ question_number }}"
-			>
+    <form method="post" action="{% url 'quizzes:take_quiz' %}">
+        {% csrf_token %}
 
-			<input
-				type="hidden"
-				name="quiz_id"
-				value="{{ quiz.id }}"
-			>
+        <input
+            type="hidden"
+            name="question_number"
+            value="{{ question_number }}"
+        >
 
-			<!-- متن سؤال -->
-			<div class="question-content">
-				<h3>متن سؤال</h3>
-				<p>{{ question.text }}</p>
-			</div>
+        <input
+            type="hidden"
+            name="quiz_id"
+            value="{{ quiz.id }}"
+        >
 
-			<!-- گزینه‌ها -->
-			<div class="choices-container">
+        <!-- متن سؤال -->
+        <div class="question-content">
+            <div class="question-content-header">
+                <span class="material-symbols-rounded">help</span>
+                <h3>متن سؤال</h3>
+            </div>
 
-				{% for choice in choices %}
-					<div class="choice-item">
+            <p>{{ question.text }}</p>
+        </div>
 
-						<input
-							type="radio"
-							name="selected_choice"
-							id="choice_{{ choice.id }}"
-							value="{{ choice.id }}"
-							{% if selected_choice_id == choice.id|stringformat:"s" %}
-								checked
-							{% endif %}
-						>
+        <!-- گزینه‌ها -->
+        <div class="choices-section">
+            <div class="choices-heading">
+                <span class="material-symbols-rounded">radio_button_checked</span>
+                <h3>گزینه موردنظر را انتخاب کنید</h3>
+            </div>
 
-						<label for="choice_{{ choice.id }}">
-							<span class="choice-text">
-								{{ choice.text }}
-							</span>
-						</label>
+            <div class="choices-container">
 
-					</div>
-				{% endfor %}
+                {% for choice in choices %}
+                    <div class="choice-item">
 
-			</div>
+                        <input
+                            type="radio"
+                            name="selected_choice"
+                            id="choice_{{ choice.id }}"
+                            value="{{ choice.id }}"
+                            {% if selected_choice_id == choice.id|stringformat:"s" %}
+                                checked
+                            {% endif %}
+                        >
 
-			<!-- دکمه‌های ناوبری -->
-			<div class="quiz-navigation">
+                        <label for="choice_{{ choice.id }}">
+                            <span class="choice-number">
+                                {{ forloop.counter }}
+                            </span>
 
-				{% if question_number > 1 %}
-					<button
-						type="submit"
-						name="navigation"
-						value="previous"
-						class="nav-button previous-button"
-					>
-						<span class="material-symbols-rounded">
-							arrow_forward
-						</span>
-						سؤال قبلی
-					</button>
-				{% endif %}
+                            <span class="choice-text">
+                                {{ choice.text }}
+                            </span>
 
-				{% if question_number < total_questions %}
-					<button
-						type="submit"
-						name="navigation"
-						value="next"
-						class="nav-button next-button"
-					>
-						ثبت و سؤال بعدی
-						<span class="material-symbols-rounded">
-							arrow_back
-						</span>
-					</button>
-				{% else %}
-					<button
-						type="submit"
-						name="navigation"
-						value="next"
-						class="nav-button next-button"
-					>
-						ثبت آزمون
-						<span class="material-symbols-rounded">
-							check_circle
-						</span>
-					</button>
-				{% endif %}
+                            <span class="choice-check material-symbols-rounded">
+                                check_circle
+                            </span>
+                        </label>
 
-			</div>
+                    </div>
+                {% endfor %}
 
-		</form>
+            </div>
+        </div>
 
-	</div>
+        <!-- دکمه‌های ناوبری -->
+        <div class="quiz-navigation">
+
+            {% if question_number > 1 %}
+                <button
+                    type="submit"
+                    name="navigation"
+                    value="previous"
+                    class="btn btn-cancel"
+                >
+                    <span class="material-symbols-rounded">arrow_forward</span>
+                    سؤال قبلی
+                </button>
+            {% endif %}
+
+            {% if question_number < total_questions %}
+                <button
+                    type="submit"
+                    name="navigation"
+                    value="next"
+                    class="btn btn-primary next-button"
+                >
+                    ثبت و سؤال بعدی
+                    <span class="material-symbols-rounded">arrow_back</span>
+                </button>
+            {% else %}
+                <button
+                    type="submit"
+                    name="navigation"
+                    value="next"
+                    class="btn btn-primary next-button"
+                >
+                    ثبت آزمون
+                    <span class="material-symbols-rounded">check_circle</span>
+                </button>
+            {% endif %}
+            <button
+                type="submit"
+                formaction="{% url 'quizzes:cancel_attempt' %}"
+                formmethod="post"
+                name="attempt_id"
+                value="{{ attempt.id }}"
+                class="btn btn-cancel"
+                onclick="return confirm('آیا از لغو این آزمون مطمئن هستید؟');"
+            >
+                <span class="material-symbols-rounded">close</span>
+                لغو آزمون
+            </button>
+          </form>
+
+        </div>
+
+    </form>
 
 </div>
 
-<style>
-	.quiz-container {
-		display: flex;
-		justify-content: center;
-		padding: 30px 15px;
-	}
+</div><style>
+    .quiz-container {
+        display: flex;
+        justify-content: center;
+        padding: 30px 16px;
+        direction: rtl;
+    }
 
-	.quiz-card {
-		width: 100%;
-		max-width: 700px;
-		padding: 28px;
-		background: #111827;
-		border: 1px solid #29334b;
-		border-radius: 20px;
-		box-shadow: 0 0 35px rgba(79, 70, 229, 0.10);
-	}
+    .quiz-card {
+        width: 100%;
+        max-width: 720px;
+        padding: 28px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 22px;
+        box-shadow: 0 10px 35px rgba(59, 130, 246, 0.07);
+    }
 
-	.quiz-header {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: 15px;
-		margin-bottom: 20px;
-	}
+    /* سربرگ */
+    .quiz-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 25px;
+    }
 
-	.quiz-header h2 {
-		margin: 0;
-		color: #f1f5f9;
-		font-size: 20px;
-	}
+    .quiz-title-section {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+    }
 
-	.question-counter {
-		padding: 8px 14px;
-		background: rgba(99, 102, 241, 0.12);
-		border: 1px solid rgba(129, 140, 248, 0.2);
-		border-radius: 10px;
-		color: #a5b4fc;
-		font-size: 13px;
-		white-space: nowrap;
-	}
+    .quiz-icon {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
+        color: #4F46E5;
+    }
 
-	.question-counter span {
-		color: #94a3b8;
-		margin: 0 4px;
-	}
+    .quiz-icon .material-symbols-rounded {
+        font-size: 27px;
+    }
 
-	.progress-bar {
-		width: 100%;
-		height: 7px;
-		margin-bottom: 30px;
-		background: #252f43;
-		border-radius: 10px;
-		overflow: hidden;
-	}
+    .quiz-header h2 {
+        margin: 0;
+        color: #172554;
+        font-size: 19px;
+        font-weight: 800;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
 
-	.progress-fill {
-		height: 100%;
-		background: linear-gradient(90deg, #4f46e5, #8b5cf6);
-		border-radius: 10px;
-		transition: width 0.3s ease;
-	}
+    .question-counter {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 13px;
+        background: #EFF6FF;
+        border: 1px solid #DBEAFE;
+        border-radius: 11px;
+        color: #4338CA;
+        font-size: 13px;
+        white-space: nowrap;
+    }
 
-	.question-content {
-		margin-bottom: 25px;
-		padding: 20px;
-		background: #161f31;
-		border: 1px solid #26334b;
-		border-radius: 14px;
-	}
+    .question-counter strong {
+        color: #3730A3;
+        font-size: 15px;
+    }
 
-	.question-content h3 {
-		margin: 0 0 12px;
-		color: #a5b4fc;
-		font-size: 15px;
-	}
+    .counter-label,
+    .counter-divider {
+        color: #64748B;
+    }
 
-	.question-content p {
-		margin: 0;
-		color: #e2e8f0;
-		font-size: 16px;
-		line-height: 2;
-	}
+    /* پیشرفت */
+    .progress-section {
+        margin-bottom: 30px;
+    }
 
-	.choices-container {
-		display: flex;
-		flex-direction: column;
-		gap: 12px;
-	}
+    .progress-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 9px;
+        color: #64748B;
+        font-size: 12px;
+    }
 
-	.choice-item {
-		position: relative;
-	}
+    .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: #E2E8F0;
+        border-radius: 20px;
+        overflow: hidden;
+    }
 
-	.choice-item input {
-		position: absolute;
-		opacity: 0;
-	}
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #3B82F6, #7C3AED);
+        border-radius: 20px;
+        transition: width 0.3s ease;
+    }
 
-	.choice-item label {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-		padding: 16px;
-		background: #161f31;
-		border: 1px solid #29354b;
-		border-radius: 12px;
-		color: #cbd5e1;
-		cursor: pointer;
-		transition: 0.2s ease;
-	}
+    /* متن سؤال */
+    .question-content {
+        margin-bottom: 28px;
+        padding: 21px;
+        background: linear-gradient(135deg, #F0F7FF, #F5F3FF);
+        border: 1px solid #DBEAFE;
+        border-radius: 16px;
+    }
 
-	.choice-item label::before {
-		content: "";
-		width: 18px;
-		height: 18px;
-		min-width: 18px;
-		border: 2px solid #64748b;
-		border-radius: 50%;
-		transition: 0.2s;
-	}
+    .question-content-header {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 13px;
+        color: #4338CA;
+    }
 
-	.choice-item label:hover {
-		background: #1c2940;
-		border-color: #6366f1;
-	}
+    .question-content-header .material-symbols-rounded {
+        font-size: 21px;
+    }
 
-	.choice-item input:checked + label {
-		background: rgba(99, 102, 241, 0.12);
-		border-color: #818cf8;
-		color: #e0e7ff;
-	}
+    .question-content h3 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 800;
+    }
 
-	.choice-item input:checked + label::before {
-		border-color: #818cf8;
-		background: #818cf8;
-		box-shadow: inset 0 0 0 4px #161f31;
-	}
+    .question-content p {
+        margin: 0;
+        color: #1E293B;
+        font-size: 15px;
+        line-height: 2.1;
+        overflow-wrap: anywhere;
+    }
 
-	.choice-item input:focus-visible + label {
-		outline: 2px solid #a5b4fc;
-		outline-offset: 3px;
-	}
+    /* عنوان گزینه‌ها */
+    .choices-section {
+        margin-bottom: 28px;
+    }
 
-	.choice-text {
-		font-size: 14px;
-		line-height: 1.8;
-	}
+    .choices-heading {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 15px;
+        color: #334155;
+    }
 
-	.quiz-navigation {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: 12px;
-		margin-top: 30px;
-		padding-top: 20px;
-		border-top: 1px solid #29334b;
-	}
+    .choices-heading .material-symbols-rounded {
+        color: #6366F1;
+        font-size: 21px;
+    }
 
-	.nav-button {
-		display: inline-flex;
-		justify-content: center;
-		align-items: center;
-		gap: 8px;
-		padding: 12px 20px;
-		border: none;
-		border-radius: 11px;
-		font-family: inherit;
-		font-size: 14px;
-		cursor: pointer;
-		transition: 0.2s ease;
-	}
+    .choices-heading h3 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+    }
 
-	.nav-button .material-symbols-rounded {
-		font-size: 20px;
-	}
+    /* گزینه‌ها */
+    .choices-container {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+    }
 
-	.previous-button {
-		background: #202b40;
-		color: #cbd5e1;
-		border: 1px solid #344158;
-	}
+    .choice-item {
+        position: relative;
+    }
 
-	.previous-button:hover {
-		background: #2b3850;
-	}
+    .choice-item input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
 
-	.next-button {
-		margin-right: auto;
-		background: linear-gradient(135deg, #4f46e5, #7c3aed);
-		color: white;
-	}
+    .choice-item label {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-height: 58px;
+        padding: 13px 15px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 13px;
+        color: #334155;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
 
-	.next-button:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 5px 18px rgba(99, 102, 241, 0.25);
-	}
+    .choice-number {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: #E0EAFF;
+        color: #4338CA;
+        font-size: 13px;
+        font-weight: 800;
+    }
 
-	@media (max-width: 500px) {
-		.quiz-card {
-			padding: 20px 15px;
-		}
+    .choice-text {
+        flex: 1;
+        font-size: 14px;
+        line-height: 1.9;
+        overflow-wrap: anywhere;
+    }
 
-		.quiz-header {
-			align-items: flex-start;
-			flex-direction: column;
-		}
+    .choice-check {
+        flex-shrink: 0;
+        color: #2563EB;
+        font-size: 21px;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: 0.2s ease;
+    }
 
-		.quiz-header h2 {
-			font-size: 18px;
-		}
+    .choice-item label:hover {
+        background: #EFF6FF;
+        border-color: #93C5FD;
+    }
 
-		.quiz-navigation {
-			flex-direction: column-reverse;
-		}
+    .choice-item input:checked + label {
+        background: #EFF6FF;
+        border: 1.5px solid #6366F1;
+        color: #312E81;
+        box-shadow: 0 3px 12px rgba(99, 102, 241, 0.08);
+    }
 
-		.nav-button {
-			width: 100%;
-		}
+    .choice-item input:checked + label .choice-number {
+        background: linear-gradient(135deg, #3B82F6, #7C3AED);
+        color: #FFFFFF;
+    }
 
-		.next-button {
-			margin-right: 0;
-		}
-	}
-</style>
+    .choice-item input:checked + label .choice-check {
+        opacity: 1;
+        transform: scale(1);
+    }
 
-{% endblock %}
+    .choice-item input:focus-visible + label {
+        outline: 2px solid #818CF8;
+        outline-offset: 3px;
+    }
+
+    /* ناوبری */
+    .quiz-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #E2E8F0;
+    }
+
+    .quiz-navigation .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        min-height: 45px;
+        padding: 11px 20px;
+    }
+
+    .quiz-navigation .material-symbols-rounded {
+        font-size: 20px;
+    }
+
+    .next-button {
+        margin-right: auto;
+    }
+
+    @media (max-width: 600px) {
+        .quiz-container {
+            padding: 16px 10px;
+        }
+
+        .quiz-card {
+            padding: 21px 15px;
+            border-radius: 18px;
+        }
+
+        .quiz-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .quiz-header h2 {
+            font-size: 17px;
+        }
+
+        .question-counter {
+            align-self: flex-start;
+        }
+
+        .question-content {
+            padding: 17px;
+        }
+
+        .choice-item label {
+            padding: 12px;
+            gap: 10px;
+        }
+
+        .quiz-navigation {
+            flex-direction: column-reverse;
+        }
+
+        .quiz-navigation .btn {
+            width: 100%;
+        }
+
+        .next-button {
+            margin-right: 0;
+        }
+    }
+</style>{% endblock %}

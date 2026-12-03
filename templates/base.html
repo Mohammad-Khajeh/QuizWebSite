@@ -2,21 +2,89 @@
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded"
-    rel="stylesheet"
-    >
+
     <title>{% block title %}سایت آزمون{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=5">
+
+    <!-- فایل CSS اصلی سایت -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded"
+        rel="stylesheet"
+    />
+    {% block extra_css %}{% endblock %}
 </head>
 
 <body>
 
-    {% block content %}
-    {% endblock %}
+    <!-- نوار بالایی سایت -->
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <!-- نام سایت -->
+            <a href="/" class="site-logo">
+                <span class="logo-icon">✓</span>
+                <span>سایت آزمون</span>
+            </a>
+
+            <!-- ناوبری اصلی -->
+            <nav class="main-nav" aria-label="ناوبری اصلی">
+
+              <a href="{% url 'home' %}"
+                 class="nav-link {% if active_page == 'home' %}active{% endif %}">
+                  خانه
+              </a>
+          
+              {% if user.is_authenticated %}
+          
+                  <a href="{% url 'dashboard' %}"
+                     class="nav-link {% if active_page == 'dashboard' %}active{% endif %}">
+                      داشبورد
+                  </a>
+          
+                  <a href="{% url 'accounts:profile' %}"
+                     class="nav-link {% if active_page == 'profile' or active_page == 'login' %}active{% endif %}">
+                      پروفایل
+                  </a>
+              {% else %}
+                  <a href="{% url 'accounts:login' %} " class="nav-link {% if active_page == 'login' %}active{% endif %}">
+                    حساب
+                  </a>
+              {% endif %}
+
+</nav>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- محتوای مخصوص هر صفحه -->
+    <main class="site-main">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- بخش پایانی سایت -->
+    <footer class="site-footer">
+
+        <p>
+            © ۱۴۰۵ سایت آزمون
+        </p>
+
+    </footer>
+
+
+    {% block extra_js %}{% endblock %}
 
 </body>
 </html>

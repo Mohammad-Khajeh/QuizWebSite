@@ -1,100 +1,291 @@
 {% extends "base.html" %}
 
+{% block title %}دبیران سایت | سایت آزمون{% endblock %}
+
 {% block content %}
+<style>
+    .teachers-page {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 25px 16px 45px;
+    }
+
+    .page-header {
+        margin-bottom: 24px;
+    }
+
+    .page-header h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #172033;
+        font-size: 1.65rem;
+        margin: 0 0 10px;
+    }
+
+    .page-header h2 .material-symbols-rounded {
+        color: #4F46E5;
+        font-size: 30px;
+    }
+
+    .page-header p {
+        color: #64748B;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .page-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 22px;
+    }
+
+    .teachers-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .teacher-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 5px 18px rgba(30, 64, 175, 0.05);
+    }
+
+    .teacher-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 24px;
+    }
+
+    .teacher-avatar {
+        width: 54px;
+        height: 54px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        color: #FFFFFF;
+        background: linear-gradient(135deg, #3B82F6, #6366F1);
+    }
+
+    .teacher-avatar .material-symbols-rounded {
+        font-size: 30px;
+    }
+
+    .teacher-details h3 {
+        margin: 0 0 6px;
+        color: #172033;
+        font-size: 1.1rem;
+    }
+
+    .teacher-username {
+        color: #64748B;
+        font-size: 0.85rem;
+    }
+
+    .teacher-classes {
+        border-top: 1px solid #E2E8F0;
+        padding-top: 18px;
+    }
+
+    .teacher-classes > h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #334155;
+        font-size: 1rem;
+        margin: 0 0 15px;
+    }
+
+    .teacher-classes > h3 .material-symbols-rounded {
+        color: #6366F1;
+    }
+
+    .teacher-class-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 14px;
+        margin-top: 10px;
+        background: #F8FAFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+    }
+
+    .teacher-class-info {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #334155;
+        min-width: 0;
+    }
+
+    .teacher-class-info .material-symbols-rounded {
+        color: #3B82F6;
+    }
+
+    .teacher-class-info strong {
+        overflow-wrap: anywhere;
+    }
+
+    .class-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .class-actions form {
+        margin: 0;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 30px 15px;
+        color: #64748B;
+        background: #F8FAFF;
+        border: 1px dashed #CBD5E1;
+        border-radius: 14px;
+    }
+
+    .empty-state .material-symbols-rounded {
+        display: block;
+        color: #94A3B8;
+        font-size: 38px;
+        margin-bottom: 8px;
+    }
+
+    .empty-state p {
+        margin: 0;
+    }
+
+    @media (max-width: 600px) {
+        .teachers-page {
+            padding: 20px 12px 35px;
+        }
+
+        .teacher-card {
+            padding: 16px;
+        }
+
+        .teacher-class-item {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .class-actions {
+            width: 100%;
+        }
+
+        .class-actions a,
+        .class-actions form,
+        .class-actions button {
+            flex: 1;
+        }
+
+        .class-actions a,
+        .class-actions button {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
 <div class="teachers-page">
 
-	<div class="page-header">
-		<h2>
-			<span class="material-symbols-rounded">school</span>
-			دبیران سایت
-		</h2>
+    <div class="page-header">
+        <h2>
+            <span class="material-symbols-rounded">school</span>
+            دبیران سایت
+        </h2>
+        <p>فهرست دبیران و کلاس‌های تدریس آن‌ها</p>
+    </div>
 
-		<p>فهرست دبیران و کلاس‌های تدریس آن‌ها</p>
-	</div>
+    <div class="page-actions">
+        <a href="{% url 'classes:add_teacher' %}" class="btn btn-primary">
+            <span class="material-symbols-rounded">person_add</span>
+            افزودن دبیر
+        </a>
+    </div>
 
-	<div class="page-actions">
-		<a href="{% url 'classes:add_teacher' %}" class="add-class-button">
-			<span class="material-symbols-rounded">person_add</span>
-			افزودن دبیر
-		</a>
-	</div>
+    <div class="teachers-list">
+        {% for teacher in teachers %}
+            <div class="teacher-card">
 
-	<div class="teachers-list">
-		{% for teacher in teachers %}
-			<div class="teacher-card">
+                <div class="teacher-info">
+                    <div class="teacher-avatar">
+                        <span class="material-symbols-rounded">person</span>
+                    </div>
 
-				<div class="teacher-info">
-					<div class="teacher-avatar">
-						<span class="material-symbols-rounded">person</span>
-					</div>
+                    <div class="teacher-details">
+                        <h3>
+                            {{ teacher.get_full_name|default:teacher.username }}
+                        </h3>
 
-					<div class="teacher-details">
-						<h3>
-							{{ teacher.get_full_name|default:teacher.username }}
-						</h3>
+                        <span class="teacher-username">
+                            نام کاربری: {{ teacher.username }}
+                        </span>
+                    </div>
+                </div>
 
-						<span class="teacher-username">
-							نام کاربری: {{ teacher.username }}
-						</span>
-					</div>
-				</div>
-        <br>
-				<div class="teacher-classes">
-					<h3>
-						<span class="material-symbols-rounded">class</span>
-						کلاس‌های تدریس
-					</h3>
+                <div class="teacher-classes">
+                    <h3>
+                        <span class="material-symbols-rounded">class</span>
+                        کلاس‌های تدریس
+                    </h3>
 
-					{% for assignment in teacher.teaching_assignments.all %}
-						<div class="teacher-class-item">
+                    {% for assignment in teacher.teaching_assignments.all %}
+                        <div class="teacher-class-item">
 
-							<div class="teacher-class-info">
-								<span class="material-symbols-rounded">menu_book</span>
-								<strong>
-									{{ assignment.classroom.name }}
-								</strong>
-							</div>
+                            <div class="teacher-class-info">
+                                <span class="material-symbols-rounded">menu_book</span>
+                                <strong>{{ assignment.classroom.name }}</strong>
+                            </div>
 
-							<div class="class-actions">
+                            <div class="class-actions">
 
-								<a href="{% url 'classes:change_teacher' assignment.id %}"
-								   class="view-students-button">
-									<span class="material-symbols-rounded">edit</span>
-									تغییر کلاس
-								</a>
+                                <a href="{% url 'classes:change_teacher' assignment.id %}"
+                                   class="btn btn-sm btn-edit">
+                                    <span class="material-symbols-rounded">edit</span>
+                                    تغییر کلاس
+                                </a>
 
-								<form method="post"
-									  action="{% url 'classes:remove_teacher' assignment.id %}">
-									{% csrf_token %}
+                                <form method="post"
+                                      action="{% url 'classes:remove_teacher' assignment.id %}">
+                                    {% csrf_token %}
 
-									<button type="submit"
-											class="remove-student-button"
-											onclick="return confirm('آیا از اخراج این دبیر از کلاس مطمئن هستید؟')">
-										<span class="material-symbols-rounded">person_remove</span>
-										اخراج
-									</button>
-								</form>
+                                    <button type="submit"
+                                            class="btn btn-sm btn-delete"
+                                            onclick="return confirm('آیا از اخراج این دبیر از کلاس مطمئن هستید؟')">
+                                        <span class="material-symbols-rounded">person_remove</span>
+                                        اخراج
+                                    </button>
+                                </form>
 
-							</div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="empty-state">
+                            <span class="material-symbols-rounded">class</span>
+                            <p>این دبیر هنوز کلاسی ندارد.</p>
+                        </div>
+                    {% endfor %}
+                </div>
 
-						</div>
-					{% empty %}
-						<div class="empty-state">
-							<span class="material-symbols-rounded">class</span>
-							<p>این دبیر هنوز کلاسی ندارد.</p>
-						</div>
-					{% endfor %}
-
-				</div>
-
-			</div>
-		{% empty %}
-			<div class="empty-state">
-				<span class="material-symbols-rounded">school</span>
-				<p>هنوز دبیری در سایت ثبت نشده است.</p>
-			</div>
-		{% endfor %}
-	</div>
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <span class="material-symbols-rounded">school</span>
+                <p>هنوز دبیری در سایت ثبت نشده است.</p>
+            </div>
+        {% endfor %}
+    </div>
 
 </div>
 {% endblock %}

@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from accounts.views import home_view
+from config import views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -25,5 +25,6 @@ urlpatterns = [
     path("classes/", include("classes.urls")),
     path("quizzes/", include("quizzes.urls")),
     path("results/", include("results.urls")),
-    path("", home_view, name="home")
+    path("", views.home_view, name="home"),
+    path("dashboard/", views.dashboard_view, name="dashboard")
 ]

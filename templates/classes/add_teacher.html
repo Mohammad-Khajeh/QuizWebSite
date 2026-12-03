@@ -3,62 +3,231 @@
 {% block title %}افزودن دبیر به کلاس{% endblock %}
 
 {% block content %}
-<div class="form-container">
-	<div class="form-card">
 
-		<h2 class="form-title">افزودن دبیر به کلاس</h2>
+<div class="teacher-form-page">
 
-		<p class="form-description">
-			کلاس و دبیر موردنظر را انتخاب کنید.
-		</p>
+    <div class="teacher-form-card">
 
-		<form method="post" action="{% url 'classes:add_teacher' %}">
-			{% csrf_token %}
+        <div class="teacher-form-header">
+            <div class="teacher-form-icon">
+                <span class="material-symbols-rounded">person_add</span>
+            </div>
 
-			{% if form.non_field_errors %}
-				<div class="form-errors">
-					{{ form.non_field_errors }}
-				</div>
-			{% endif %}
+            <h2>افزودن دبیر به کلاس</h2>
 
-			<div class="form-group">
-				<label for="{{ form.classroom.id_for_label }}">
-					کلاس
-				</label>
+            <p>کلاس و دبیر موردنظر را انتخاب کنید.</p>
+        </div>
 
-				{{ form.classroom }}
+        <form method="post" action="{% url 'classes:add_teacher' %}">
+            {% csrf_token %}
 
-				{% if form.classroom.errors %}
-					<div class="field-error">
-						{{ form.classroom.errors }}
-					</div>
-				{% endif %}
-			</div>
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
 
-			<div class="form-group">
-				<label for="{{ form.teacher.id_for_label }}">
-					دبیر
-				</label>
+            <div class="form-group">
 
-				{{ form.teacher }}
+                <label for="{{ form.classroom.id_for_label }}">
+                    کلاس
+                </label>
 
-				{% if form.teacher.errors %}
-					<div class="field-error">
-						{{ form.teacher.errors }}
-					</div>
-				{% endif %}
-			</div>
+                {{ form.classroom }}
 
-			<button type="submit" class="btn btn-primary">
-				افزودن دبیر
-			</button>
+                {% if form.classroom.errors %}
+                    <div class="field-error">
+                        {{ form.classroom.errors }}
+                    </div>
+                {% endif %}
 
-			<a href="{% url 'classes:manage_classes' %}"
-			   class="btn">
-				بازگشت
-			</a>
-		</form>
+            </div>
 
-	</div>
+            <div class="form-group">
+
+                <label for="{{ form.teacher.id_for_label }}">
+                    دبیر
+                </label>
+
+                {{ form.teacher }}
+
+                {% if form.teacher.errors %}
+                    <div class="field-error">
+                        {{ form.teacher.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <div class="teacher-form-actions">
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span class="material-symbols-rounded">person_add</span>
+                    افزودن دبیر
+                </button>
+
+                <a href="{% url 'classes:manage_classes' %}"
+                   class="btn btn-cancel btn-block">
+                    <span class="material-symbols-rounded">arrow_back</span>
+                    بازگشت
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
 </div>
+
+
+<style>
+/* =========================
+   Add Teacher Page
+========================= */
+
+.teacher-form-page {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 35px 16px;
+}
+
+/* Form Card */
+
+.teacher-form-card {
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    box-shadow: 0 8px 28px rgba(37, 73, 140, 0.08);
+}
+
+/* Header */
+
+.teacher-form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.teacher-form-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, #3b82f6, #7044d5);
+    border-radius: 20px;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.2);
+}
+
+.teacher-form-icon .material-symbols-rounded {
+    font-size: 32px;
+}
+
+.teacher-form-header h2 {
+    margin: 0 0 10px;
+    color: #172033;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.teacher-form-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Form Groups */
+
+.teacher-form-card .form-group {
+    margin-bottom: 22px;
+}
+
+.teacher-form-card .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Select Fields */
+
+.teacher-form-card select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 13px;
+    color: #172033;
+    background: #f8faff;
+    border: 1px solid #dbe3f0;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+.teacher-form-card select:focus {
+    border-color: #818cf8;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+/* Errors */
+
+.teacher-form-card .form-errors,
+.teacher-form-card .field-error {
+    padding: 10px 12px;
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.teacher-form-card .form-errors {
+    margin-bottom: 20px;
+}
+
+/* Actions */
+
+.teacher-form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.teacher-form-actions .btn {
+    min-height: 46px;
+}
+
+.teacher-form-actions .material-symbols-rounded {
+    font-size: 19px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .teacher-form-page {
+        padding: 22px 12px;
+    }
+
+    .teacher-form-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .teacher-form-header h2 {
+        font-size: 20px;
+    }
+}
+</style>
+
 {% endblock %}

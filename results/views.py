@@ -26,6 +26,7 @@ def my_results_view(request):
 		),
 		total_questions=Count(
 			"quiz__questions",
+			filter=Q(quiz__questions__is_active=True),
 			distinct=True
 		)
 	).order_by(
@@ -37,6 +38,7 @@ def my_results_view(request):
 		"results/my_results.html",
 		{
 			"attempts": attempts,
+			"active_page": "dashboard"
 		}
 	)
 

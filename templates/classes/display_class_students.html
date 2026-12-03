@@ -1,74 +1,317 @@
 {% extends "base.html" %}
 
+{% block title %}دانش‌آموزان کلاس{% endblock %}
+
 {% block content %}
+
 <div class="students-page">
 
-	<div class="page-header">
-		<h2>
-			<span class="material-symbols-rounded">groups</span>
-			دانش‌آموزان کلاس
-		</h2>
+    <div class="page-header">
+        <h2>
+            <span class="material-symbols-rounded">groups</span>
+            دانش‌آموزان کلاس
+        </h2>
 
-		{% if classroom %}
-			<p>{{ classroom.name }}</p>
-		{% endif %}
-	</div>
+        {% if classroom %}
+            <p>{{ classroom.name }}</p>
+        {% endif %}
+    </div>
 
-	{% if request.user.role == "admin" %}
-		<div class="page-actions">
-			<a href="{% url 'classes:add_student' classroom.id %}"
-			   class="add-class-button">
-				<span class="material-symbols-rounded">person_add</span>
-				افزودن دانش‌آموز
-			</a>
-		</div>
-	{% endif %}
+    {% if request.user.role == "admin" %}
+        <div class="page-actions">
+            <a href="{% url 'classes:add_student' classroom.id %}"
+               class="btn btn-primary">
+                <span class="material-symbols-rounded">person_add</span>
+                افزودن دانش‌آموز
+            </a>
+        </div>
+    {% endif %}
 
-	<div class="students-list">
+    <div class="students-list">
 
-		{% for student in students %}
-			<div class="student-card">
+        {% for student in students %}
 
-				<div class="student-info">
-					<div class="student-avatar">
-						<span class="material-symbols-rounded">person</span>
-					</div>
+            <div class="student-card">
 
-					<div class="student-details">
-						<h3>
-							{{ student.student.get_full_name|default:student.student.username }}
-						</h3>
+                <div class="student-info">
 
-						<span class="student-username">
-							نام کاربری: {{ student.student.username }}
-						</span>
-					</div>
-				</div>
+                    <div class="student-avatar">
+                        <span class="material-symbols-rounded">person</span>
+                    </div>
 
-				{% if request.user.role == "admin" %}
-					<form method="post"
-						  action="{% url 'classes:expel_student' student.classroom.id student.student.id %}">
-						{% csrf_token %}
+                    <div class="student-details">
+                        <h3>
+                            {{ student.student.get_full_name|default:student.student.username }}
+                        </h3>
 
-						<button type="submit"
-								class="btn btn-danger"
-								onclick="return confirm('آیا از اخراج دانش‌آموز مطمئن هستید؟')">
-							<span class="material-symbols-rounded">person_remove</span>
-							اخراج
-						</button>
-					</form>
-				{% endif %}
+                        <span class="student-username">
+                            نام کاربری: {{ student.student.username }}
+                        </span>
+                    </div>
 
-			</div>
+                </div>
 
-		{% empty %}
-			<div class="empty-state">
-				<span class="material-symbols-rounded">person_off</span>
-				<p>هنوز دانش‌آموزی در این کلاس عضو نشده است.</p>
-			</div>
-		{% endfor %}
+                {% if request.user.role == "admin" %}
 
-	</div>
+                    <form method="post"
+                          action="{% url 'classes:expel_student' student.classroom.id student.student.id %}"
+                          onsubmit="return confirm('آیا از اخراج دانش‌آموز مطمئن هستید؟');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-sm btn-delete">
+                            <span class="material-symbols-rounded">person_remove</span>
+                            اخراج
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    <span class="material-symbols-rounded">person_off</span>
+                </div>
+
+                <h3>هنوز دانش‌آموزی در این کلاس عضو نشده است.</h3>
+
+                {% if request.user.role == "admin" %}
+                    <p>می‌توانید دانش‌آموزان را به این کلاس اضافه کنید.</p>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
 
 </div>
+
+
+<style>
+/* =========================
+   Class Students Page
+========================= */
+
+.students-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 16px;
+    color: #172033;
+}
+
+/* Header */
+
+.students-page .page-header {
+    margin-bottom: 25px;
+}
+
+.students-page .page-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    color: #172033;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.students-page .page-header h2 .material-symbols-rounded {
+    color: #6366f1;
+    font-size: 28px;
+}
+
+.students-page .page-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Page Actions */
+
+.students-page .page-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 22px;
+}
+
+.students-page .page-actions .btn {
+    min-height: 44px;
+}
+
+/* Students List */
+
+.students-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+/* Student Card */
+
+.student-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(37, 73, 140, 0.05);
+    transition: 0.2s ease;
+}
+
+.student-card:hover {
+    border-color: #b7c8ff;
+    box-shadow: 0 7px 20px rgba(59, 130, 246, 0.09);
+}
+
+/* Student Information */
+
+.student-info {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.student-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, #3b82f6, #7044d5);
+    border-radius: 15px;
+}
+
+.student-avatar .material-symbols-rounded {
+    font-size: 26px;
+}
+
+.student-details {
+    min-width: 0;
+}
+
+.student-details h3 {
+    margin: 0 0 7px;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.student-username {
+    color: #64748b;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Expel Form */
+
+.student-card form {
+    flex-shrink: 0;
+}
+
+.student-card form .btn {
+    min-height: 38px;
+}
+
+.student-card form .material-symbols-rounded {
+    font-size: 18px;
+}
+
+/* Empty State */
+
+.students-page .empty-state {
+    padding: 45px 20px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 18px;
+}
+
+.students-page .empty-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6366f1;
+    background: #eef2ff;
+    border-radius: 20px;
+}
+
+.students-page .empty-icon .material-symbols-rounded {
+    font-size: 34px;
+}
+
+.students-page .empty-state h3 {
+    margin: 0 0 10px;
+    color: #334155;
+    font-size: 15px;
+}
+
+.students-page .empty-state p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .students-page {
+        padding: 20px 12px;
+    }
+
+    .students-page .page-header h2 {
+        font-size: 21px;
+    }
+
+    .student-card {
+        padding: 14px;
+    }
+
+    .student-info {
+        gap: 10px;
+    }
+
+    .student-avatar {
+        width: 42px;
+        height: 42px;
+    }
+
+    .student-details h3 {
+        font-size: 13px;
+    }
+
+    .student-username {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .student-card {
+        align-items: flex-start;
+    }
+
+    .student-card form .btn {
+        padding: 0 9px;
+        font-size: 11px;
+    }
+}
+</style>
+
 {% endblock %}

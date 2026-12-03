@@ -1,50 +1,168 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+
+{% block title %}افزودن آزمون جدید | سایت آزمون{% endblock %}
 
 {% block content %}
-	<div class="quiz-form-page">
+<style>
+    .quiz-form-page {
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 30px 16px 45px;
+    }
 
-		<div class="quiz-form-card">
+    .quiz-form-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 8px 25px rgba(30, 64, 175, 0.06);
+    }
 
-			<div class="page-header">
-				<h1>افزودن آزمون جدید</h1>
-				<p>اطلاعات آزمون را وارد کرده و کلاس موردنظر را انتخاب کنید.</p>
-			</div>
+    .page-header {
+        margin-bottom: 25px;
+    }
 
-			<form method="post" class="quiz-form">
-				{% csrf_token %}
+    .page-header h1 {
+        color: #172033;
+        font-size: 1.55rem;
+        margin: 0 0 10px;
+    }
 
-				{{ form.non_field_errors }}
+    .page-header p {
+        color: #64748B;
+        font-size: 0.9rem;
+        line-height: 1.8;
+        margin: 0;
+    }
 
-				<div class="form-group">
-					<label for="{{ form.title.id_for_label }}">عنوان آزمون</label>
-					{{ form.title }}
-					{{ form.title.errors }}
-				</div>
+    .quiz-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
 
-				<div class="form-group">
-					<label for="{{ form.description.id_for_label }}">توضیحات آزمون</label>
-					{{ form.description }}
-					{{ form.description.errors }}
-				</div>
+    .quiz-form .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
 
-				<div class="form-group">
-					<label for="{{ form.classroom.id_for_label }}">انتخاب کلاس</label>
-					{{ form.classroom }}
-					{{ form.classroom.errors }}
-				</div>
+    .quiz-form .form-group label {
+        color: #334155;
+        font-size: 0.92rem;
+        font-weight: 700;
+    }
 
-				<div class="form-group">
-					<label for="{{ form.duration.id_for_label }}">مدت آزمون (دقیقه)</label>
-					{{ form.duration }}
-					{{ form.duration.errors }}
-				</div>
+    .quiz-form input,
+    .quiz-form select,
+    .quiz-form textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        color: #172033;
+        background: #F8FAFF;
+        border: 1px solid #CBD5E1;
+        border-radius: 11px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        outline: none;
+        transition: 0.2s ease;
+    }
 
-				<button type="submit" class="btn btn-primary">
-					<span class="material-symbols-rounded">add</span>
-					ساخت آزمون
-				</button>
-			</form>
+    .quiz-form input:focus,
+    .quiz-form select:focus,
+    .quiz-form textarea:focus {
+        border-color: #6366F1;
+        background: #FFFFFF;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
 
-		</div>
-	</div>
+    .quiz-form textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .quiz-form .errorlist {
+        margin: 0;
+        padding: 9px 12px;
+        list-style: none;
+        color: #DC2626;
+        background: #FEF2F2;
+        border: 1px solid #FECACA;
+        border-radius: 9px;
+        font-size: 0.82rem;
+    }
+
+    .quiz-form .errorlist li + li {
+        margin-top: 5px;
+    }
+
+    .quiz-form .btn {
+        margin-top: 5px;
+        min-height: 46px;
+        justify-content: center;
+    }
+
+    @media (max-width: 600px) {
+        .quiz-form-page {
+            padding: 20px 12px 35px;
+        }
+
+        .quiz-form-card {
+            padding: 21px 16px;
+        }
+
+        .page-header h1 {
+            font-size: 1.35rem;
+        }
+    }
+</style>
+
+<div class="quiz-form-page">
+
+    <div class="quiz-form-card">
+
+        <div class="page-header">
+            <h1>افزودن آزمون جدید</h1>
+            <p>اطلاعات آزمون را وارد کرده و کلاس موردنظر را انتخاب کنید.</p>
+        </div>
+
+        <form method="post" class="quiz-form">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="form-group">
+                <label for="{{ form.title.id_for_label }}">عنوان آزمون</label>
+                {{ form.title }}
+                {{ form.title.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.description.id_for_label }}">توضیحات آزمون</label>
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.classroom.id_for_label }}">انتخاب کلاس</label>
+                {{ form.classroom }}
+                {{ form.classroom.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.duration.id_for_label }}">مدت آزمون (دقیقه)</label>
+                {{ form.duration }}
+                {{ form.duration.errors }}
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                <span class="material-symbols-rounded">add</span>
+                ساخت آزمون
+            </button>
+        </form>
+
+    </div>
+
+</div>
 {% endblock %}

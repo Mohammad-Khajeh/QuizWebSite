@@ -4,35 +4,137 @@
 
 {% block content %}
 
-<style>
+<div class="quiz-detail"><div class="quiz-header">
+    <div class="quiz-header-icon">
+        <span class="material-symbols-rounded">quiz</span>
+    </div>
+
+    <h1>{{ quiz.title }}</h1>
+
+    {% if quiz.description %}
+        <div class="quiz-description">{{ quiz.description }}</div>
+    {% endif %}
+
+    <div class="quiz-meta">
+        <span class="quiz-badge">
+            <span class="material-symbols-rounded">quiz</span>
+            {{ quiz.questions.count }} سؤال
+        </span>
+    </div>
+</div>
+
+{% for question in quiz.questions.all %}
+    <div class="question-card">
+
+        <div class="question-heading">
+            <span class="question-number">
+                {{ forloop.counter }}
+            </span>
+
+            <span class="question-text">
+                {{ question.text }}
+            </span>
+        </div>
+
+        <div class="choices-list">
+            {% for choice in question.choices.all %}
+                <div class="choice-item {% if choice.is_correct %}correct-choice{% endif %}">
+
+                    <span class="choice-number">
+                        {{ forloop.counter }}
+                    </span>
+
+                    <span class="choice-text">
+                        {{ choice.text }}
+                    </span>
+
+                    {% if choice.is_correct %}
+                        <span class="correct-icon material-symbols-rounded">
+                            check_circle
+                        </span>
+                    {% endif %}
+
+                </div>
+            {% empty %}
+                <p class="empty-choice">
+                    برای این سؤال گزینه‌ای ثبت نشده است.
+                </p>
+            {% endfor %}
+        </div>
+
+    </div>
+{% empty %}
+    <div class="empty-message">
+        <span class="material-symbols-rounded">info</span>
+        <p>هنوز سؤالی برای این آزمون ثبت نشده است.</p>
+    </div>
+{% endfor %}
+
+</div><style>
     .quiz-detail {
+        width: 100%;
         max-width: 850px;
         margin: 30px auto;
         padding: 20px;
-        color: #f1f5ff;
+        direction: rtl;
     }
 
+    /* سربرگ آزمون */
     .quiz-header {
-        background: linear-gradient(135deg, #151d3b, #25204d);
-        border: 1px solid #343b69;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #FFFFFF, #EFF6FF);
+        border: 1px solid #DBEAFE;
         border-radius: 22px;
-        padding: 28px;
-        margin-bottom: 25px;
-        box-shadow: 0 10px 35px rgba(40, 50, 130, 0.15);
+        padding: 30px;
+        margin-bottom: 26px;
+        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.07);
+    }
+
+    .quiz-header::before {
+        content: "";
+        position: absolute;
+        top: -65px;
+        left: -45px;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: rgba(124, 58, 237, 0.06);
+    }
+
+    .quiz-header-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 55px;
+        height: 55px;
+        margin-bottom: 18px;
+        border-radius: 16px;
+        color: #FFFFFF;
+        background: linear-gradient(135deg, #3B82F6, #7C3AED);
+    }
+
+    .quiz-header-icon .material-symbols-rounded {
+        font-size: 30px;
     }
 
     .quiz-header h1 {
-        font-size: 1.7rem;
+        position: relative;
         margin: 0 0 15px;
-        color: #ffffff;
+        color: #172554;
+        font-size: 1.7rem;
+        font-weight: 800;
         line-height: 1.8;
+        overflow-wrap: anywhere;
     }
 
     .quiz-description {
-        color: #b9c3e3;
+        position: relative;
+        color: #64748B;
         line-height: 2;
-        margin-bottom: 20px;
+        margin-bottom: 22px;
         white-space: pre-line;
+        font-size: 14px;
     }
 
     .quiz-meta {
@@ -42,30 +144,47 @@
     }
 
     .quiz-badge {
-        background: #292e55;
-        color: #c9d4ff;
-        border: 1px solid #414879;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: #E0EAFF;
+        color: #3730A3;
+        border: 1px solid #C7D2FE;
         border-radius: 10px;
         padding: 8px 14px;
-        font-size: 0.9rem;
+        font-size: 13px;
+        font-weight: 600;
     }
 
+    .quiz-badge .material-symbols-rounded {
+        font-size: 18px;
+    }
+
+    /* کارت سؤال */
     .question-card {
-        background: #151a2e;
-        border: 1px solid #2d3556;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
         border-radius: 18px;
-        padding: 22px;
+        padding: 24px;
         margin-bottom: 20px;
+        box-shadow: 0 5px 18px rgba(30, 64, 175, 0.04);
+        transition: 0.2s ease;
+    }
+
+    .question-card:hover {
+        border-color: #C7D2FE;
+        box-shadow: 0 8px 24px rgba(59, 130, 246, 0.07);
     }
 
     .question-heading {
         display: flex;
         align-items: flex-start;
-        gap: 12px;
+        gap: 13px;
         margin-bottom: 20px;
         line-height: 1.9;
-        font-size: 1.05rem;
-        font-weight: 600;
+        color: #172033;
+        font-size: 15px;
+        font-weight: 700;
     }
 
     .question-number {
@@ -73,14 +192,21 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 36px;
-        height: 36px;
+        width: 37px;
+        height: 37px;
         border-radius: 11px;
-        background: linear-gradient(135deg, #4f75f5, #8b5cf6);
-        color: white;
-        font-size: 0.95rem;
+        background: linear-gradient(135deg, #3B82F6, #7C3AED);
+        color: #FFFFFF;
+        font-size: 14px;
+        box-shadow: 0 4px 10px rgba(99, 102, 241, 0.18);
     }
 
+    .question-text {
+        padding-top: 3px;
+        overflow-wrap: anywhere;
+    }
+
+    /* گزینه‌ها */
     .choices-list {
         display: flex;
         flex-direction: column;
@@ -91,12 +217,18 @@
         display: flex;
         align-items: flex-start;
         gap: 12px;
-        background: #1c233b;
-        border: 1px solid #303957;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
         border-radius: 12px;
         padding: 13px 15px;
         line-height: 1.9;
-        color: #dce4ff;
+        color: #334155;
+        transition: 0.2s ease;
+    }
+
+    .choice-item:hover {
+        background: #EFF6FF;
+        border-color: #BFDBFE;
     }
 
     .choice-number {
@@ -104,22 +236,67 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 28px;
-        height: 28px;
+        width: 29px;
+        height: 29px;
         border-radius: 9px;
-        background: #30385f;
-        color: #aebaff;
-        font-size: 0.85rem;
-        font-weight: 600;
+        background: #E0EAFF;
+        color: #4338CA;
+        font-size: 13px;
+        font-weight: 700;
     }
 
+    .choice-text {
+        flex: 1;
+        overflow-wrap: anywhere;
+    }
+
+    /* گزینه صحیح */
+    .choice-item.correct-choice {
+        background: #F0FDF4;
+        border: 1px solid #86EFAC;
+        color: #166534;
+    }
+
+    .choice-item.correct-choice .choice-number {
+        background: #DCFCE7;
+        color: #15803D;
+    }
+
+    .correct-icon {
+        flex-shrink: 0;
+        color: #16A34A;
+        font-size: 21px;
+        margin-top: 3px;
+    }
+
+    .empty-choice {
+        color: #94A3B8;
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    /* وضعیت بدون سؤال */
     .empty-message {
-        background: #151a2e;
-        border: 1px solid #2d3556;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        background: #FFFFFF;
+        border: 1px dashed #CBD5E1;
         border-radius: 16px;
-        padding: 25px;
+        padding: 30px 20px;
         text-align: center;
-        color: #aeb8d8;
+        color: #64748B;
+    }
+
+    .empty-message .material-symbols-rounded {
+        font-size: 38px;
+        color: #6366F1;
+    }
+
+    .empty-message p {
+        margin: 0;
+        line-height: 1.9;
     }
 
     @media (max-width: 600px) {
@@ -139,68 +316,13 @@
         .question-card {
             padding: 17px;
         }
+
+        .question-heading {
+            font-size: 14px;
+        }
+
+        .choice-item {
+            padding: 11px 12px;
+        }
     }
-    .choice-item.correct-choice {
-    background: rgba(34, 197, 94, 0.12);
-    border: 1px solid #22c55e;
-    color: #86efac;
-}
-
-.choice-item.correct-choice .choice-number {
-    background: #166534;
-    color: #bbf7d0;
-}
-</style><div class="quiz-detail"><div class="quiz-header">
-    <h1>{{ quiz.title }}</h1>
-
-    {% if quiz.description %}
-        <div class="quiz-description">
-            {{ quiz.description }}
-        </div>
-    {% endif %}
-
-    <div class="quiz-meta">
-        <span class="quiz-badge">
-            {{ quiz.questions.count }} سؤال
-        </span>
-    </div>
-</div>
-
-{% for question in quiz.questions.all %}
-    <div class="question-card">
-
-        <div class="question-heading">
-            <span class="question-number">
-                {{ forloop.counter }}
-            </span>
-
-            <span>
-                {{ question.text }}
-            </span>
-        </div>
-
-        <div class="choices-list">
-            {% for choice in question.choices.all %}
-                <div class="choice-item {% if choice.is_correct %}correct-choice{% endif %}">
-                    <span class="choice-number">
-                        {{ forloop.counter }}
-                    </span>
-
-                    <span>
-                        {{ choice.text }}
-                    </span>
-                </div>
-            {% empty %}
-                <p>برای این سؤال گزینه‌ای ثبت نشده است.</p>
-            {% endfor %}
-        </div>
-
-    </div>
-{% empty %}
-    <div class="empty-message">
-        هنوز سؤالی برای این آزمون ثبت نشده است.
-    </div>
-{% endfor %}
-
-</div>
-{% endblock %}
+</style>{% endblock %}

@@ -5,396 +5,397 @@
 {% block content %}
 
 <style>
-	.results-page {
-		max-width: 1000px;
-		margin: 0 auto;
-		padding: 24px 16px;
-		color: #e5e7eb;
-	}
+    .results-page {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 28px 16px;
+        direction: rtl;
+    }
 
-	.results-header {
-		margin-bottom: 24px;
-	}
+    /* سربرگ صفحه */
+    .results-header {
+        margin-bottom: 25px;
+    }
 
-	.results-header h1 {
-		font-size: 26px;
-		font-weight: 800;
-		margin-bottom: 8px;
-		color: #f8fafc;
-	}
+    .results-header h1 {
+        margin: 0 0 8px;
+        color: #172554;
+        font-size: 25px;
+        font-weight: 800;
+    }
 
-	.results-header p {
-		color: #94a3b8;
-		font-size: 14px;
-		margin: 0;
-	}
+    .results-header p {
+        margin: 0;
+        color: #64748B;
+        font-size: 14px;
+        line-height: 1.8;
+    }
 
-	.results-list {
-		display: flex;
-		flex-direction: column;
-		gap: 14px;
-	}
+    /* فهرست نتایج */
+    .results-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
 
-	.result-card {
-		background: linear-gradient(
-			145deg,
-			#111827,
-			#0b1120
-		);
-		border: 1px solid #263449;
-		border-radius: 18px;
-		padding: 20px;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 20px;
-		transition: border-color 0.2s ease,
-					transform 0.2s ease;
-	}
+    .result-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 20px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        box-shadow: 0 5px 18px rgba(59, 130, 246, 0.045);
+        transition: border-color 0.2s ease, transform 0.2s ease,
+                    box-shadow 0.2s ease;
+    }
 
-	.result-card:hover {
-		border-color: #6366f1;
-		transform: translateY(-2px);
-	}
+    .result-card:hover {
+        border-color: #A5B4FC;
+        transform: translateY(-2px);
+        box-shadow: 0 9px 24px rgba(99, 102, 241, 0.09);
+    }
 
-	.result-info {
-		flex: 1;
-		min-width: 0;
-	}
+    .result-info {
+        flex: 1;
+        min-width: 0;
+    }
 
-	.result-info h2 {
-		font-size: 18px;
-		font-weight: 700;
-		color: #f1f5f9;
-		margin: 0 0 12px;
-		overflow-wrap: anywhere;
-	}
+    .result-info h2 {
+        margin: 0 0 12px;
+        color: #1E293B;
+        font-size: 17px;
+        font-weight: 750;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
 
-	.result-meta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 10px;
-		color: #94a3b8;
-		font-size: 13px;
-	}
+    .result-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        color: #64748B;
+        font-size: 12px;
+    }
 
-	.result-status {
-		display: inline-flex;
-		align-items: center;
-		padding: 5px 11px;
-		border-radius: 999px;
-		font-size: 12px;
-		font-weight: 700;
-	}
+    /* وضعیت آزمون */
+    .result-status {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
 
-	.status-completed {
-		background: rgba(34, 197, 94, 0.12);
-		color: #4ade80;
-		border: 1px solid rgba(34, 197, 94, 0.25);
-	}
+    .status-completed {
+        background: #DCFCE7;
+        color: #15803D;
+        border: 1px solid #BBF7D0;
+    }
 
-	.status-expired {
-		background: rgba(239, 68, 68, 0.12);
-		color: #f87171;
-		border: 1px solid rgba(239, 68, 68, 0.25);
-	}
+    .status-expired {
+        background: #FEE2E2;
+        color: #DC2626;
+        border: 1px solid #FECACA;
+    }
 
-	.status-in-progress {
-		background: rgba(234, 179, 8, 0.12);
-		color: #facc15;
-		border: 1px solid rgba(234, 179, 8, 0.25);
-	}
+    .status-in-progress {
+        background: #FEF3C7;
+        color: #B45309;
+        border: 1px solid #FDE68A;
+    }
 
-	.result-score {
-		text-align: center;
-		min-width: 90px;
-	}
+    /* نمره */
+    .result-score,
+    .result-details {
+        min-width: 90px;
+        text-align: center;
+    }
 
-	.result-score span {
-		display: block;
-		font-size: 12px;
-		color: #94a3b8;
-		margin-bottom: 5px;
-	}
+    .result-score span,
+    .result-details span {
+        display: block;
+        margin-bottom: 6px;
+        color: #64748B;
+        font-size: 12px;
+    }
 
-	.result-score strong {
-		font-size: 25px;
-		font-weight: 800;
-		color: #a5b4fc;
-	}
+    .result-score strong {
+        color: #4F46E5;
+        font-size: 24px;
+        font-weight: 850;
+    }
 
-	.result-details {
-		text-align: center;
-		min-width: 90px;
-	}
+    .result-details strong {
+        color: #334155;
+        font-size: 14px;
+        font-weight: 750;
+    }
 
-	.result-details span {
-		display: block;
-		font-size: 12px;
-		color: #94a3b8;
-		margin-bottom: 5px;
-	}
+    /* دکمه مشاهده */
+    .result-action {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 15px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, #3B82F6, #6366F1);
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
 
-	.result-details strong {
-		font-size: 15px;
-		color: #e2e8f0;
-	}
+    .result-action:hover {
+        color: #FFFFFF;
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
 
-	.result-action {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		padding: 10px 16px;
-		border-radius: 12px;
-		background: linear-gradient(
-			135deg,
-			#4f46e5,
-			#7c3aed
-		);
-		color: white;
-		font-size: 13px;
-		font-weight: 700;
-		text-decoration: none;
-		white-space: nowrap;
-		transition: opacity 0.2s ease;
-	}
+    /* حالت خالی */
+    .results-empty {
+        padding: 55px 20px;
+        text-align: center;
+        background: #FFFFFF;
+        border: 1px dashed #CBD5E1;
+        border-radius: 18px;
+    }
 
-	.result-action:hover {
-		opacity: 0.85;
-		color: white;
-	}
+    .results-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 17px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
+        color: #4F46E5;
+    }
 
-	.results-empty {
-		text-align: center;
-		padding: 50px 20px;
-		background: #0f172a;
-		border: 1px solid #263449;
-		border-radius: 18px;
-	}
+    .results-empty-icon .material-symbols-rounded {
+        font-size: 32px;
+    }
 
-	.results-empty h2 {
-		font-size: 20px;
-		color: #e2e8f0;
-		margin-bottom: 10px;
-	}
+    .results-empty h2 {
+        margin: 0 0 10px;
+        color: #1E293B;
+        font-size: 19px;
+        font-weight: 800;
+    }
 
-	.results-empty p {
-		color: #94a3b8;
-		font-size: 14px;
-	}
+    .results-empty p {
+        max-width: 430px;
+        margin: 0 auto;
+        color: #64748B;
+        font-size: 13px;
+        line-height: 2;
+    }
 
-	.results-sentinel {
-		height: 1px;
-		width: 100%;
-	}
+    /* نشانگرهای بارگذاری */
+    .results-sentinel {
+        width: 100%;
+        height: 1px;
+    }
 
-	.results-loading {
-		display: none;
-		text-align: center;
-		padding: 18px;
-		color: #a5b4fc;
-		font-size: 13px;
-	}
+    .results-loading,
+    .results-error {
+        display: none;
+        padding: 16px;
+        text-align: center;
+        font-size: 13px;
+    }
 
-	.results-loading.active {
-		display: block;
-	}
+    .results-loading {
+        color: #4F46E5;
+    }
 
-	.results-error {
-		display: none;
-		text-align: center;
-		padding: 12px;
-		color: #f87171;
-		font-size: 13px;
-	}
+    .results-error {
+        color: #DC2626;
+    }
 
-	.results-error.active {
-		display: block;
-	}
+    .results-loading.active,
+    .results-error.active {
+        display: block;
+    }
 
-	@media (max-width: 700px) {
-		.result-card {
-			flex-wrap: wrap;
-			padding: 16px;
-			gap: 14px;
-		}
+    /* نمایش موبایل */
+    @media (max-width: 700px) {
+        .results-page {
+            padding: 20px 12px;
+        }
 
-		.result-info {
-			flex-basis: 100%;
-		}
+        .results-header h1 {
+            font-size: 22px;
+        }
 
-		.result-score,
-		.result-details {
-			min-width: 70px;
-		}
+        .result-card {
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 16px;
+        }
 
-		.result-action {
-			margin-right: auto;
-		}
-	}
+        .result-info {
+            flex-basis: 100%;
+        }
 
-	@media (max-width: 420px) {
-		.results-header h1 {
-			font-size: 22px;
-		}
+        .result-score,
+        .result-details {
+            min-width: 70px;
+        }
 
-		.result-info h2 {
-			font-size: 16px;
-		}
+        .result-action {
+            margin-right: auto;
+        }
+    }
 
-		.result-score strong {
-			font-size: 21px;
-		}
+    @media (max-width: 420px) {
+        .result-info h2 {
+            font-size: 15px;
+        }
 
-		.result-action {
-			font-size: 12px;
-			padding: 9px 12px;
-		}
-	}
+        .result-score strong {
+            font-size: 21px;
+        }
+
+        .result-action {
+            padding: 9px 12px;
+            font-size: 11px;
+        }
+    }
 </style>
 
 
 <div class="results-page">
 
-	<div class="results-header">
-		<h1>نتایج آزمون‌های من</h1>
-		<p>
-			تاریخچه آزمون‌هایی که انجام داده‌اید
-		</p>
-	</div>
+    <div class="results-header">
+        <h1>نتایج آزمون‌های من</h1>
+        <p>تاریخچه آزمون‌هایی که انجام داده‌اید</p>
+    </div>
 
+    {% if attempts %}
 
-	{% if attempts %}
+        <div
+            class="results-list"
+            id="results-list"
+            data-api-url="{% url 'results:attempts_window' %}"
+        >
 
-		<div
-			class="results-list"
-			id="results-list"
-			data-api-url="{% url 'results:attempts_window' %}"
-		>
+            <div
+                class="results-sentinel"
+                id="top-sentinel"
+            ></div>
 
-			<div
-				class="results-sentinel"
-				id="top-sentinel"
-			></div>
+            {% for attempt in attempts|slice:":10" %}
 
+                <div
+                    class="result-card result-item"
+                    data-attempt-id="{{ attempt.id }}"
+                >
 
-			{% for attempt in attempts|slice:":10" %}
+                    <div class="result-info">
 
-				<div
-					class="result-card result-item"
-					data-attempt-id="{{ attempt.id }}"
-				>
+                        <h2>{{ attempt.quiz.title }}</h2>
 
-					<div class="result-info">
+                        <div class="result-meta">
 
-						<h2>
-							{{ attempt.quiz.title }}
-						</h2>
+                            <span>
+                                {{ attempt.finished_at|date:"Y/m/d - H:i" }}
+                            </span>
 
-						<div class="result-meta">
+                            {% if attempt.status == "COMPLETED" %}
+                                <span class="result-status status-completed">
+                                    تکمیل‌شده
+                                </span>
 
-							<span>
-								{{ attempt.finished_at|date:"Y/m/d - H:i" }}
-							</span>
+                            {% elif attempt.status == "EXPIRED" %}
+                                <span class="result-status status-expired">
+                                    پایان‌یافته
+                                </span>
 
-							{% if attempt.status == "COMPLETED" %}
+                            {% elif attempt.status == "IN_PROGRESS" %}
+                                <span class="result-status status-in-progress">
+                                    در حال انجام
+                                </span>
+                            {% endif %}
 
-								<span class="result-status status-completed">
-									تکمیل‌شده
-								</span>
+                        </div>
 
-							{% elif attempt.status == "EXPIRED" %}
+                    </div>
 
-								<span class="result-status status-expired">
-									پایان‌یافته
-								</span>
+                    <div class="result-score">
+                        <span>نمره</span>
+                        <strong>{{ attempt.score }}٪</strong>
+                    </div>
 
-							{% elif attempt.status == "IN_PROGRESS" %}
+                    <div class="result-details">
+                        <span>پاسخ صحیح</span>
+                        <strong>
+                            {{ attempt.correct_count }}
+                            از
+                            {{ attempt.total_questions }}
+                        </strong>
+                    </div>
 
-								<span class="result-status status-in-progress">
-									در حال انجام
-								</span>
+                    <a
+                        href="{% url 'quizzes:attempt_result' attempt_id=attempt.id %}"
+                        class="result-action"
+                    >
+                        <span class="material-symbols-rounded">visibility</span>
+                        مشاهده نتیجه
+                    </a>
 
-							{% endif %}
+                </div>
 
-						</div>
+            {% endfor %}
 
-					</div>
+            <div
+                class="results-sentinel"
+                id="bottom-sentinel"
+            ></div>
 
+        </div>
 
-					<div class="result-score">
+        <div
+            class="results-loading"
+            id="results-loading"
+        >
+            در حال دریافت نتایج...
+        </div>
 
-						<span>نمره</span>
+        <div
+            class="results-error"
+            id="results-error"
+        >
+            دریافت نتایج با خطا مواجه شد.
+        </div>
 
-						<strong>
-							{{ attempt.score }}٪
-						</strong>
+    {% else %}
 
-					</div>
+        <div class="results-empty">
 
+            <div class="results-empty-icon">
+                <span class="material-symbols-rounded">assignment</span>
+            </div>
 
-					<div class="result-details">
+            <h2>هنوز آزمونی انجام نداده‌اید</h2>
 
-						<span>پاسخ صحیح</span>
+            <p>
+                پس از شرکت در آزمون‌ها، نتایج شما در این قسمت نمایش داده می‌شوند.
+            </p>
 
-						<strong>
-							{{ attempt.correct_count }}
-							از
-							{{ attempt.total_questions }}
-						</strong>
+        </div>
 
-					</div>
-
-
-					<a
-						href="{% url 'quizzes:attempt_result' attempt_id=attempt.id %}"
-						class="result-action"
-					>
-						مشاهده نتیجه
-					</a>
-
-				</div>
-
-			{% endfor %}
-
-
-			<div
-				class="results-sentinel"
-				id="bottom-sentinel"
-			></div>
-
-		</div>
-
-
-		<div
-			class="results-loading"
-			id="results-loading"
-		>
-			در حال دریافت نتایج...
-		</div>
-
-		<div
-			class="results-error"
-			id="results-error"
-		>
-			دریافت نتایج با خطا مواجه شد.
-		</div>
-
-
-	{% else %}
-
-		<div class="results-empty">
-
-			<h2>هنوز آزمونی انجام نداده‌اید</h2>
-
-			<p>
-				پس از شرکت در آزمون‌ها، نتایج شما در این قسمت نمایش داده می‌شوند.
-			</p>
-
-		</div>
-
-	{% endif %}
+    {% endif %}
 
 </div>
 
@@ -404,399 +405,333 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-	const resultsList = document.getElementById("results-list");
-	const topSentinel = document.getElementById("top-sentinel");
-	const bottomSentinel = document.getElementById("bottom-sentinel");
-	const loadingElement = document.getElementById("results-loading");
-	const errorElement = document.getElementById("results-error");
+    const resultsList = document.getElementById("results-list");
+    const topSentinel = document.getElementById("top-sentinel");
+    const bottomSentinel = document.getElementById("bottom-sentinel");
+    const loadingElement = document.getElementById("results-loading");
+    const errorElement = document.getElementById("results-error");
 
-	const apiUrl = resultsList.dataset.apiUrl;
+    const apiUrl = resultsList.dataset.apiUrl;
 
-	const PAGE_SIZE = 10;
-	const MAX_ITEMS = 30;
+    const PAGE_SIZE = 10;
+    const MAX_ITEMS = 30;
 
-	let loadingOlder = false;
-	let loadingNewer = false;
+    let loadingOlder = false;
+    let loadingNewer = false;
 
-	let hasOlder = true;
-	let hasNewer = false;
+    let hasOlder = true;
+    let hasNewer = false;
 
 
-	function getItems() {
-		return Array.from(
-			resultsList.querySelectorAll(".result-item")
-		);
-	}
+    function getItems() {
+        return Array.from(
+            resultsList.querySelectorAll(".result-item")
+        );
+    }
 
 
-	function getFirstItem() {
-		return getItems()[0] || null;
-	}
+    function getFirstItem() {
+        return getItems()[0] || null;
+    }
 
 
-	function getLastItem() {
-		const items = getItems();
+    function getLastItem() {
+        const items = getItems();
 
-		return items.length
-			? items[items.length - 1]
-			: null;
-	}
+        return items.length
+            ? items[items.length - 1]
+            : null;
+    }
 
 
-	function showLoading() {
-		loadingElement.classList.add("active");
-	}
+    function showLoading() {
+        loadingElement.classList.add("active");
+    }
 
 
-	function hideLoading() {
-		loadingElement.classList.remove("active");
-	}
+    function hideLoading() {
+        loadingElement.classList.remove("active");
+    }
 
 
-	function showError() {
-		errorElement.classList.add("active");
-	}
+    function showError() {
+        errorElement.classList.add("active");
+    }
 
 
-	function hideError() {
-		errorElement.classList.remove("active");
-	}
+    function hideError() {
+        errorElement.classList.remove("active");
+    }
 
 
-	function getCursor(item) {
-		if (!item) {
-			return null;
-		}
+    function getCursor(item) {
+        return item ? item.dataset.attemptId : null;
+    }
 
-		return item.dataset.attemptId;
-	}
 
+    function createItemsFragment(items) {
+        const fragment = document.createDocumentFragment();
 
-	function createItemsFragment(items) {
-		const fragment = document.createDocumentFragment();
+        items.forEach(function (item) {
 
-		items.forEach(function (item) {
+            const template = document.createElement("template");
 
-			const template = document.createElement("template");
+            template.innerHTML = item.html.trim();
 
-			template.innerHTML = item.html.trim();
+            const element = template.content.firstElementChild;
 
-			const element = template.content.firstElementChild;
+            if (element) {
+                element.classList.add("result-item");
+                element.dataset.attemptId = item.id;
 
-			if (element) {
-				element.classList.add("result-item");
-				element.dataset.attemptId = item.id;
+                fragment.appendChild(element);
+            }
 
-				fragment.appendChild(element);
-			}
+        });
 
-		});
+        return fragment;
+    }
 
-		return fragment;
-	}
 
+    function removeOldestItems() {
 
-	function removeOldestItems() {
+        const items = getItems();
 
-		const items = getItems();
+        if (items.length <= MAX_ITEMS) {
+            return;
+        }
 
-		if (items.length <= MAX_ITEMS) {
-			return;
-		}
+        const anchor = items[PAGE_SIZE];
 
-		const removeCount = PAGE_SIZE;
+        if (!anchor) {
+            return;
+        }
 
-		/*
-			قبل از حذف کارت‌های بالایی،
-			موقعیت کارت بعدی را ذخیره می‌کنیم.
-		*/
+        const oldPosition = anchor.getBoundingClientRect().top;
 
-		const anchor = items[removeCount];
+        for (let i = 0; i < PAGE_SIZE; i++) {
+            items[i].remove();
+        }
 
-		if (!anchor) {
-			return;
-		}
+        const newPosition = anchor.getBoundingClientRect().top;
 
-		const oldPosition = anchor.getBoundingClientRect().top;
+        window.scrollBy(0, newPosition - oldPosition);
 
-		for (let i = 0; i < removeCount; i++) {
-			items[i].remove();
-		}
+        hasNewer = true;
+    }
 
-		const newPosition = anchor.getBoundingClientRect().top;
 
-		/*
-			جبران تغییر ارتفاع صفحه برای اینکه
-			موقعیت اسکرول کاربر جابه‌جا نشود.
-		*/
+    function removeNewestItems() {
 
-		window.scrollBy(
-			0,
-			newPosition - oldPosition
-		);
+        const items = getItems();
 
-		hasNewer = true;
-	}
+        if (items.length <= MAX_ITEMS) {
+            return;
+        }
 
+        const anchor = items[0];
 
-	function removeNewestItems() {
+        if (!anchor) {
+            return;
+        }
 
-		const items = getItems();
+        const oldPosition = anchor.getBoundingClientRect().top;
 
-		if (items.length <= MAX_ITEMS) {
-			return;
-		}
+        for (let i = 0; i < PAGE_SIZE; i++) {
 
-		const removeCount = PAGE_SIZE;
+            const currentItems = getItems();
 
-		/*
-			کارت بالایی را نگه می‌داریم تا
-			موقعیت اسکرول ثابت بماند.
-		*/
+            const lastItem = currentItems[currentItems.length - 1];
 
-		const anchor = items[0];
+            if (lastItem) {
+                lastItem.remove();
+            }
 
-		if (!anchor) {
-			return;
-		}
+        }
 
-		const oldPosition = anchor.getBoundingClientRect().top;
+        const newPosition = anchor.getBoundingClientRect().top;
 
-		for (let i = 0; i < removeCount; i++) {
+        window.scrollBy(0, newPosition - oldPosition);
 
-			const currentItems = getItems();
+        hasOlder = true;
+    }
 
-			const lastItem = currentItems[currentItems.length - 1];
 
-			if (lastItem) {
-				lastItem.remove();
-			}
+    async function loadOlder() {
 
-		}
+        if (loadingOlder || !hasOlder) {
+            return;
+        }
 
-		const newPosition = anchor.getBoundingClientRect().top;
+        const lastItem = getLastItem();
 
-		window.scrollBy(
-			0,
-			newPosition - oldPosition
-		);
+        if (!lastItem) {
+            return;
+        }
 
-		hasOlder = true;
-	}
+        loadingOlder = true;
 
+        showLoading();
+        hideError();
 
-	async function loadOlder() {
+        try {
 
-		if (loadingOlder || !hasOlder) {
-			return;
-		}
+            const cursor = getCursor(lastItem);
 
-		const lastItem = getLastItem();
+            const url = new URL(apiUrl, window.location.origin);
 
-		if (!lastItem) {
-			return;
-		}
+            url.searchParams.set("direction", "older");
+            url.searchParams.set("cursor", cursor);
+            url.searchParams.set("limit", PAGE_SIZE);
 
-		loadingOlder = true;
+            const response = await fetch(url, {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
 
-		showLoading();
-		hideError();
+            if (!response.ok) {
+                throw new Error("Request failed");
+            }
 
-		try {
+            const data = await response.json();
 
-			const cursor = getCursor(lastItem);
+            if (data.items && data.items.length > 0) {
 
-			const url = new URL(
-				apiUrl,
-				window.location.origin
-			);
+                const fragment = createItemsFragment(data.items);
 
-			url.searchParams.set("direction", "older");
-			url.searchParams.set("cursor", cursor);
-			url.searchParams.set("limit", PAGE_SIZE);
+                resultsList.insertBefore(fragment, bottomSentinel);
 
+                removeOldestItems();
+            }
 
-			const response = await fetch(url, {
-				headers: {
-					"X-Requested-With": "XMLHttpRequest"
-				}
-			});
+            hasOlder = data.has_more;
 
+        } catch (error) {
 
-			if (!response.ok) {
-				throw new Error("Request failed");
-			}
+            showError();
 
+        } finally {
 
-			const data = await response.json();
+            loadingOlder = false;
+            hideLoading();
 
+        }
 
-			if (data.items && data.items.length > 0) {
+    }
 
-				const fragment = createItemsFragment(data.items);
 
-				resultsList.insertBefore(
-					fragment,
-					bottomSentinel
-				);
+    async function loadNewer() {
 
-				removeOldestItems();
+        if (loadingNewer || !hasNewer) {
+            return;
+        }
 
-			}
+        const firstItem = getFirstItem();
 
+        if (!firstItem) {
+            return;
+        }
 
-			hasOlder = data.has_more;
+        loadingNewer = true;
 
+        showLoading();
+        hideError();
 
-		} catch (error) {
+        try {
 
-			showError();
+            const cursor = getCursor(firstItem);
 
-		} finally {
+            const url = new URL(apiUrl, window.location.origin);
 
-			loadingOlder = false;
+            url.searchParams.set("direction", "newer");
+            url.searchParams.set("cursor", cursor);
+            url.searchParams.set("limit", PAGE_SIZE);
 
-			hideLoading();
+            const response = await fetch(url, {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
 
-		}
+            if (!response.ok) {
+                throw new Error("Request failed");
+            }
 
-	}
+            const data = await response.json();
 
+            if (data.items && data.items.length > 0) {
 
-	async function loadNewer() {
+                const anchor = getFirstItem();
 
-		if (loadingNewer || !hasNewer) {
-			return;
-		}
+                const oldPosition = anchor
+                    ? anchor.getBoundingClientRect().top
+                    : 0;
 
-		const firstItem = getFirstItem();
+                const fragment = createItemsFragment(data.items);
 
-		if (!firstItem) {
-			return;
-		}
+                resultsList.insertBefore(
+                    fragment,
+                    getFirstItem() || bottomSentinel
+                );
 
-		loadingNewer = true;
+                if (anchor) {
 
-		showLoading();
-		hideError();
+                    const newPosition = anchor.getBoundingClientRect().top;
 
-		try {
+                    window.scrollBy(0, newPosition - oldPosition);
 
-			const cursor = getCursor(firstItem);
+                }
 
-			const url = new URL(
-				apiUrl,
-				window.location.origin
-			);
+                removeNewestItems();
+            }
 
-			url.searchParams.set("direction", "newer");
-			url.searchParams.set("cursor", cursor);
-			url.searchParams.set("limit", PAGE_SIZE);
+            hasNewer = data.has_more;
 
+        } catch (error) {
 
-			const response = await fetch(url, {
-				headers: {
-					"X-Requested-With": "XMLHttpRequest"
-				}
-			});
+            showError();
 
+        } finally {
 
-			if (!response.ok) {
-				throw new Error("Request failed");
-			}
+            loadingNewer = false;
+            hideLoading();
 
+        }
 
-			const data = await response.json();
+    }
 
 
-			if (data.items && data.items.length > 0) {
+    const observer = new IntersectionObserver(
+        function (entries) {
 
-				const anchor = getFirstItem();
+            entries.forEach(function (entry) {
 
-				const oldPosition = anchor
-					? anchor.getBoundingClientRect().top
-					: 0;
+                if (!entry.isIntersecting) {
+                    return;
+                }
 
+                if (entry.target === bottomSentinel) {
+                    loadOlder();
+                }
 
-				const fragment = createItemsFragment(data.items);
+                if (entry.target === topSentinel) {
+                    loadNewer();
+                }
 
-				resultsList.insertBefore(
-					fragment,
-					getFirstItem() || bottomSentinel
-				);
+            });
 
+        },
+        {
+            root: null,
+            rootMargin: "300px",
+            threshold: 0
+        }
+    );
 
-				/*
-					بعد از اضافه کردن کارت‌های جدید،
-					موقعیت کارت قبلی را ثابت می‌کنیم.
-				*/
 
-				if (anchor) {
-
-					const newPosition = anchor.getBoundingClientRect().top;
-
-					window.scrollBy(
-						0,
-						newPosition - oldPosition
-					);
-
-				}
-
-
-				removeNewestItems();
-
-			}
-
-
-			hasNewer = data.has_more;
-
-
-		} catch (error) {
-
-			showError();
-
-		} finally {
-
-			loadingNewer = false;
-
-			hideLoading();
-
-		}
-
-	}
-
-
-	const observer = new IntersectionObserver(
-		function (entries) {
-
-			entries.forEach(function (entry) {
-
-				if (!entry.isIntersecting) {
-					return;
-				}
-
-				if (entry.target === bottomSentinel) {
-					loadOlder();
-				}
-
-				if (entry.target === topSentinel) {
-					loadNewer();
-				}
-
-			});
-
-		},
-		{
-			root: null,
-			rootMargin: "300px",
-			threshold: 0
-		}
-	);
-
-
-	observer.observe(bottomSentinel);
-	observer.observe(topSentinel);
-
+    observer.observe(bottomSentinel);
+    observer.observe(topSentinel);
 
 });
 </script>

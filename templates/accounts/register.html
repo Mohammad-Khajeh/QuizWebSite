@@ -1,4 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block title %}ثبت‌نام | سایت آزمون{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/accounts/register.css' %}?v=2">
+{% endblock %}
 
 {% block content %}
 
@@ -6,13 +13,19 @@
 
     <div class="auth-card">
 
-        <h1>ساخت حساب کاربری</h1>
+        <div class="auth-header">
+            <div class="auth-icon">
+                <span class="material-symbols-rounded">person_add</span>
+            </div>
 
-        <p class="auth-description">
-            برای استفاده از امکانات سایت آزمون ثبت‌نام کنید.
-        </p>
+            <h1>ساخت حساب کاربری</h1>
 
-        <form method="post">
+            <p class="auth-description">
+                برای استفاده از امکانات سایت آزمون ثبت‌نام کنید.
+            </p>
+        </div>
+
+        <form method="post" class="auth-form">
             {% csrf_token %}
 
             {% if form.non_field_errors %}
@@ -46,16 +59,17 @@
             {% endfor %}
 
             <button type="submit" class="auth-button">
-                ثبت‌نام
+                <span>ثبت‌نام</span>
+                <span class="material-symbols-rounded">arrow_back</span>
             </button>
         </form>
 
-        <p class="auth-footer">
-            قبلاً ثبت‌نام کرده‌اید؟
+        <div class="auth-footer">
+            <span>قبلاً ثبت‌نام کرده‌اید؟</span>
             <a href="{% url 'accounts:login' %}">
                 وارد شوید
             </a>
-        </p>
+        </div>
 
     </div>
 

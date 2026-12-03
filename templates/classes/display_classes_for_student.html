@@ -1,124 +1,439 @@
 {% extends "base.html" %}
 
+{% block title %}کلاس‌های موجود{% endblock %}
+
 {% block content %}
 
-<div class="teachers-page"><div class="page-header">
-	<h2>
-		<span class="material-symbols-rounded">school</span>
-		کلاس‌های موجود
-	</h2>
+<div class="available-classes-page">
 
-	<p>
-		کلاس موردنظر خود را انتخاب کنید و درخواست عضویت بفرستید.
-	</p>
+    <div class="page-header">
+        <h2>
+            <span class="material-symbols-rounded">school</span>
+            کلاس‌های موجود
+        </h2>
+
+        <p>
+            کلاس موردنظر خود را انتخاب کنید و درخواست عضویت بفرستید.
+        </p>
+    </div>
+
+    <div class="available-classes-list">
+
+        {% for classroom in classes %}
+
+            <div class="available-class-card">
+
+                <div class="available-class-header">
+
+                    <div class="class-info">
+
+                        <div class="class-avatar">
+                            <span class="material-symbols-rounded">class</span>
+                        </div>
+
+                        <div class="class-details">
+                            <h3>{{ classroom.name }}</h3>
+
+                            <span class="class-username">
+                                شناسه کلاس: #{{ classroom.id }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="class-extra-info">
+
+                    <!-- دبیران کلاس -->
+                    <div class="class-info-section">
+
+                        <div class="class-info-title">
+                            <span class="material-symbols-rounded">school</span>
+                            <strong>دبیر کلاس</strong>
+                        </div>
+
+                        <div class="class-teachers-list">
+
+                            {% for assignment in classroom.teaching_assignments.all %}
+
+                                <div class="class-teacher-item">
+                                    <span class="class-teacher-name">
+                                        {{ assignment.teacher.get_full_name|default:assignment.teacher.username }}
+                                    </span>
+                                </div>
+
+                            {% empty %}
+
+                                <span class="class-muted-text">
+                                    هنوز دبیری برای این کلاس تعیین نشده است.
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- توضیحات کلاس -->
+                    {% if classroom.description %}
+
+                        <div class="class-info-section">
+
+                            <div class="class-info-title">
+                                <span class="material-symbols-rounded">description</span>
+                                <strong>توضیحات</strong>
+                            </div>
+
+                            <p class="class-description">
+                                {{ classroom.description }}
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- وضعیت عضویت -->
+                <div class="class-membership-action">
+
+                    {% if classroom.id in member_class_ids %}
+
+                        <span class="membership-status membership-approved">
+                            <span class="material-symbols-rounded">check_circle</span>
+                            عضو این کلاس هستید
+                        </span>
+
+                    {% elif classroom.id in requested_class_ids %}
+
+                        <span class="membership-status membership-pending">
+                            <span class="material-symbols-rounded">hourglass_top</span>
+                            درخواست در انتظار بررسی
+                        </span>
+
+                    {% else %}
+
+                        <form method="post"
+                              action="{% url 'classes:request_membership' classroom.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="btn btn-primary">
+                                <span class="material-symbols-rounded">person_add</span>
+                                درخواست عضویت
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    <span class="material-symbols-rounded">class</span>
+                </div>
+
+                <h3>کلاسی برای عضویت وجود ندارد</h3>
+
+                <p>در حال حاضر کلاس جدیدی برای عضویت ثبت نشده است.</p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
 </div>
 
-<div class="teachers-list">
 
-	{% for classroom in classes %}
-		<div class="teacher-card">
+<style>
+/* =========================
+   Available Classes Page
+========================= */
 
-			<div class="teacher-info">
+.available-classes-page {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 28px 16px;
+    color: #172033;
+}
 
-				<div class="teacher-avatar">
-					<span class="material-symbols-rounded">class</span>
-				</div>
+/* Header */
 
-				<div class="teacher-details">
-					<h3>
-						{{ classroom.name }}
-					</h3>
+.available-classes-page .page-header {
+    margin-bottom: 27px;
+}
 
-					<span class="teacher-username">
-						شناسه کلاس: #{{ classroom.id }}
-					</span>
-				</div>
+.available-classes-page .page-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    color: #172033;
+    font-size: 24px;
+    font-weight: 800;
+}
 
-			</div>
+.available-classes-page .page-header h2 .material-symbols-rounded {
+    color: #6366f1;
+    font-size: 28px;
+}
 
-			<div class="teacher-classes">
+.available-classes-page .page-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
 
-				<div class="teacher-class-item">
+/* Classes List */
 
-					<div class="teacher-class-info">
-						<span class="material-symbols-rounded">school</span>
+.available-classes-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
 
-						<strong>دبیر کلاس</strong>
-					</div>
+/* Class Card */
 
-					<div class="teacher-details">
-						{% for assignment in classroom.teaching_assignments.all %}
-							<span class="teacher-username">
-								{{ assignment.teacher.get_full_name|default:assignment.teacher.username }}
-							</span>
-						{% empty %}
-							<span class="teacher-username">
-								هنوز دبیری برای این کلاس تعیین نشده است.
-							</span>
-						{% endfor %}
-					</div>
+.available-class-card {
+    min-width: 0;
+    padding: 21px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(37, 73, 140, 0.06);
+    transition: 0.2s ease;
+}
 
-				</div>
+.available-class-card:hover {
+    border-color: #b7c8ff;
+    box-shadow: 0 9px 24px rgba(59, 130, 246, 0.10);
+    transform: translateY(-2px);
+}
 
-				{% if classroom.description %}
-					<div class="teacher-class-item">
-						<div class="teacher-class-info">
-							<span class="material-symbols-rounded">description</span>
-							<strong>توضیحات</strong>
-						</div>
+/* Class Header */
 
-						<p>
-							{{ classroom.description }}
-						</p>
-					</div>
-				{% endif %}
+.available-class-header {
+    margin-bottom: 20px;
+}
 
-				<div class="page-actions">
+.class-info {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
 
-					{% if classroom.id in member_class_ids %}
+.class-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, #3b82f6, #7044d5);
+    border-radius: 15px;
+}
 
-						<span class="view-students-button">
-							<span class="material-symbols-rounded">check_circle</span>
-							عضو این کلاس هستید
-						</span>
+.class-avatar .material-symbols-rounded {
+    font-size: 26px;
+}
 
-					{% elif classroom.id in requested_class_ids %}
+.class-details {
+    min-width: 0;
+}
 
-						<span class="view-students-button">
-							<span class="material-symbols-rounded">hourglass_top</span>
-							درخواست در انتظار بررسی
-						</span>
+.class-details h3 {
+    margin: 0 0 7px;
+    color: #172033;
+    font-size: 16px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
 
-					{% else %}
+.class-username {
+    color: #64748b;
+    font-size: 12px;
+}
 
-						<form method="post"
-							  action="{% url 'classes:request_membership' classroom.id %}">
-							{% csrf_token %}
+/* Extra Information */
 
-							<button type="submit" class="add-class-button">
-								<span class="material-symbols-rounded">person_add</span>
-								درخواست عضویت
-							</button>
-						</form>
+.class-extra-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 17px 0;
+    border-top: 1px solid #edf0f7;
+    border-bottom: 1px solid #edf0f7;
+}
 
-					{% endif %}
+.class-info-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
-				</div>
+.class-info-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-size: 13px;
+}
 
-			</div>
+.class-info-title .material-symbols-rounded {
+    color: #6366f1;
+    font-size: 19px;
+}
 
-		</div>
+.class-teachers-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
-	{% empty %}
+.class-teacher-item {
+    padding: 7px 11px;
+    background: #f0f4ff;
+    border: 1px solid #dce5ff;
+    border-radius: 9px;
+}
 
-		<div class="empty-state">
-			<span class="material-symbols-rounded">class</span>
-			<p>در حال حاضر کلاسی برای عضویت وجود ندارد.</p>
-		</div>
+.class-teacher-name {
+    color: #4f46a5;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
 
-	{% endfor %}
+.class-muted-text {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
 
-</div>
+.class-description {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
 
-</div>
+/* Membership Action */
+
+.class-membership-action {
+    margin-top: 18px;
+}
+
+.class-membership-action form {
+    width: 100%;
+}
+
+.class-membership-action .btn {
+    width: 100%;
+    min-height: 43px;
+}
+
+.membership-status {
+    width: 100%;
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.membership-status .material-symbols-rounded {
+    font-size: 19px;
+}
+
+.membership-approved {
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.membership-pending {
+    color: #b45309;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+}
+
+/* Empty State */
+
+.available-classes-page .empty-state {
+    grid-column: 1 / -1;
+    padding: 48px 20px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 18px;
+}
+
+.available-classes-page .empty-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6366f1;
+    background: #eef2ff;
+    border-radius: 20px;
+}
+
+.available-classes-page .empty-icon .material-symbols-rounded {
+    font-size: 36px;
+}
+
+.available-classes-page .empty-state h3 {
+    margin: 0 0 10px;
+    color: #334155;
+    font-size: 16px;
+}
+
+.available-classes-page .empty-state p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .available-classes-page {
+        padding: 20px 12px;
+    }
+
+    .available-classes-page .page-header h2 {
+        font-size: 21px;
+    }
+
+    .available-classes-list {
+        grid-template-columns: 1fr;
+    }
+
+    .available-class-card {
+        padding: 18px;
+    }
+}
+</style>
+
 {% endblock %}

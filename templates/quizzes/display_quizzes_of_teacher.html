@@ -1,75 +1,271 @@
 {% extends "base.html" %}
 
+{% block title %}آزمون‌های من | سایت آزمون{% endblock %}
+
 {% block content %}
+<style>
+    .teachers-page {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 30px 16px 45px;
+    }
+
+    .page-header {
+        margin-bottom: 25px;
+    }
+
+    .page-header h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #172033;
+        font-size: 1.55rem;
+        margin: 0 0 8px;
+    }
+
+    .page-header h2 .material-symbols-rounded {
+        color: #4F46E5;
+        font-size: 29px;
+    }
+
+    .page-header p {
+        color: #64748B;
+        font-size: 0.95rem;
+        margin: 0;
+    }
+
+    .teachers-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .teacher-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 17px;
+        box-shadow: 0 5px 18px rgba(30, 64, 175, 0.05);
+    }
+
+    .teacher-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .teacher-avatar {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4F46E5;
+        background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
+        border-radius: 14px;
+    }
+
+    .teacher-avatar .material-symbols-rounded {
+        font-size: 26px;
+    }
+
+    .teacher-details {
+        min-width: 0;
+    }
+
+    .teacher-details h3 {
+        color: #1E293B;
+        font-size: 1.05rem;
+        margin: 0 0 6px;
+    }
+
+    .teacher-username {
+        display: block;
+        color: #64748B;
+        font-size: 0.9rem;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    .teacher-id {
+        color: #94A3B8;
+        font-size: 0.82rem;
+        margin-top: 7px;
+    }
+
+    .quiz-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .quiz-management-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .quiz-view-action {
+        width: 170px;
+    }
+
+    .quiz-view-action .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 45px 20px;
+        background: #FFFFFF;
+        border: 1px dashed #CBD5E1;
+        border-radius: 18px;
+    }
+
+    .empty-state > .material-symbols-rounded {
+        color: #6366F1;
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    .empty-state h3 {
+        color: #334155;
+        font-size: 1.1rem;
+        margin: 0 0 8px;
+    }
+
+    .empty-state p {
+        color: #64748B;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    @media (max-width: 650px) {
+        .teachers-page {
+            padding: 22px 12px 35px;
+        }
+
+        .page-header h2 {
+            font-size: 1.35rem;
+        }
+
+        .teacher-card {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 18px;
+            padding: 17px;
+        }
+
+        .quiz-actions {
+            align-items: stretch;
+        }
+
+        .quiz-management-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .quiz-management-actions .btn,
+        .quiz-management-actions form,
+        .quiz-management-actions form button {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .quiz-view-action {
+            width: 100%;
+        }
+    }
+</style>
+
 <div class="teachers-page">
 
-	<div class="page-header">
-		<h2>
-			<span class="material-symbols-rounded">quiz</span>
-			آزمون‌های من
-		</h2>
-		<p>آزمون‌هایی که برای کلاس‌های خود ایجاد کرده‌اید.</p>
-	</div>
+    <div class="page-header">
+        <h2>
+            <span class="material-symbols-rounded">quiz</span>
+            آزمون‌های من
+        </h2>
+        <p>آزمون‌هایی که برای کلاس‌های خود ایجاد کرده‌اید.</p>
+    </div>
 
-	<div class="teachers-list">
+    <div class="teachers-list">
 
-		{% for quiz in quizzes %}
-			<div class="teacher-card">
+        {% for quiz in quizzes %}
+            <div class="teacher-card">
 
-				<div class="teacher-info">
-					<div class="teacher-avatar">
-						<span class="material-symbols-rounded">quiz</span>
-					</div>
+                <div class="teacher-info">
+                    <div class="teacher-avatar">
+                        <span class="material-symbols-rounded">quiz</span>
+                    </div>
 
-					<div class="teacher-details">
-						<h3>{{ quiz.title }}</h3>
+                    <div class="teacher-details">
+                        <h3>{{ quiz.title }}</h3>
 
-						<span class="teacher-username">
-							{{ quiz.description|default:"بدون توضیحات" }}
-						</span>
+                        <span class="teacher-username">
+                            {{ quiz.description|default:"بدون توضیحات" }}
+                        </span>
 
-						<div class="teacher-id">
-							تاریخ ایجاد:
-							{{ quiz.created_at|date:"Y/m/d" }}
-						</div>
-					</div>
-				</div>
-        <div>
-  				<div class="class-actions">
-  
-  					<a href="{% url 'quizzes:edit_quiz' quiz.id %}"
-  						class="btn button-edit">
-  						<span class="material-symbols-rounded">edit</span>
-  						ویرایش
-  					</a>
-  
-  					<form method="post"
-  						action="{% url 'quizzes:delete_quiz' quiz.classroom.id quiz.id %}"
-  						onsubmit="return confirm('آیا از حذف این آزمون مطمئن هستید؟');">
-  
-  						{% csrf_token %}
-  
-  						<button type="submit" class="btn button-delete">
-  							<span class="material-symbols-rounded">delete</span>
-  							حذف
-  						</button>
-  					</form>
-          </div>
-  				<div>
-  				  <a href="{% url 'quizzes:show_quiz' quiz.id %}" class="btn btn-primary" style="display: flex; justify-content: center; align-items: center; height: 40px; width: 170px">مشاهده آزمون</a>
-  				</div>
-				</div>
+                        <div class="teacher-id">
+                            تاریخ ایجاد:
+                            {{ quiz.created_at|date:"Y/m/d" }}
+                        </div>
+                    </div>
+                </div>
 
-			</div>
+                <div class="quiz-actions">
 
-		{% empty %}
-			<div class="empty-state">
-				<span class="material-symbols-rounded">quiz</span>
-				<h3>هنوز آزمونی ندارید</h3>
-				<p>برای کلاس‌های خود آزمون ایجاد کنید.</p>
-			</div>
-		{% endfor %}
+                    <div class="quiz-management-actions">
 
-	</div>
+                        <a href="{% url 'quizzes:edit_quiz' quiz.id %}"
+                           class="btn btn-sm btn-edit">
+                            <span class="material-symbols-rounded">edit</span>
+                            ویرایش
+                        </a>
+
+                        <form method="post"
+                              action="{% url 'quizzes:delete_quiz' quiz.classroom.id quiz.id %}"
+                              onsubmit="return confirm('آیا از حذف این آزمون مطمئن هستید؟');">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="btn btn-sm btn-delete">
+                                <span class="material-symbols-rounded">delete</span>
+                                حذف
+                            </button>
+                        </form>
+
+                    </div>
+
+                    <div class="quiz-view-action">
+                        <a href="{% url 'quizzes:show_quiz' quiz.id %}"
+                           class="btn btn-primary">
+                            <span class="material-symbols-rounded">visibility</span>
+                            مشاهده آزمون
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+            <div class="empty-state">
+                <span class="material-symbols-rounded">quiz</span>
+                <h3>هنوز آزمونی ندارید</h3>
+                <p>برای کلاس‌های خود آزمون ایجاد کنید.</p>
+            </div>
+        {% endfor %}
+
+    </div>
 </div>
 {% endblock %}
